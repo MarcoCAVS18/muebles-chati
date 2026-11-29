@@ -25,7 +25,7 @@ import { crearReproductor, useReproductor } from './util/reproductor.js';
 import BarraArmado from './components/BarraArmado.jsx';
 import { useEsMovil, TACTIL } from './util/pantalla.js';
 import { Icono } from './components/Icono.jsx';
-import { TENEMOS_INICIAL, STOCK_VERSION, IDS_VERSION, idMigrado } from './data/stock.js';
+import { TENEMOS_INICIAL, STOCK_VERSION, IDS_VERSION, DISENO_VERSION, idMigrado } from './data/stock.js';
 import { estadoDe, esColorValido } from './engine/colores.js';
 import { cuentaTornillos } from './engine/uniones.js';
 
@@ -135,6 +135,8 @@ export default function App() {
                 if (cm.ventana && cm.ventana.cabezal === 50) cm.ventana.cabezal = CONFIG_INICIAL.cama.ventana.cabezal;
                 if (cm.ranura && cm.ranura.dedo === undefined && (cm.ranura.ancho !== undefined || cm.ranura.margen !== undefined)) cm.ranura = { ...CONFIG_INICIAL.cama.ranura };
                 delete cm.bandejaAncho;
+                // El mueble trasero pasa a llevar siempre el fondo inclinado: un guardado anterior a ese cambio lo recibe una sola vez
+                if (tr && d.disenoV !== DISENO_VERSION) tr.fondoInclinado = true;
                 // Con 2 mm de luz las varillas se chocaban al extender: pasan a 4 mm por lado (varilla de 92 mm en ranura de 100)
                 if (cm.luzVarilla === 2) cm.luzVarilla = CONFIG_INICIAL.cama.luzVarilla;
                 delete cm.huecoMueble;
@@ -151,7 +153,7 @@ export default function App() {
                   }
                 }
               }
-              // Un guardado con el mueble de 1720 mm (secciones de 617 y 1087) pasa al de 1560 mm, con la heladera de la G22 y el anafe angosto
+              // Un guardado con el mueble de 1720 mm (secciones de 617 y 1087) pasa al de 1560 mm, con la heladera K25 y el anafe angosto
               const mt = d.cfg.trasero;
               if (mt && mt.ancho === 1720 && mt.divisor1 === 617 && mt.divisor2 === 1087) {
                 mt.ancho = CONFIG_INICIAL.trasero.ancho;

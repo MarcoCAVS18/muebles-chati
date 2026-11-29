@@ -409,6 +409,8 @@ export default {
       divisor2: 'Fin de la cocina (x)',
       fondoInclinado: 'Fondo inclinado (sigue la separación y los asientos)',
       aireFondo: 'Aire del fondo inclinado (mm)',
+      respaldoAlto: 'Tabla de respaldo: alto sobre la tapa (0 = sin tabla)',
+      respaldoAire: 'Tabla de respaldo: aire contra los asientos (mm)',
     },
     cama: {
       ancho: 'Ancho cerrada',
@@ -451,7 +453,7 @@ export default {
     equipos: {
       bateria: { x: 'Batería 150 Ah: largo', y: 'Batería 150 Ah: alto', z: 'Batería 150 Ah: ancho' },
       inversor: { x: 'Inversor: ancho', z: 'Inversor: largo' },
-      nevera: { x: 'Heladera: ancho', y: 'Heladera: alto', z: 'Heladera: fondo' },
+      nevera: { x: 'Heladera: ancho', y: 'Heladera: alto', z: 'Heladera: fondo', sobresale: 'Heladera: lo que asoma sobre la mesada (estimado)' },
       fregadero: { x: 'Fregadero: ancho (estimado)', z: 'Fregadero: fondo' },
       bidon: {
         x: 'Bidón 20 L: largo (a lo ancho del cajón)',

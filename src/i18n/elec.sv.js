@@ -16,9 +16,9 @@ export default {
     bomba: { nombre: 'Vattenpump 12 V', nota: 'På dunkhyllan, bakom lådan under diskhon' },
     canilla: { nombre: 'Kran', nota: 'På toppskivan (Tapa), bredvid diskhon' },
     nevera: {
-      nombre: 'Kompressorkylbox (Alpicool G22, 25 L)',
-      nota: 'Elavsnittet, högst upp, vilar på sin hylla; öppnas genom ett urtag i toppskivan (Tapa), till vänster',
-      estado: 'Ska köpas: Alpicool G22 på 25 L (ungefär 2 000 kr)',
+      nombre: 'Kompressorkylbox (Alpicool K25, 25 L)',
+      nota: 'Elavsnittet, högst upp, vilar på sin fasta hylla; locket och pekpanelen sticker upp genom ett urtag i toppskivan (Tapa), till vänster',
+      estado: 'Ska köpas: Alpicool K25 på 25 L (ungefär 2 000 kr)',
     },
     anafe: { nombre: 'Bärbar gasolhäll med 2 brännare (patron)', nota: 'Förvaras på högkant bakom köksdörren. Tas ut och används löst på toppskivan, med patronen ansluten', estado: 'Ska köpas: bekräfta måtten' },
     cartucho: { nombre: 'Gasolpatron CV 300 (ansluten)', nota: 'Stående i förvaringsutrymmet, bredvid hällen', estado: 'Ska köpas' },
@@ -440,10 +440,10 @@ export default {
       busqueda: 'installera takluka husbil',
     },
     nevera: {
-      descripcion: 'Kompressorkylbox 12 V på 25 L, med lock upptill (Alpicool G22: 585 x 335 x 350 mm). Den placeras i elavsnittet (vänster) i bakre möbeln, ovanför batterifacket, med locket i jämnhöjd med bänkskivan.',
+      descripcion: 'Kompressorkylbox 12 V på 25 L, med lock upptill (Alpicool K25: 585 x 335 x 350 mm). Den placeras i elavsnittet (vänster) i bakre möbeln, ovanför batterifacket, med locket och pekpanelen utstickande ur bänkskivan (cirka 20 mm).',
       ubicacion: 'Elavsnittet, högst upp, bakom den fasta fronten med galler (grå). Öppnas uppåt genom ett urtag i toppskivan (Tapa), till vänster.',
       consejos: [
-        'Såga ut toppskivan (Tapa), över elavsnittet, med kylboxens mall (585 x 335) och lämna fri höjd för det öppna locket.',
+        'Såga ut toppskivan (Tapa), över elavsnittet, med kylboxens mall (585 x 335 plus 2 mm luft per sida) så att den sitter tätt utan att skramla, och lämna fri höjd för det öppna locket.',
         'Den mäter 585 utan handtag och cirka 598 med dem: avsnittet är 620, så cirka 22 mm blir över. Bekräfta med den riktiga kylboxen.',
         'Lämna luft runt den: kompressorn behöver ventileras (galler nedtill och upptill på den fasta fronten, samt utrymmet bakom). Kontrollera i manualen hur mycket den kräver på varje sida.',
         'Egen ledning i säkringsboxen, utan strömbrytare.',

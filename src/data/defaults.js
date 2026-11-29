@@ -8,7 +8,7 @@
 //   - Mueble trasero cruzado de pared a pared, pegado a la zona de los asientos (cabecera de la cama).
 //     Vista desde la puerta trasera, de izquierda a derecha:
 //       izquierda: electricidad al piso (batería, inversor, DC-DC, fusibles) y arriba interruptores,
-//                  enchufes y la heladera, con la tapa a ras de la mesada; esta sección es la L: llega a 570 mm de profundidad
+//                  enchufes y la heladera, con la tapa asomando de la mesada; esta sección es la L: llega a 570 mm de profundidad
 //       centro:    dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
 //       derecha:   grifo y fregadero, con dos bidones al piso (uno de agua limpia y uno de aguas grises)
 //   - Cama extensible (71 a 120 cm) de plywood: dos módulos (120 y 60) con ventanas y dos placas en peine cuyas varillas salen al pasillo
@@ -65,8 +65,13 @@ export const CONFIG_INICIAL = {
     divisor2: 980, // fin de la cocina
     // Variante: el fondo se inclina para seguir la separación metálica y los asientos (perfil medido en data/perfilMamparo.js).
     // Apagada por defecto: con ella el mueble gana fondo abajo y pierde unos milímetros arriba
-    fondoInclinado: false,
+    fondoInclinado: true, // el fondo sigue la inclinación de la separación y los asientos (se puede apagar para volver al fondo plano)
     aireFondo: 10, // mm que queda entre el fondo inclinado y el metal o los asientos
+    // Tabla de respaldo sobre la tapa de la cocina y el agua (del divisor 1 a la pared derecha): separa de los asientos, lleva el vinilo de
+    // mosaico y tapa el fuego del anafe. respaldoAlto: lo que sube sobre la tapa (0 = sin tabla). respaldoAire: lo que queda entre su
+    // cara de atrás y el plano de los asientos
+    respaldoAlto: 300,
+    respaldoAire: 10,
   },
 
   // Cama extensible de 71 a 120 cm, hecha con dos placas en peine: cada una se corta con ranuras abiertas hacia el pasillo y
@@ -131,7 +136,10 @@ export const CONFIG_INICIAL = {
     // Bidón plano de 20 L con canilla (Camping4u / Scandihills). Va girado: el largo a lo ancho del cajón y los dos uno detrás del otro.
     // La canilla sobresale por el lado del largo (medida estimada con la foto: confirmar al llegar)
     bidon: { x: 416, y: 408, z: 203, canilla: 40 }, // largo, alto, grosor
-    nevera: { x: 585, y: 350, z: 335 }, // Alpicool G22 de 25 L, de tapa arriba: 585 sin manijas (unos 598 con ellas), alto 350, fondo 335
+    // Alpicool K25 de 25 L, de tapa arriba: 585 sin manijas (unos 598 con ellas), alto 350, fondo 335. luz: lo que sobra por lado en el
+    // calado de la tapa del mueble, por donde asoma la tapa de la heladera: entra justa y no baila. sobresale: lo que asoma la parte de
+    // arriba (la tapa y el panel táctil) sobre la tapa del mueble; ESTIMADO, medirlo con la heladera real
+    nevera: { x: 585, y: 350, z: 335, luz: 2, sobresale: 20 },
     fregadero: { x: 340, y: 130, z: 400 }, // los 400 mm son el fondo; el ancho es ESTIMADO
     // Anafe portátil de 2 hornallas a cartucho (sin gas fijo). Se usa suelto sobre la tapa y se guarda de canto en el compartimento
     // de la cocina, detrás de su puerta. ESTIMADO, a elegir: con el fondo de 12 mm el guardado mide 473 mm de fondo, así que el anafe

@@ -138,6 +138,7 @@ export function trasero(ctx, G) {
   // llega hasta la L (570 mm de fondo) y sobre la cocina y el agua hasta los 500 mm: queda un escalón en el lado del frente.
   // Va después de unir los dos módulos adentro de la van, así que no se arma con ninguno de los dos.
   const escalon = zF - zFL; // lo que la L sobresale del resto del mueble
+  const fri0 = cfg.equipos.nevera;
   const uEscalon = d1 + t; // desde ahí hacia la derecha el tablero es más corto
   ctx.parte({
     grupo: G,
@@ -149,6 +150,20 @@ export function trasero(ctx, G) {
     sx: x1,
     sy: t,
     sz: profL,
+    // Calado de la heladera: la tapa de la heladera asoma por acá. Lleva la luz justa por lado para que entre sin bailar
+    huecos: [
+      {
+        tipo: 'calado',
+        nombre: 'la heladera',
+        aparato: 'nevera',
+        luz: fri0.luz,
+        a0: E.xNevera - fri0.luz,
+        a1: E.xNevera + fri0.x + fri0.luz,
+        b0: E.zNevera - zFL - fri0.luz,
+        b1: E.zNevera - zFL + fri0.z + fri0.luz,
+        r: 8,
+      },
+    ],
     ...(escalon > 0.5 ? { silueta: {
       plano: 'xz',
       tipo: 'escalonL',
@@ -329,6 +344,19 @@ export function trasero(ctx, G) {
   bt('Frente cajón de bidones', centro(hueco.W), W.yEstante - 3 - 60, zF);
   bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
 
+  // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (la cocina y el agua; detrás de la heladera no va). Separa
+  // la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Es la última pieza del
+  // mueble: así no se corre ningún número de las demás
+  const altoResp = tr.respaldoAlto ?? 0;
+  if (altoResp > 0) {
+    const aireResp = tr.respaldoAire ?? 10;
+    const xResp = d1 + t; // desde la cara derecha del divisor 1
+    const zResp = zB - aireResp - t; // la cara de atrás queda a aireResp del plano de los asientos
+    ctx.parte({ grupo: G, nombre: 'Tabla de respaldo (cocina y agua)', mat: 'estructura', x: xResp, y: tr.alto, z: zResp, sx: x1 - xResp, sy: altoResp, sz: t });
+    // Vinilo de mosaico en la cara de adelante (solo se ve en el 3D; el vinilo se compra aparte)
+    ctx.deco({ grupo: G, nombre: 'Vinilo de mosaico (cara de adelante de la tabla de respaldo)', x: xResp, y: tr.alto, z: zResp - 0.9, sx: x1 - xResp, sy: altoResp, sz: 0.8, color: '#d9d2c3' });
+  }
+
   // Uniones
   // Los montantes miden 15 mm de ancho: un 4x40 los atraviesa, por eso los marcos llevan tornillos 4x25
 
@@ -370,7 +398,7 @@ export function trasero(ctx, G) {
   // Herrajes
   ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 4, 'Dos en la puerta del guardado del anafe (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
   ctx.herrajeBotones(G); // un botón push por frente: reemplaza al tirador y al imán
-  ctx.herraje(G, 'Soporte regulable de estante', 16, 'Estantes del eléctrico (2), la cocina y el agua');
+  ctx.herraje(G, 'Soporte regulable de estante', 12, 'Estantes sueltos: el que cierra el eléctrico, el de la cocina y el del agua. El de la heladera es fijo (cola y tornillos)');
   ctx.herraje(G, 'Sifón y desagüe para fregadero', 1, 'Con la salida hacia un bidón de aguas grises o al piso');
   ctx.herraje(G, 'Detector de monóxido de carbono', 1, 'Cocinar con un anafe a cartucho dentro de la van produce monóxido: se usa con ventilación y con el detector instalado');
   ctx.herraje(G, 'Extintor de polvo ABC de 1 kg', 1, 'Cerca de la puerta, lejos de la cocina');
@@ -441,7 +469,7 @@ export function trasero(ctx, G) {
     nombre: 'Canilla',
     x: W.xCanilla,
     y: tr.alto,
-    z: zB - 45,
+    z: altoResp > 0 ? zB - (tr.respaldoAire ?? 10) - t - 15 - 30 : zB - 45, // con la tabla de respaldo, 15 mm delante de ella
     sx: 30,
     sy: 100,
     sz: 30,
@@ -449,19 +477,20 @@ export function trasero(ctx, G) {
     nota: 'Sobre la tapa, al lado del fregadero',
   });
 
-  // Heladera (izquierda, arriba del eléctrico): de tapa arriba, con la tapa a ras de la mesada (sobresale 3 mm como el fregadero)
+  // Heladera (izquierda, arriba del eléctrico): de tapa arriba. Su alto completo (tapa y panel táctil incluidos) es el de la medida; asoma
+  // `sobresale` mm sobre la mesada por el calado de la tapa
   E_({
     id: 'nevera',
-    nombre: 'Heladera de compresor (Alpicool G22, 25 L)',
+    nombre: 'Heladera de compresor (Alpicool K25, 25 L)',
     x: E.xNevera,
     y: E.yNevera,
     z: E.zNevera,
     sx: fri.x,
-    sy: fri.y + 3,
+    sy: fri.y,
     sz: fri.z,
-    color: '#cfd8dc',
-    estado: 'A comprar: Alpicool G22 de 25 L (unas 2 000 kr)',
-    nota: 'Sección eléctrica, arriba, apoyada en su estante; se abre por un corte de la tapa sobre el eléctrico (izquierda)',
+    color: '#3d6b8f', // más oscura que los frentes y la tapa para que se vea como un objeto
+    estado: 'A comprar: Alpicool K25 de 25 L (unas 2 000 kr)',
+    nota: `Sección eléctrica, arriba, apoyada en su estante fijo; la tapa y el panel táctil asoman ${fri.sobresale ?? 0} mm por el calado de la tapa del mueble (izquierda)`,
   });
 
   // Cocina (centro): dos cajones de cocina y, al piso, el guardado con puerta. El anafe se usa suelto sobre la tapa

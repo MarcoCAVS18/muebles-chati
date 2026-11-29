@@ -93,6 +93,8 @@ export const SECCIONES_CFG = [
       { ruta: 'trasero.divisor2', etiqueta: 'Fin de la cocina (x)' },
       { ruta: 'trasero.fondoInclinado', etiqueta: 'Fondo inclinado (sigue la separación y los asientos)', tipo: 'check' },
       { ruta: 'trasero.aireFondo', etiqueta: 'Aire del fondo inclinado (mm)' },
+      { ruta: 'trasero.respaldoAlto', etiqueta: 'Tabla de respaldo: alto sobre la tapa (0 = sin tabla)' },
+      { ruta: 'trasero.respaldoAire', etiqueta: 'Tabla de respaldo: aire contra los asientos (mm)' },
     ],
   },
   {
@@ -147,6 +149,7 @@ export const SECCIONES_CFG = [
       { ruta: 'equipos.nevera.x', etiqueta: 'Heladera: ancho' },
       { ruta: 'equipos.nevera.y', etiqueta: 'Heladera: alto' },
       { ruta: 'equipos.nevera.z', etiqueta: 'Heladera: fondo' },
+      { ruta: 'equipos.nevera.sobresale', etiqueta: 'Heladera: lo que asoma sobre la mesada (estimado)' },
       { ruta: 'equipos.fregadero.x', etiqueta: 'Fregadero: ancho (estimado)' },
       { ruta: 'equipos.fregadero.z', etiqueta: 'Fregadero: fondo' },
       { ruta: 'equipos.bidon.x', etiqueta: 'Bidón 20 L: largo (a lo ancho del cajón)' },

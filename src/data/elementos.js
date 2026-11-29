@@ -185,10 +185,10 @@ export const ELEMENTOS = {
     busqueda: 'instalar claraboya techo furgoneta camper',
   },
   nevera: {
-    descripcion: 'Heladera de compresor 12 V de 25 L, de tapa arriba (Alpicool G22: 585 x 335 x 350 mm). Va en la sección eléctrica (izquierda) del mueble trasero, sobre el compartimento de la batería, con la tapa a ras de la mesada.',
+    descripcion: 'Heladera de compresor 12 V de 25 L, de tapa arriba (Alpicool K25: 585 x 335 x 350 mm). Va en la sección eléctrica (izquierda) del mueble trasero, sobre el compartimento de la batería, con la tapa y el panel táctil asomando de la mesada (unos 20 mm).',
     ubicacion: 'Sección eléctrica, arriba, detrás del frente fijo con rejillas (gris). Se abre hacia arriba por un corte de la tapa, del lado izquierdo (sobre el eléctrico).',
     consejos: [
-      'Calar la tapa, sobre el eléctrico, con la plantilla de la heladera (585 x 335) y dejar libre el alto de la tapa abierta.',
+      'Calar la tapa, sobre el eléctrico, con la plantilla de la heladera (585 x 335 más 2 mm de luz por lado) para que entre justa y no baile, y dejar libre el alto de la tapa abierta.',
       'Mide 585 sin manijas y unos 598 con ellas: la sección tiene 620, así que sobran unos 22 mm. Confirmar con la heladera real.',
       'Dejar aire alrededor: necesita ventilar el compresor (rejilla abajo y arriba del frente fijo, y el hueco de atrás). Confirmar con el manual cuánto pide de cada lado.',
       'Línea propia en la caja de fusibles, sin interruptor.',

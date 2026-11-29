@@ -182,13 +182,17 @@ export function caladosDe(data, e3) {
   for (const e of eqs.filter((q) => CALADOS.includes(q.id))) {
     for (const p of placas.filter((pl) => solapa(e, pl))) {
       const r = rect(p, e);
+      // Si la pieza ya trae el calado dibujado (con su luz), la medida sale de ahí
+      const h = (p.huecos || []).find((q) => q.aparato === e.id);
       out.push({
         grupo: p.grupo,
         aparato: e.nombre,
         pieza: p.id,
         nombre: p.nombre,
-        medida: `${r0(r.u1 - r.u0)} x ${r0(r.v1 - r.v0)} mm`,
-        donde: `desde ${r0(r.u0)} mm ${r.ej.nu} y ${r0(r.v0)} mm ${r.ej.nv}`,
+        medida: h ? `${r0(h.a1 - h.a0)} x ${r0(h.b1 - h.b0)} mm` : `${r0(r.u1 - r.u0)} x ${r0(r.v1 - r.v0)} mm`,
+        donde: h
+          ? `desde ${r0(h.a0)} mm del lado izquierdo y ${r0(h.b0)} mm del frente (incluye ${r0(h.luz)} mm de luz por lado)`
+          : `desde ${r0(r.u0)} mm ${r.ej.nu} y ${r0(r.v0)} mm ${r.ej.nv}`,
       });
     }
   }
@@ -349,10 +353,10 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const entraPiso = 50 - (t + L.yBase);
   // Peso de cada módulo con toda su madera (sin la tapa): el eléctrico llega hasta la cara derecha del divisor 1
   const kgDe = (ps) => ps.reduce((a, q) => a + (q.salidaDe ? 0 : (q.sx * q.sy * q.sz) / 1e9) * (q.tipo === 'liston' ? cfg.listones[q.mat].densidad : cfg.materiales[q.mat].densidad), 0);
-  const maderaMod = data.partes.filter((q) => q.grupo === G && !/^Tapa/.test(q.nombre));
+  const maderaMod = data.partes.filter((q) => q.grupo === G && !/^(Tapa|Tabla de respaldo)/.test(q.nombre));
   const kgE = kgDe(maderaMod.filter((q) => q.x + q.sx / 2 <= L.d1 + t));
   const kgK = kgDe(maderaMod.filter((q) => q.x + q.sx / 2 > L.d1 + t));
-  const estantes = por(/^Estante/);
+  const estantes = por(/^Estante/).filter((q) => !/^Estante de la heladera/.test(q.nombre)); // el de la heladera es fijo: va en el módulo eléctrico
   const pasos = [];
   // Variante del fondo inclinado (apagada por defecto): cambia el corte de algunas piezas y cómo se pega el fondo
   const inc = cfg.trasero.fondoInclinado ? data.layout.fondoInclinado : null;
@@ -423,8 +427,14 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       inc
         ? `Pegá el fondo inclinado de ${tm} mm contra los cantos de atrás (base, divisor) con cola y los tornillos de la tabla de fijaciones, por la cara del fondo. Antes biselá esos cantos a ${fmt(inc.grados)}° (sierra circular inclinada, se sacan unos 3 mm) para que el fondo apoye en toda la cara; sin bisel apoya solo en la arista de arriba. Es lo que te deja la caja a escuadra: medí las dos diagonales.`
         : `Pegá el fondo de ${tm} mm contra los cantos de atrás (base, divisor) con cola y tornillos 4x40 cada 150 mm. Es lo que te deja la caja a escuadra: medí las dos diagonales.`,
+      (() => {
+        const eh = por(/^Estante de la heladera/)[0];
+        return eh
+          ? `Con la caja a escuadra, deslizá por el frente el estante fijo de la heladera (${eh.id}, ${fmt(dimsDe(eh)[0])} x ${fmt(dimsDe(eh)[1])} mm) con la cara de abajo a ${r0(L.E.yEstanteNevera)} mm del piso de la van. No va sobre soportes: carga la heladera con lo que lleve adentro (unos 35 kg). Pegalo con cola y atornillalo desde afuera con los 4x40 de la tabla de uniones, por el costado izquierdo y por la cara derecha del divisor 1.`
+          : 'El estante de la heladera es fijo: va pegado y atornillado a los dos lados.';
+      })(),
     ],
-    piezas: [...f(/^(Base|Zócalo frontal) \(eléctrico\)|^Apoyo bajo la base.*\(eléctrico\)/), ...f(/^Costado izquierdo$/), ...f(/^Divisor eléctrico y cocina/), ...f(/^Fondo eléctrico/)],
+    piezas: [...f(/^(Base|Zócalo frontal) \(eléctrico\)|^Apoyo bajo la base.*\(eléctrico\)/), ...f(/^Costado izquierdo$/), ...f(/^Divisor eléctrico y cocina/), ...f(/^Fondo eléctrico/), ...f(/^Estante de la heladera/)],
     ojo: [
       ...(inc
         ? [
@@ -455,7 +465,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-5',
     titulo: 'Estantes sobre soportes regulables',
-    intro: 'Los cuatro estantes no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con cada módulo ya armado, todavía afuera; para llevarlos a la van se sacan.',
+    intro: 'Estos tres estantes no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con cada módulo ya armado, todavía afuera; para llevarlos a la van se sacan. El estante de la heladera es aparte: es fijo y va en el módulo eléctrico.',
     hacer: [
       'Marcá cada soporte con la plantilla: dos por costado, a 50 mm del frente del estante y a 50 mm del fondo.',
       'Taladrá con broca de 5 mm y tope a 8 mm de profundidad. El divisor mide 15 mm y le entran agujeros de los dos lados: nunca más de 8 mm por lado.',
@@ -566,7 +576,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
 
   pasos.push({
     id: 'tra-10',
-    titulo: 'Tapa y calados de los aparatos',
+    titulo: 'Tapa, tabla de respaldo y calados de los aparatos',
     intro: tapa
       ? `La tapa es un solo tablero de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm que va de pared a pared y se atornilla desde arriba a los costados, divisores y marcos de los dos módulos, ya unidos adentro de la van. Por eso se pone al final y los une por arriba. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.`
       : 'La tapa se atornilla desde arriba a los costados, divisores y marcos. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.',
@@ -577,10 +587,16 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Antes de poner la tapa, pasá lo que va por abajo: mangueras, cables y la batería. Probá antes que el tablero entra: se mete de canto por la puerta trasera, a lo largo de la van, y se gira adentro.',
       'Apoyá la tapa, marcá con cinta de enmascarar el contorno del aparato y dejá 3 a 5 mm de luz. Las medidas de la tabla son del modelo, no del catálogo.',
       'Calá con la caladora (primero un agujero de 10 mm en una esquina), lijá y sellá el canto. Sellá bien el del fregadero: ahí cae agua.',
-      'Sobre el compartimento eléctrico (a la izquierda, la parte de la L) va la heladera con su calado; en el centro, sobre la cocina, no hay calado: el anafe se apoya suelto encima; a la derecha va el fregadero.',
+      `Sobre el compartimento eléctrico (a la izquierda, la parte de la L) va la heladera con su calado: la tapa y el panel táctil asoman ${r0(cfg.equipos.nevera.sobresale ?? 0)} mm sobre la tapa (medida estimada: verificala con la heladera real, con la tapa abierta y el panel a la vista); en el centro, sobre la cocina, no hay calado: el anafe se apoya suelto encima; a la derecha va el fregadero.`,
       'Atornillá desde arriba cada 150 mm, a 15 mm del borde, con avellanado y masilla, y también al divisor 1 y al divisor 2.',
+      (() => {
+        const tb_ = por(/^Tabla de respaldo/)[0];
+        return tb_
+          ? `Tabla de respaldo (${tb_.id}, ${r0(tb_.sx)} x ${r0(tb_.sy)} mm): va de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho, y es la que separa la mesada de los asientos. Su cara de atrás queda a ${r0(cfg.trasero.respaldoAire ?? 10)} mm del plano de los asientos y no se pone detrás de la heladera. Pegala y atornillala a la tapa por el canto de abajo (tornillos 4x40 de la tabla de uniones), con la tapa acostada en el taller antes de subirla, porque una vez puesta la tapa no se llega a esos tornillos desde abajo. Vinilo de mosaico en la cara de adelante, con el borde de arriba lijado y sellado.`
+          : 'La tabla de respaldo no está activa en este diseño.';
+      })(),
     ],
-    piezas: filas(por(/^Tapa \(un solo tablero\)/), cortes),
+    piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
     tablas: [
       {
         titulo: 'Calados (esperá al aparato real)',
@@ -588,7 +604,11 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         filas: cal.map((c) => [`${c.aparato}${c.estimado ? ' (medida estimada)' : ''}`, `${c.pieza} ${c.nombre}`, c.medida, c.donde]),
       },
     ],
-    ojo: ['El fregadero todavía no está elegido, y la medida de los enchufes y del panel es estimada. No cortes nada de esta tabla hasta tener el aparato.'],
+    ojo: [
+      'El fregadero todavía no está elegido, y la medida de los enchufes y del panel es estimada. No cortes nada de esta tabla hasta tener el aparato.',
+      'Cuidado con el fuego: la madera se quema y el vinilo (PVC) se derrite y larga humo tóxico. Cociná con el anafe a más de 150 mm de la tabla, o pegá detrás de las hornallas una chapa de acero inoxidable o azulejos de verdad en vez de vinilo.',
+      `Con la tabla puesta, la tapa mide ${tapa ? r0(tapa.sx) : '1560'} x ${tapa ? r0(tapa.sz) : '570'} mm de planta y ${r0(tapa ? tapa.sy + (por(/^Tabla de respaldo/)[0]?.sy || 0) : 15)} mm de alto: antes de armar, probá que pasa por la puerta trasera y que se puede girar adentro. Si no, se fija la tabla ya en la van, con listones pegados y atornillados a la tapa por delante.`,
+    ],
   });
 
   pasos.push({

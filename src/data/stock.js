@@ -8,6 +8,9 @@ export const STOCK_VERSION = 3;
 // Sube cuando cambia la numeración de las piezas (los ids que guarda el proyecto, como los colores pastel, dejan de coincidir).
 // 2: las tres tapas del mueble trasero pasan a ser una sola (TRA-14) y la madera de 5 mm del pasarruedas es CAM-33.
 export const IDS_VERSION = 2;
+// Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
+// 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
+export const DISENO_VERSION = 2;
 // Pasa un id guardado con la numeración anterior a la actual; devuelve null si esa pieza ya no existe.
 export function idMigrado(id) {
   const m = /^(TRA|CAM)-(\d+)$/.exec(id);

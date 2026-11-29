@@ -162,6 +162,66 @@ for (const e of interiores) {
   if (ENCASTRADOS.includes(e.id)) continue;
   for (const p of tra) exigir(!solapan(e, p), `el equipo ${e.id} atraviesa la pieza ${p.id} (${p.nombre})`);
 }
+// La heladera asoma por un calado de la tapa: entra con su luz justa, el calado cae entero dentro de la tapa y la tapa de la
+// heladera asoma sobresale mm de la mesada
+{
+  const tp = tra.find((q) => /^Tapa \(un solo tablero\)/.test(q.nombre));
+  const nv = data.equipos.find((q) => q.id === 'nevera');
+  const h = tp && (tp.huecos || []).find((q) => q.aparato === 'nevera');
+  const lz = cfgI.equipos.nevera.luz;
+  exigir(h && h.tipo === 'calado', 'la tapa debería llevar el calado de la heladera');
+  exigir(Math.abs(h.a1 - h.a0 - (nv.sx + 2 * lz)) < 1e-6 && Math.abs(h.b1 - h.b0 - (nv.sz + 2 * lz)) < 1e-6, 'el calado de la tapa debería medir la heladera más la luz por lado');
+  exigir(tp.x + h.a0 <= nv.x - lz + 1e-6 && tp.x + h.a1 >= nv.x + nv.sx + lz - 1e-6 && tp.z + h.b0 <= nv.z - lz + 1e-6 && tp.z + h.b1 >= nv.z + nv.sz + lz - 1e-6, 'la heladera debería entrar entera por el calado');
+  exigir(h.a0 > 12 && h.b0 > 12 && h.a1 < tp.sx - 12 && h.b1 < tp.sz - 12, 'el calado debería quedar a más de 12 mm de los bordes de la tapa');
+  exigir(Math.abs(nv.y + nv.sy - (tp.y + tp.sy) - cfgI.equipos.nevera.sobresale) < 1e-6, 'la tapa de la heladera debería asomar sobresale mm sobre la tapa del mueble');
+  exigir(nv.sy === cfgI.equipos.nevera.y, 'la heladera debería tener su alto completo');
+  // El estante fijo la sostiene justo por debajo, pegado a la base de la heladera
+  const eh = tra.find((q) => /^Estante de la heladera/.test(q.nombre));
+  exigir(eh && Math.abs(eh.y + eh.sy - nv.y) < 1e-6, 'el estante de la heladera debería apoyar justo bajo ella');
+  // El calado cae sobre el eléctrico, dentro de la parte de la tapa que llega hasta la L
+  exigir(!tp.silueta || h.a1 <= tp.silueta.uEscalon, 'el calado de la heladera debería caer en la parte de la tapa sobre el eléctrico');
+}
+// Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (no detrás de la heladera), pegada a la tapa y sin tocar los asientos
+if (!(cfgI.trasero.respaldoAlto > 0)) {
+  // Con alto 0 no hay tabla ni vinilo, y la canilla vuelve al fondo de la tapa
+  exigir(!tra.some((q) => /^Tabla de respaldo/.test(q.nombre)) && !data.decos.some((d) => /^Vinilo de mosaico/.test(d.nombre)), 'con respaldoAlto en 0 no debería haber tabla de respaldo ni vinilo');
+} else {
+  const rs = tra.find((q) => /^Tabla de respaldo/.test(q.nombre));
+  const tp = tra.find((q) => /^Tapa \(un solo tablero\)/.test(q.nombre));
+  const nv = data.equipos.find((q) => q.id === 'nevera');
+  const tM = cfgI.materiales.estructura.t;
+  exigir(rs && rs.mat === 'estructura', 'debería haber una tabla de respaldo de 15 mm');
+  exigir(rs.sy === cfgI.trasero.respaldoAlto && rs.sz === tM, 'la tabla de respaldo debería medir su alto de respaldoAlto y 15 mm de grosor');
+  exigir(Math.abs(rs.x - (cfgI.trasero.divisor1 + tM)) < 1e-6 && Math.abs(rs.x + rs.sx - cfgI.trasero.ancho) < 1e-6, 'la tabla de respaldo debería ir de la cara derecha del divisor 1 a la pared derecha');
+  exigir(rs.x >= nv.x + nv.sx, 'la tabla de respaldo no debería quedar detrás de la heladera');
+  exigir(Math.abs(rs.y - (tp.y + tp.sy)) < 1e-6, 'la tabla de respaldo debería apoyar sobre la tapa');
+  exigir(rs.z >= tp.z && rs.z + rs.sz <= tp.z + tp.sz + 1e-6, 'la tabla de respaldo debería apoyar entera sobre la tapa');
+  // Pegada y atornillada a la tapa por el canto de abajo, y nada más
+  const jr = data.juntas.filter((j) => j.cara === rs.id || j.canto === rs.id);
+  exigir(jr.length === 1 && jr[0].cara === tp.id && jr[0].canto === rs.id && jr[0].eje === 'y' && jr[0].cola && jr[0].cantidad >= 5, 'la tabla de respaldo debería ir pegada y atornillada a la tapa por su canto de abajo');
+  // Su cara de atrás queda 'aire' mm antes de los asientos en toda su altura
+  const aireR = cfgI.trasero.respaldoAire;
+  for (let y = rs.y; y <= rs.y + rs.sy; y += 10) {
+    let sup = PERFIL_MAMPARO[PERFIL_MAMPARO.length - 1][1];
+    for (let i = 1; i < PERFIL_MAMPARO.length; i++) {
+      if (y <= PERFIL_MAMPARO[i][0]) {
+        const [y0, d0] = PERFIL_MAMPARO[i - 1];
+        const [y1, d1] = PERFIL_MAMPARO[i];
+        sup = d0 + ((d1 - d0) * (y - y0)) / (y1 - y0);
+        break;
+      }
+    }
+    exigir(cfgI.van.largo + sup - (rs.z + rs.sz) >= aireR - 1e-6, `la tabla de respaldo toca los asientos a ${y} mm de altura`);
+  }
+  // La canilla no choca con la tabla
+  const cn = data.equipos.find((q) => q.id === 'canilla');
+  exigir(cn.z + cn.sz <= rs.z, 'la canilla debería quedar delante de la tabla de respaldo');
+  // El vinilo cubre toda la cara de adelante
+  const vin = data.decos.find((d) => /^Vinilo de mosaico/.test(d.nombre));
+  exigir(vin && vin.x === rs.x && vin.sx === rs.sx && vin.sy === rs.sy && vin.z < rs.z, 'el vinilo debería cubrir la cara de adelante de la tabla de respaldo');
+  // Es la última pieza del mueble trasero: no corre ningún id de las demás
+  exigir(tra[tra.length - 1] === rs, 'la tabla de respaldo debería ser la última pieza del mueble trasero');
+}
 // Orden del mueble trasero, visto desde la puerta trasera: eléctrico a la izquierda, cocina al centro y agua a la derecha
 const eqE = (id) => e3.equipos.find((q) => q.id === id) || data.equipos.find((q) => q.id === id);
 const centroX = (id) => eqE(id).x + eqE(id).sx / 2;

@@ -16,9 +16,9 @@ export default {
     bomba: { nombre: '12 V water pump', nota: 'On the jerrycan shelf, behind the drawer under the sink' },
     canilla: { nombre: 'Tap', nota: 'On the top panel (Tapa), next to the sink' },
     nevera: {
-      nombre: 'Compressor fridge (Alpicool G22, 25 L)',
-      nota: 'Electrical section, on top, resting on its shelf; opens through a cut-out in the top panel (Tapa), on the left',
-      estado: 'To buy: Alpicool G22, 25 L (about 2,000 kr)',
+      nombre: 'Compressor fridge (Alpicool K25, 25 L)',
+      nota: 'Electrical section, on top, resting on its fixed shelf; its lid and touch panel stick out through a cut-out in the top panel (Tapa), on the left',
+      estado: 'To buy: Alpicool K25, 25 L (about 2,000 kr)',
     },
     anafe: { nombre: 'Portable 2-burner cartridge hob', nota: 'Stored on its edge behind the kitchen door. Taken out and used loose on the top panel, with the cartridge connected', estado: 'To buy: confirm dimensions' },
     cartucho: { nombre: 'Gas cartridge CV 300 (connected)', nota: 'Standing in the storage space, next to the hob', estado: 'To buy' },
@@ -440,10 +440,10 @@ export default {
       busqueda: 'install roof skylight campervan',
     },
     nevera: {
-      descripcion: '12 V compressor fridge of 25 L, top-opening (Alpicool G22: 585 x 335 x 350 mm). It goes in the electrical section (left) of the rear unit, above the battery compartment, with the lid flush with the worktop.',
+      descripcion: '12 V compressor fridge of 25 L, top-opening (Alpicool K25: 585 x 335 x 350 mm). It goes in the electrical section (left) of the rear unit, above the battery compartment, with its lid and touch panel sticking out of the worktop (about 20 mm).',
       ubicacion: 'Electrical section, on top, behind the fixed front with vents (grey). Opens upwards through a cut-out in the top panel (Tapa), on the left.',
       consejos: [
-        'Cut the top panel (Tapa), over the electrical section, with the fridge template (585 x 335) and leave the height of the open lid free.',
+        'Cut the top panel (Tapa), over the electrical section, with the fridge template (585 x 335 plus 2 mm clearance per side) so it fits snugly without rattling, and leave the height of the open lid free.',
         'It measures 585 without handles and about 598 with them: the section is 620, so about 22 mm are left. Confirm with the real fridge.',
         'Leave air around it: the compressor needs to breathe (vent below and above the fixed front, and the gap behind). Check the manual for how much it needs on each side.',
         'Dedicated line in the fuse box, without a switch.',

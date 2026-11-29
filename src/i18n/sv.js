@@ -409,6 +409,8 @@ export default {
       divisor2: 'Kökets slut (x)',
       fondoInclinado: 'Lutande baksida (följer plåtväggen och sätena)',
       aireFondo: 'Spel för den lutande baksidan (mm)',
+      respaldoAlto: 'Stänkskydd: höjd över toppskivan (0 = inget)',
+      respaldoAire: 'Stänkskydd: spel mot sätena (mm)',
     },
     cama: {
       ancho: 'Bredd ihopfälld',
@@ -451,7 +453,7 @@ export default {
     equipos: {
       bateria: { x: 'Batteri 150 Ah: längd', y: 'Batteri 150 Ah: höjd', z: 'Batteri 150 Ah: bredd' },
       inversor: { x: 'Växelriktare: bredd', z: 'Växelriktare: längd' },
-      nevera: { x: 'Kylbox: bredd', y: 'Kylbox: höjd', z: 'Kylbox: djup' },
+      nevera: { x: 'Kylbox: bredd', y: 'Kylbox: höjd', z: 'Kylbox: djup', sobresale: 'Kylbox: höjd över bänkskivan (uppskattad)' },
       fregadero: { x: 'Diskho: bredd (uppskattad)', z: 'Diskho: djup' },
       bidon: {
         x: 'Vattendunk 20 L: längd (tvärs över lådan)',

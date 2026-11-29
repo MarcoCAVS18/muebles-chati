@@ -98,14 +98,14 @@ En la pestaña Armado, cada paso tiene el botón **Ver armado animado** y la por
 
 Con un clic en una madera aparece, abajo del 3D, una barra de colores pastel para pintarla (otra vez el mismo color, o «Sin color», la deja como estaba). El color se guarda con el proyecto en Firebase (`colorPiezas`, un `{ id: '#rrggbb' }`) y se ve en el 3D, en el modo pieza y en el armado animado. Con «lo que tenemos y lo que falta» prendido manda ese código de colores. Los colores están en `PASTELES` de `src/engine/colores.js`.
 
-## Fondo inclinado del mueble trasero (variante opcional)
+## Fondo inclinado del mueble trasero (el diseño por defecto)
 
-Detrás del mueble trasero, la separación metálica y los asientos dejan un hueco en cuña: mucho en el piso y casi nada arriba. En «Medidas», sección «Mueble trasero», el casillero **Fondo inclinado** (apagado por defecto) cambia el fondo plano por un solo plano inclinado que sigue ese perfil. Con 10 mm de aire (campo «Aire del fondo inclinado») queda a unos 10,9° respecto de la vertical: el mueble gana unos 143 mm de fondo abajo, donde van la batería y los bidones, y pierde unos 14 mm arriba.
+Detrás del mueble trasero, la separación metálica y los asientos dejan un hueco en cuña: mucho en el piso y casi nada arriba. En «Medidas», sección «Mueble trasero», el casillero **Fondo inclinado** (prendido por defecto; los diseños guardados pasan a inclinado una sola vez, y si después lo apagás se respeta) reemplaza el fondo plano por un solo plano inclinado que sigue ese perfil. Con 10 mm de aire (campo «Aire del fondo inclinado») queda a unos 10,9° respecto de la vertical: el mueble gana unos 143 mm de fondo abajo, donde van la batería y los bidones, y pierde unos 14 mm arriba.
 
 - El perfil es lo que se midió con una tanza vertical el 18/11 (igual en todo el ancho, 0 = piso terminado) y está en `src/data/perfilMamparo.js`. El plano sale de ahí (`src/engine/fondoInclinado.js`): el más profundo que no toca nada con el aire pedido. Si volvés a medir, se cambian esos números y se recalcula todo.
 - Con la variante prendida cambian: los dos fondos (parados, con el largo sobre la pendiente, girados en el 3D sobre su borde de abajo), los costados y los dos divisores (borde de atrás cortado en diagonal), la base, los estantes y los apoyos (más largos, hasta la cara de adelante del fondo), el recorrido del cable largo y del cable de la bomba, y el tutorial del mueble trasero (cortes en diagonal y biselado de los cantos). Las demás piezas, los ids y los frentes quedan igual.
 - Los fondos inclinados no entran en el cálculo automático de uniones: sus uniones (cola y tornillos 3,5x20 cada 100 mm a las bases y los divisores) están escritas a mano en `trasero.js` y suman a Fijaciones y Compras.
-- `node scripts/check.mjs` prueba siempre las dos versiones: que el plano no toque lo medido, que los equipos y cables no entren en el fondo y que nada más se mueva.
+- `node scripts/check.mjs` prueba las dos versiones (la plana, apagando el casillero): que el plano no toque lo medido, que los equipos y cables no entren en el fondo y que nada más se mueva.
 
 ## Base reforzada de la cama (variante opcional)
 
@@ -163,6 +163,16 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos); solo el piso del cajón de
   bidones queda de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.
+- Heladera del mueble trasero: Alpicool K25 de 25 L (585 x 335 x 350 mm), a la izquierda sobre el eléctrico y a la vista en el 3D (azul).
+  Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 20 mm sobre
+  la tapa del mueble (`equipos.nevera.sobresale`, ESTIMADO: medirlo con la heladera real). La tapa del mueble lleva un calado de 585 x 335 mm
+  más 2 mm de luz por lado (`equipos.nevera.luz`), así que entra justa y no baila. El check verifica el calado, el asomo y el apoyo del estante.
+- Tabla de respaldo (TRA-65, 910 x 300 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+  agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
+  no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
+  atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
+  que el anafe va a más de 150 mm de la tabla o se pega una chapa de acero o azulejos detrás de las hornallas. Es la última pieza del mueble
+  trasero, así que no corrió ningún id.
 - Mueble derecho: se apoya sobre el pasarruedas derecho. Bajo 43 cm solo queda libre la franja del frente (cerrada con un
   frente ciego) y los dos cajones se acomodan arriba, a partir de los 45 cm.
 - El frente de la cocina y del agua está en z = 1910, 70 mm detrás del frente de la L (z = 1840), donde termina la cama. El anafe
@@ -172,7 +182,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   (470 x 295 x 80 mm como máximo) entra con 3 mm de luz, y un Primus Kinjia de unos 475 mm no entra. Medir el real antes de cortar el
   estante y la puerta.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
-- Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera 420 x 300 x 340 mm,
+- Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
   fregadero 340 de ancho x 400 de fondo, bidones de 20 L de 215 x 400 x 290 mm.
 - Cocinar con un anafe a cartucho dentro de la van produce monóxido: usarlo con la claraboya abierta y con detector de monóxido de carbono.
 - La cama no lleva cajones: cada ventana de los costados la cierra una puerta con bisagras de cazoleta en el borde de abajo que baja hasta el piso, como en las fotos de referencia (Standard Sliding Bed B120). Detrás queda el hueco de guardado del módulo.

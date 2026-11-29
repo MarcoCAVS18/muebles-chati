@@ -409,6 +409,8 @@ export default {
       divisor2: 'End of the kitchen (x)',
       fondoInclinado: 'Sloped back (follows the metal divider and the seats)',
       aireFondo: 'Clearance of the sloped back (mm)',
+      respaldoAlto: 'Splashback board: height above the top panel (0 = no board)',
+      respaldoAire: 'Splashback board: clearance to the seats (mm)',
     },
     cama: {
       ancho: 'Width closed',
@@ -451,7 +453,7 @@ export default {
     equipos: {
       bateria: { x: '150 Ah battery: length', y: '150 Ah battery: height', z: '150 Ah battery: width' },
       inversor: { x: 'Inverter: width', z: 'Inverter: length' },
-      nevera: { x: 'Fridge: width', y: 'Fridge: height', z: 'Fridge: depth' },
+      nevera: { x: 'Fridge: width', y: 'Fridge: height', z: 'Fridge: depth', sobresale: 'Fridge: height above the worktop (estimated)' },
       fregadero: { x: 'Sink: width (estimated)', z: 'Sink: depth' },
       bidon: {
         x: '20 L jerrycan: length (across the drawer)',

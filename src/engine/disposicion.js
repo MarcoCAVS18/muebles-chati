@@ -5,7 +5,7 @@
 // (x = 0 es la pared izquierda):
 //   E  eléctrico (la L, 570 mm de fondo): al piso la batería acostada, el inversor, el DC-DC y los
 //      fusibles, bajo el plano de la cama; sobre la cama, el tablero con interruptores y enchufes
-//      y la heladera de tapa arriba, con la tapa a ras de la mesada
+//      y la heladera de tapa arriba, con la tapa y el panel táctil asomando sobre la mesada
 //   K  cocina (500 mm, angosta): dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
 //   W  agua (500 mm): fregadero arriba, cajón bajo el fregadero y cajón de bidones al piso
 //
@@ -71,9 +71,9 @@ export function disposicionTrasero(cfg) {
     yTablero: yCamaSup + 40,
     yTableroFin: 570, // arriba del tablero empieza el frente fijo de la heladera
   };
-  // Heladera de tapa arriba, sobre el compartimento eléctrico: su tapa queda a ras de la mesada y se abre por un corte de la
-  // tapa (sobre el eléctrico). Va 80 mm detrás del frente: ahí bajan los cables del tablero. Atrás queda un hueco de unos 130 mm para el aire y los cables.
-  E.yNevera = tr.alto - fri.y;
+  // Heladera de tapa arriba, sobre el compartimento eléctrico: la parte de arriba (tapa y panel táctil) asoma `sobresale` mm sobre la
+  // mesada por un corte de la tapa (sobre el eléctrico). Va 80 mm detrás del frente: ahí bajan los cables del tablero. Atrás queda un hueco de unos 130 mm para el aire y los cables.
+  E.yNevera = tr.alto + (fri.sobresale ?? 0) - fri.y;
   E.yEstanteNevera = E.yNevera - t; // estante que la sostiene
   E.zNevera = zInE + 80;
   E.xNevera = t + (d1 - t - fri.x) / 2;
