@@ -198,10 +198,10 @@ if (!(cfgI.trasero.respaldoAlto > 0)) {
   const rs = tra.find((q) => /^Tabla de respaldo/.test(q.nombre));
   const tp = tra.find((q) => /^Tapa \(un solo tablero\)/.test(q.nombre));
   const nv = data.equipos.find((q) => q.id === 'nevera');
-  const tM = cfgI.materiales.respaldo.t;
-  exigir(rs && rs.mat === 'respaldo' && tM === 20, 'debería haber una tabla de respaldo de 20 mm');
-  exigir(rs.sy === cfgI.trasero.respaldoAlto && rs.sz === tM, 'la tabla de respaldo debería medir su alto de respaldoAlto y su grosor');
-  exigir(Math.abs(rs.x - (cfgI.trasero.divisor1 + cfgI.materiales.estructura.t)) < 1e-6 && Math.abs(rs.x + rs.sx - cfgI.trasero.ancho) < 1e-6, 'la tabla de respaldo debería ir de la cara derecha del divisor 1 a la pared derecha');
+  const tM = cfgI.materiales.estructura.t;
+  exigir(rs && rs.mat === 'estructura' && tM === 15, 'debería haber una tabla de respaldo de 15 mm');
+  exigir(rs.sy === cfgI.trasero.respaldoAlto && cfgI.trasero.respaldoAlto === 200 && rs.sz === tM, 'la tabla de respaldo debería medir 200 mm de alto y 15 de grosor');
+  exigir(Math.abs(rs.x - (cfgI.trasero.divisor1 + tM)) < 1e-6 && Math.abs(rs.x + rs.sx - cfgI.trasero.ancho) < 1e-6, 'la tabla de respaldo debería ir de la cara derecha del divisor 1 a la pared derecha');
   exigir(rs.x >= nv.x + nv.sx, 'la tabla de respaldo no debería quedar detrás de la heladera');
   exigir(Math.abs(rs.y - (tp.y + tp.sy)) < 1e-6, 'la tabla de respaldo debería apoyar sobre la tapa');
   exigir(rs.z >= tp.z && rs.z + rs.sz <= tp.z + tp.sz + 1e-6, 'la tabla de respaldo debería apoyar entera sobre la tapa');

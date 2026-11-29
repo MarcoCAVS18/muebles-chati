@@ -73,7 +73,6 @@ export const SECCIONES_CFG = [
       { ruta: 'materiales.fondo.t', etiqueta: 'Placa fondos (mm)' },
       { ruta: 'materiales.medio.t', etiqueta: 'Placa del mueble trasero: fondos y cajones (mm)' },
       { ruta: 'materiales.fina.t', etiqueta: 'Madera sobre el pasarruedas izquierdo (mm)' },
-      { ruta: 'materiales.respaldo.t', etiqueta: 'Tabla de respaldo del mueble trasero (mm)' },
       { ruta: 'materiales.estructura.hojaL', etiqueta: 'Hoja: largo' },
       { ruta: 'materiales.estructura.hojaA', etiqueta: 'Hoja: ancho' },
       { ruta: 'corte.kerf', etiqueta: 'Corte de sierra (mm)' },

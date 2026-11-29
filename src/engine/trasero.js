@@ -351,9 +351,8 @@ export function trasero(ctx, G) {
   if (altoResp > 0) {
     const aireResp = tr.respaldoAire ?? 10;
     const xResp = d1 + t; // desde la cara derecha del divisor 1
-    const tResp = cfg.materiales.respaldo.t; // grosor de la tabla (madera aparte, de 20 mm)
-    const zResp = zB - aireResp - tResp; // la cara de atrás queda a aireResp del plano de los asientos
-    ctx.parte({ grupo: G, nombre: 'Tabla de respaldo (cocina y agua)', mat: 'respaldo', x: xResp, y: tr.alto, z: zResp, sx: x1 - xResp, sy: altoResp, sz: tResp });
+    const zResp = zB - aireResp - t; // la cara de atrás queda a aireResp del plano de los asientos
+    ctx.parte({ grupo: G, nombre: 'Tabla de respaldo (cocina y agua)', mat: 'estructura', x: xResp, y: tr.alto, z: zResp, sx: x1 - xResp, sy: altoResp, sz: t });
     // Vinilo de mosaico en la cara de adelante (solo se ve en el 3D; el vinilo se compra aparte)
     ctx.deco({ grupo: G, nombre: 'Vinilo de mosaico (cara de adelante de la tabla de respaldo)', x: xResp, y: tr.alto, z: zResp - 0.9, sx: x1 - xResp, sy: altoResp, sz: 0.8, color: '#d9d2c3' });
   }
@@ -470,7 +469,7 @@ export function trasero(ctx, G) {
     nombre: 'Canilla',
     x: W.xCanilla,
     y: tr.alto,
-    z: altoResp > 0 ? zB - (tr.respaldoAire ?? 10) - cfg.materiales.respaldo.t - 15 - 30 : zB - 45, // con la tabla de respaldo, 15 mm delante de ella
+    z: altoResp > 0 ? zB - (tr.respaldoAire ?? 10) - t - 15 - 30 : zB - 45, // con la tabla de respaldo, 15 mm delante de ella
     sx: 30,
     sy: 100,
     sz: 30,

@@ -168,7 +168,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 20 mm sobre
   la tapa del mueble (`equipos.nevera.sobresale`, ESTIMADO: medirlo con la heladera real). La tapa del mueble lleva un calado de 585 x 335 mm
   más 2 mm de luz por lado (`equipos.nevera.luz`), así que entra justa y no baila. El check verifica el calado, el asomo y el apoyo del estante.
-- Tabla de respaldo (TRA-65, 910 x 300 x 20 mm, madera aparte `materiales.respaldo`: sale de un retazo y se anota en Compras): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+- Tabla de respaldo (TRA-65, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
   agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
   no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así

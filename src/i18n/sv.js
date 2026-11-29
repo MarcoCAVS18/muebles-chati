@@ -394,7 +394,6 @@ export default {
       fondo: { t: 'Ryggskiva (mm)' },
       medio: { t: 'Bakre möbelns skiva: ryggar och lådor (mm)' },
       fina: { t: 'Trä över vänster hjulhus (mm)' },
-      respaldo: { t: 'Stänkskydd i bakre möbeln (mm)' },
     },
     corte: {
       kerf: 'Sågspår (mm)',

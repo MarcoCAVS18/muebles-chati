@@ -42,8 +42,6 @@ export const CONFIG_INICIAL = {
     medio: { nombre: 'Contrachapado 12 mm', t: 12, hojaL: 2440, hojaA: 1220, densidad: 650 },
     // Madera que se pega sobre la tapa del pasarruedas izquierdo para llegar a la altura de la cama: alcanza con un retazo
     fina: { nombre: 'Madera de 5 mm', t: 5, hojaL: 2440, hojaA: 1220, densidad: 650, retazo: true },
-    // Tabla de respaldo sobre la tapa del mueble trasero (la que lleva el vinilo de mosaico): de 20 mm, alcanza con un retazo
-    respaldo: { nombre: 'Madera de 20 mm', t: 20, hojaL: 2440, hojaA: 1220, densidad: 650, retazo: true },
   },
 
   listones: {
@@ -72,7 +70,7 @@ export const CONFIG_INICIAL = {
     // Tabla de respaldo sobre la tapa de la cocina y el agua (del divisor 1 a la pared derecha): separa de los asientos, lleva el vinilo de
     // mosaico y tapa el fuego del anafe. respaldoAlto: lo que sube sobre la tapa (0 = sin tabla). respaldoAire: lo que queda entre su
     // cara de atrás y el plano de los asientos
-    respaldoAlto: 300,
+    respaldoAlto: 200,
     respaldoAire: 10,
   },
 

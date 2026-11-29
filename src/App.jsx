@@ -137,7 +137,9 @@ export default function App() {
                 if (cm.ranura && cm.ranura.dedo === undefined && (cm.ranura.ancho !== undefined || cm.ranura.margen !== undefined)) cm.ranura = { ...CONFIG_INICIAL.cama.ranura };
                 delete cm.bandejaAncho;
                 // El mueble trasero pasa a llevar siempre el fondo inclinado: un guardado anterior a ese cambio lo recibe una sola vez
-                if (tr && d.disenoV !== DISENO_VERSION) tr.fondoInclinado = true;
+                if (tr && (d.disenoV || 0) < 2) tr.fondoInclinado = true;
+                // La tabla de respaldo baja de 30 a 20 cm de alto (y vuelve a 15 mm de grosor: el campo de la madera aparte ya no existe)
+                if (tr && (d.disenoV || 0) < 3) tr.respaldoAlto = CONFIG_INICIAL.trasero.respaldoAlto;
                 // Con 2 mm de luz las varillas se chocaban al extender: pasan a 4 mm por lado (varilla de 92 mm en ranura de 100)
                 if (cm.luzVarilla === 2) cm.luzVarilla = CONFIG_INICIAL.cama.luzVarilla;
                 delete cm.huecoMueble;

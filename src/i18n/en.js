@@ -394,7 +394,6 @@ export default {
       fondo: { t: 'Back panel board (mm)' },
       medio: { t: 'Rear unit board: back panels and drawers (mm)' },
       fina: { t: 'Wood over the left wheel arch (mm)' },
-      respaldo: { t: 'Splashback board of the rear unit (mm)' },
     },
     corte: {
       kerf: 'Saw kerf (mm)',

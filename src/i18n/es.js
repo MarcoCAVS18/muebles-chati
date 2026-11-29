@@ -394,7 +394,6 @@ export default {
       fondo: { t: 'Placa fondos (mm)' },
       medio: { t: 'Placa del mueble trasero: fondos y cajones (mm)' },
       fina: { t: 'Madera sobre el pasarruedas izquierdo (mm)' },
-      respaldo: { t: 'Tabla de respaldo del mueble trasero (mm)' },
     },
     corte: {
       kerf: 'Corte de sierra (mm)',
