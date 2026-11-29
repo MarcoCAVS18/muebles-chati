@@ -161,8 +161,9 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   apoya contra ese divisor). Por eso el fondo es de dos piezas. Después va la tapa, de un solo tablero de pared a pared (TRA-14,
   1560 x 570 mm con un escalón de 70 mm donde termina la L), que une los dos módulos por arriba. La base queda 20 mm sobre el
   piso y apoya en 6 tiras de canto (adelante, al medio y atrás de cada base). Los fondos, los pisos, los laterales, las traseras
-  y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos); solo el piso del cajón de
-  bidones queda de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
+  y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
+  (el que cierra el eléctrico, el del guardado y el de los bidones, con la cara de arriba a la altura de siempre); solo el piso del cajón de
+  bidones y el estante de la heladera, que cargan peso, quedan de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.
 - Heladera del mueble trasero: Alpicool K25 de 25 L (585 x 335 x 350 mm), a la izquierda sobre el eléctrico y a la vista en el 3D (azul).
   Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 20 mm sobre

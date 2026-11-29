@@ -38,7 +38,7 @@ export const CONFIG_INICIAL = {
   materiales: {
     estructura: { nombre: 'Contrachapado 15 mm', t: 15, hojaL: 2440, hojaA: 1220, densidad: 680 },
     fondo: { nombre: 'Contrachapado 9 mm', t: 9, hojaL: 2440, hojaA: 1220, densidad: 640 },
-    // Placa intermedia del mueble trasero: fondos, pisos, laterales, traseras y delanteras de los cajones (sale de los retazos de 12 mm)
+    // Placa intermedia del mueble trasero: fondos, pisos, laterales, traseras y delanteras de los cajones y los tres estantes sueltos (sale de los retazos de 12 mm)
     medio: { nombre: 'Contrachapado 12 mm', t: 12, hojaL: 2440, hojaA: 1220, densidad: 650 },
     // Madera que se pega sobre la tapa del pasarruedas izquierdo para llegar a la altura de la cama: alcanza con un retazo
     fina: { nombre: 'Madera de 5 mm', t: 5, hojaL: 2440, hojaA: 1220, densidad: 650, retazo: true },

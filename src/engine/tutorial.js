@@ -465,7 +465,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-5',
     titulo: 'Estantes sobre soportes regulables',
-    intro: 'Estos tres estantes no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con cada módulo ya armado, todavía afuera; para llevarlos a la van se sacan. El estante de la heladera es aparte: es fijo y va en el módulo eléctrico.',
+    intro: 'Estos tres estantes son de la placa de 12 mm (salen de los retazos: no cargan peso) y no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con cada módulo ya armado, todavía afuera; para llevarlos a la van se sacan. El estante de la heladera es aparte: es de 15 mm, fijo, y va en el módulo eléctrico.',
     hacer: [
       'Marcá cada soporte con la plantilla: dos por costado, a 50 mm del frente del estante y a 50 mm del fondo.',
       'Taladrá con broca de 5 mm y tope a 8 mm de profundidad. El divisor mide 15 mm y le entran agujeros de los dos lados: nunca más de 8 mm por lado.',
@@ -480,7 +480,10 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         filas: estantes.map((p) => [`${p.id} ${p.nombre}`, `${r0(p.y)} mm`, `${fmt(dimsDe(p)[0])} x ${fmt(dimsDe(p)[1])} mm`]),
       },
     ],
-    ojo: ['La altura es desde el piso de la van, no desde la base del mueble (la base queda a 35 mm del piso con su apoyo): afuera, medila desde abajo del apoyo de la base.'],
+    ojo: [
+      'La altura es desde el piso de la van, no desde la base del mueble (la base queda a 35 mm del piso con su apoyo): afuera, medila desde abajo del apoyo de la base.',
+      'Con 12 mm la cara de arriba de cada estante queda donde estaría con 15 y la de abajo sube 3 mm. Aguantan unos 20 kg repartidos (cuenta rápida: flecha de 1 mm); si en alguno vas a guardar algo más pesado, hacelo de 15 mm.',
+    ],
   });
 
   const marcoE = por(/^Frente eléctrico - montante|^Tablero del panel|^Frente de la heladera - travesaño|^Frente fijo del eléctrico/);

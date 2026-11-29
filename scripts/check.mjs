@@ -190,6 +190,20 @@ for (const e of interiores) {
   exigir(cn.asientos.every(([z, y]) => y >= ALTO_ASIENTO && Math.abs(z - cfgI.van.largo - libre(y)) < 1e-9) && cn.asientos.some(([z, y]) => y === 817 && z === cfgI.van.largo), 'los asientos deberían seguir el perfil medido y tocar el plano a 817 mm');
   exigir(cn.metal.length + cn.asientos.length < PERFIL_MAMPARO.length, 'el hueco entre la chapa y los asientos no debería dibujarse');
 }
+// Los tres estantes sueltos son de la placa de 12 mm con la cara de arriba donde estaría con 15; el de la heladera carga peso y sigue de 15
+{
+  const t15 = cfgI.materiales.estructura.t;
+  const t12 = cfgI.materiales.medio.t;
+  const L0 = disposicionTrasero(cfgI);
+  const tops = { 'Estante que cierra el compartimento eléctrico': L0.E.yEstante, 'Estante sobre el guardado del anafe': L0.K.yEstante, 'Estante sobre los bidones': L0.W.yEstante };
+  for (const [nombre, yAbajo] of Object.entries(tops)) {
+    const e = tra.find((q) => q.nombre.startsWith(nombre));
+    exigir(e && e.mat === 'medio' && e.sy === t12, `${nombre} debería ser de 12 mm`);
+    exigir(Math.abs(e.y + e.sy - (yAbajo + t15)) < 1e-6, `${nombre} debería tener la cara de arriba a la altura de la de 15 mm`);
+  }
+  const eh2 = tra.find((q) => /^Estante de la heladera/.test(q.nombre));
+  exigir(eh2.mat === 'estructura' && eh2.sy === t15, 'el estante de la heladera debería seguir de 15 mm');
+}
 // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (no detrás de la heladera), pegada a la tapa y sin tocar los asientos
 if (!(cfgI.trasero.respaldoAlto > 0)) {
   // Con alto 0 no hay tabla ni vinilo, y la canilla vuelve al fondo de la tapa

@@ -127,12 +127,15 @@ export function trasero(ctx, G) {
     P('Divisor cocina y agua', d2, yPiso, zIn, t, altoDiv, largoInt);
   }
 
-  // Estantes
-  P('Estante que cierra el compartimento eléctrico', sec.E.x0, E.yEstante, E.zIn, sec.E.x1 - sec.E.x0, t, largoHasta(E.zIn, E.yEstante + t, largoIntE));
+  // Estantes. Los tres sueltos (el que cierra el eléctrico, el del guardado y el de los bidones) no cargan peso y salen de los retazos de
+  // 12 mm: la cara de arriba queda a la altura de siempre y se sube la de abajo. El de la heladera carga unos 35 kg: sigue de 15 mm
+  const dEst = t - tb;
+  const Pe = (nombre, x, y, z, sx, sz) => P(nombre, x, y + dEst, z, sx, tb, sz, 'medio');
+  Pe('Estante que cierra el compartimento eléctrico', sec.E.x0, E.yEstante, E.zIn, sec.E.x1 - sec.E.x0, largoHasta(E.zIn, E.yEstante + t, largoIntE));
   // El estante de la heladera empieza 10 mm antes que ella: delante queda libre para que bajen los cables del tablero
   P('Estante de la heladera', sec.E.x0, E.yEstanteNevera, E.zNevera - 10, sec.E.x1 - sec.E.x0, t, largoHasta(E.zNevera - 10, E.yEstanteNevera + t, largoIntE - (E.zNevera - 10 - E.zIn)));
-  P('Estante sobre el guardado del anafe (bajo los cajones de cocina)', sec.K.x0, K.yEstante, zIn, sec.K.x1 - sec.K.x0, t, largoHasta(zIn, K.yEstante + t, largoInt));
-  P('Estante sobre los bidones', sec.W.x0, W.yEstante, zIn, sec.W.x1 - sec.W.x0, t, largoHasta(zIn, W.yEstante + t, largoInt));
+  Pe('Estante sobre el guardado del anafe (bajo los cajones de cocina)', sec.K.x0, K.yEstante, zIn, sec.K.x1 - sec.K.x0, largoHasta(zIn, K.yEstante + t, largoInt));
+  Pe('Estante sobre los bidones', sec.W.x0, W.yEstante, zIn, sec.W.x1 - sec.W.x0, largoHasta(zIn, W.yEstante + t, largoInt));
 
   // Tapa: un solo tablero de pared a pared, atornillado desde arriba a los costados, divisores y marcos. Sobre la sección eléctrica
   // llega hasta la L (570 mm de fondo) y sobre la cocina y el agua hasta los 500 mm: queda un escalón en el lado del frente.
