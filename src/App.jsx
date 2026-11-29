@@ -73,6 +73,7 @@ export default function App() {
   const [mostrarArcos, setMostrarArcos] = useState(true);
   const [mostrarElectrico, setMostrarElectrico] = useState(true);
   const [mostrarAsientos, setMostrarAsientos] = useState(true);
+  const [mostrarChapa, setMostrarChapa] = useState(true);
   const [transparentar, setTransparentar] = useState(false);
   const [verTornillos, setVerTornillos] = useState(false); // dibuja cada tornillo de las uniones en su lugar
   const [camaAbierta, setCamaAbierta] = useState(0);
@@ -398,6 +399,7 @@ export default function App() {
             mostrarArcos={mostrarArcos}
             mostrarElectrico={mostrarElectrico}
             mostrarAsientos={mostrarAsientos}
+            mostrarChapa={mostrarChapa}
             seleccion={seleccion}
             setSeleccion={setSeleccion}
             elemento={elemento}
@@ -447,6 +449,7 @@ export default function App() {
                 { etiqueta: t('capas.equipos'), valor: mostrarEquipos, poner: setMostrarEquipos },
                 { etiqueta: t('capas.electrico'), valor: mostrarElectrico, poner: setMostrarElectrico },
                 { etiqueta: t('capas.asientos'), valor: mostrarAsientos, poner: setMostrarAsientos },
+                { etiqueta: t('capas.chapa'), valor: mostrarChapa, poner: setMostrarChapa },
                 { etiqueta: t('capas.pasarruedas'), valor: mostrarArcos, poner: setMostrarArcos },
                 { etiqueta: t('capas.interior'), valor: transparentar, poner: setTransparentar },
                 { etiqueta: t('capas.tornillos'), valor: verTornillos, poner: setVerTornillos },

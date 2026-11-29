@@ -438,7 +438,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ojo: [
       ...(inc
         ? [
-            `El fondo va inclinado ${fmt(inc.grados)}°: sigue la separación metálica y los asientos. Abajo el mueble gana ${r0(inc.gananciaPiso)} mm de fondo y arriba pierde ${r0(inc.perdidaTecho)} mm, con ${r0(inc.aire)} mm de aire contra el metal y el asiento. Las medidas salen del perfil que mediste con la tanza.`,
+            `El fondo va inclinado ${fmt(inc.grados)}°: sigue la separación metálica y los asientos. Abajo el mueble gana ${r0(inc.gananciaPiso)} mm de fondo y arriba pierde ${r0(inc.perdidaTecho)} mm, con ${r0(inc.aire)} mm de aire contra el metal y el asiento. Las medidas salen del perfil que mediste con la tanza: en el 3D se ve la chapa de la separación y la cara de los asientos (capa «Chapa de la separación»), para ver cómo queda el fondo contra ellas.`,
           ]
         : []),
       `El fondo de ${tm} mm no toca el canto del costado izquierdo (el costado mide 15 mm y el fondo empieza a 15): la escuadra la da la base. Que no se mueva hasta fijarla a la van.`,
@@ -592,7 +592,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       (() => {
         const tb_ = por(/^Tabla de respaldo/)[0];
         return tb_
-          ? `Tabla de respaldo (${tb_.id}, ${r0(tb_.sx)} x ${r0(tb_.sy)} mm): va de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho, y es la que separa la mesada de los asientos. Su cara de atrás queda a ${r0(cfg.trasero.respaldoAire ?? 10)} mm del plano de los asientos y no se pone detrás de la heladera. Pegala y atornillala a la tapa por el canto de abajo (tornillos 4x40 de la tabla de uniones), con la tapa acostada en el taller antes de subirla, porque una vez puesta la tapa no se llega a esos tornillos desde abajo. Vinilo de mosaico en la cara de adelante, con el borde de arriba lijado y sellado.`
+          ? `Tabla de respaldo (${tb_.id}, ${r0(tb_.sx)} x ${r0(tb_.sy)} x ${r0(tb_.sz)} mm): va de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho, y es la que separa la mesada de los asientos. Su cara de atrás queda a ${r0(cfg.trasero.respaldoAire ?? 10)} mm del plano de los asientos y no se pone detrás de la heladera. Pegala y atornillala a la tapa por el canto de abajo (tornillos 4x40 de la tabla de uniones), con la tapa acostada en el taller antes de subirla, porque una vez puesta la tapa no se llega a esos tornillos desde abajo. Vinilo de mosaico en la cara de adelante, con el borde de arriba lijado y sellado.`
           : 'La tabla de respaldo no está activa en este diseño.';
       })(),
     ],

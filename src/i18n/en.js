@@ -62,6 +62,7 @@ export default {
     equipos: 'Water and kitchen',
     electrico: 'Electrical and hoses',
     asientos: 'Seats',
+    chapa: 'Separation plate (measured profile)',
     pasarruedas: 'Wheel arches',
     interior: 'Show interior',
     tornillos: 'Show screws',
@@ -393,6 +394,7 @@ export default {
       fondo: { t: 'Back panel board (mm)' },
       medio: { t: 'Rear unit board: back panels and drawers (mm)' },
       fina: { t: 'Wood over the left wheel arch (mm)' },
+      respaldo: { t: 'Splashback board of the rear unit (mm)' },
     },
     corte: {
       kerf: 'Saw kerf (mm)',

@@ -42,6 +42,8 @@ export const CONFIG_INICIAL = {
     medio: { nombre: 'Contrachapado 12 mm', t: 12, hojaL: 2440, hojaA: 1220, densidad: 650 },
     // Madera que se pega sobre la tapa del pasarruedas izquierdo para llegar a la altura de la cama: alcanza con un retazo
     fina: { nombre: 'Madera de 5 mm', t: 5, hojaL: 2440, hojaA: 1220, densidad: 650, retazo: true },
+    // Tabla de respaldo sobre la tapa del mueble trasero (la que lleva el vinilo de mosaico): de 20 mm, alcanza con un retazo
+    respaldo: { nombre: 'Madera de 20 mm', t: 20, hojaL: 2440, hojaA: 1220, densidad: 650, retazo: true },
   },
 
   listones: {

@@ -88,6 +88,25 @@ export function PlacaCortada({ p, x, y, z, color, opacidad = 1, bordes, onClick,
 // Pieza definida parada que va girada sobre su borde de abajo-atrás (el fondo inclinado del mueble trasero). inc = { y, z, ang }:
 // y y z son el pivote en mm (ya corrido si la vista está explotada) y ang el ángulo respecto de la vertical. Gira en el eje x
 // con la parte de arriba hacia el frente del mueble, por eso el signo menos.
+// Cinta que sigue un perfil de lado: puntos [z, y] de abajo hacia arriba, extruida a lo ancho (de x0 a x0 + ancho). El espesor hacia atrás
+// es solo para que se vea: lo medido es la cara de adelante
+export function CintaPerfil({ puntos, x0, ancho, esp = 12, color, opacidad = 1, bordes }) {
+  const geometria = useMemo(() => {
+    const forma = new THREE.Shape();
+    puntos.forEach(([z, y], i) => (i ? forma.lineTo(m(z), m(y)) : forma.moveTo(m(z), m(y))));
+    for (let i = puntos.length - 1; i >= 0; i--) forma.lineTo(m(puntos[i][0] + esp), m(puntos[i][1]));
+    forma.closePath();
+    return new THREE.ExtrudeGeometry(forma, { depth: m(ancho), bevelEnabled: false });
+  }, [puntos, ancho, esp]);
+  // Misma convención que los costados: el perfil se dibuja en (z, y) y se gira -90 grados en y, así que el ancho sale hacia -x
+  return (
+    <mesh geometry={geometria} position={[m(x0 + ancho), 0, 0]} rotation={[0, -Math.PI / 2, 0]}>
+      <meshStandardMaterial color={color} transparent={opacidad < 1} opacity={opacidad} depthWrite={opacidad >= 1} side={THREE.DoubleSide} />
+      {bordes && <Edges color={bordes} threshold={20} />}
+    </mesh>
+  );
+}
+
 export function Inclinada({ inc, children }) {
   return (
     <group position={[0, m(inc.y), m(inc.z)]} rotation={[-inc.ang, 0, 0]}>

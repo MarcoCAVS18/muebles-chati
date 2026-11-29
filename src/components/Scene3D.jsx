@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { useTranslation } from 'react-i18next';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { Caja, PlacaCortada, Inclinada, COLORES, aplicarFade, m, tieneContorno } from './Piezas3D.jsx';
+import { Caja, PlacaCortada, Inclinada, CintaPerfil, COLORES, aplicarFade, m, tieneContorno } from './Piezas3D.jsx';
 import { PiezaEnfoque, AnotacionesDe, UnionesPieza, aMundo } from './Enfoque.jsx';
 import Tornillos3D from './Tornillos3D.jsx';
 import ArmadoAnimado from './ArmadoAnimado.jsx';
@@ -11,6 +11,7 @@ import { focoDe } from '../engine/secuencia.js';
 import { Piso } from './Piso3D.jsx';
 import { CotasGlobales } from './Cotas3D.jsx';
 import { posarCamara } from '../engine/enfoque.js';
+import { cintasDelPerfil } from '../data/perfilMamparo.js';
 import { rolDe, ROLES, ESTADOS, estadoDe, oscurecer, esColorValido } from '../engine/colores.js';
 import { planAbrir } from '../engine/abrir.js';
 import { useDobleToque, TACTIL } from '../util/pantalla.js';
@@ -198,7 +199,7 @@ function Giro({ pivote, giro, children }) {
 
 function Escena(props) {
   const {
-    data, equiposT, t, elec3d, tramos, van, visibles, mostrarEquipos, mostrarArcos, mostrarElectrico, mostrarAsientos,
+    data, equiposT, t, elec3d, tramos, van, visibles, mostrarEquipos, mostrarArcos, mostrarElectrico, mostrarAsientos, mostrarChapa,
     seleccion, setSeleccion, elemento, setElemento, setHover, vista, transparentar,
     enfoque, setEnfoque, invertir, verContexto, reserva, colores, cotas, estadoMadera, tenemos, colorPiezas, verTornillos, armado, reproductor,
   } = props;
@@ -505,6 +506,9 @@ function Escena(props) {
     c.update();
   });
 
+  // La chapa de la separación y la cara de los asientos, con el perfil que se midió con la tanza
+  const cintasChapa = useMemo(() => cintasDelPerfil(van.largo), [van.largo]);
+
   const seccionDe = useMemo(() => {
     const mapa = {};
     for (const t of tramos) mapa[t.id] = t.seccion;
@@ -541,6 +545,14 @@ function Escena(props) {
           <Caja key={e.nombre} {...e} bordes="#263238" onOver={sobre(e.nombre)} onOut={() => setHover('')} />
         ))}
       {mostrarAsientos && !modoArmado && elec3d.decos.map((d) => <Caja key={d.nombre} {...d} bordes={null} />)}
+
+      {/* Chapa de la separación (parte metálica) y cara de los asientos, igual en todo el ancho: el perfil medido con la tanza. Se ve también al armar */}
+      {mostrarChapa && (
+        <>
+          <CintaPerfil puntos={cintasChapa.metal} x0={0} ancho={van.ancho} color="#8fa4b3" opacidad={0.9} bordes="#455a64" />
+          <CintaPerfil puntos={cintasChapa.asientos} x0={0} ancho={van.ancho} color="#546e7a" opacidad={0.3} bordes="#37474f" />
+        </>
+      )}
 
       {data.partes
         .filter((p) => (modoArmado ? p.grupo === armado.grupo : visibles[p.grupo]) && p.id !== foco)

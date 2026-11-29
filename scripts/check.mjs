@@ -14,7 +14,7 @@ import { rolDe, ROLES, ESTADOS, estadoDe, oscurecer } from '../src/engine/colore
 import { TENEMOS_INICIAL } from '../src/data/stock.js';
 import { planAbrir, llaveCajon } from '../src/engine/abrir.js';
 import { planoFondo } from '../src/engine/fondoInclinado.js';
-import { PERFIL_MAMPARO } from '../src/data/perfilMamparo.js';
+import { PERFIL_MAMPARO, cintasDelPerfil, ALTO_METAL, ALTO_ASIENTO } from '../src/data/perfilMamparo.js';
 
 const data = construir(CONFIG_INICIAL);
 const plan = planificar(data.partes, CONFIG_INICIAL);
@@ -181,6 +181,15 @@ for (const e of interiores) {
   // El calado cae sobre el eléctrico, dentro de la parte de la tapa que llega hasta la L
   exigir(!tp.silueta || h.a1 <= tp.silueta.uEscalon, 'el calado de la heladera debería caer en la parte de la tapa sobre el eléctrico');
 }
+// Cintas del perfil que se dibujan en el 3D: la chapa (hasta ALTO_METAL) y los asientos (desde ALTO_ASIENTO), con z = mamparo + profundidad libre
+{
+  const cn = cintasDelPerfil(cfgI.van.largo);
+  const libre = (y) => PERFIL_MAMPARO.find(([yy]) => yy === y)[1];
+  exigir(cn.metal.length >= 3 && cn.metal[0][1] === 0 && cn.metal[0][0] === cfgI.van.largo + libre(0), 'la chapa debería empezar en el piso con la profundidad medida');
+  exigir(cn.metal.every(([z, y]) => y <= ALTO_METAL && Math.abs(z - cfgI.van.largo - libre(y)) < 1e-9), 'la chapa debería seguir el perfil medido hasta su alto');
+  exigir(cn.asientos.every(([z, y]) => y >= ALTO_ASIENTO && Math.abs(z - cfgI.van.largo - libre(y)) < 1e-9) && cn.asientos.some(([z, y]) => y === 817 && z === cfgI.van.largo), 'los asientos deberían seguir el perfil medido y tocar el plano a 817 mm');
+  exigir(cn.metal.length + cn.asientos.length < PERFIL_MAMPARO.length, 'el hueco entre la chapa y los asientos no debería dibujarse');
+}
 // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (no detrás de la heladera), pegada a la tapa y sin tocar los asientos
 if (!(cfgI.trasero.respaldoAlto > 0)) {
   // Con alto 0 no hay tabla ni vinilo, y la canilla vuelve al fondo de la tapa
@@ -189,10 +198,10 @@ if (!(cfgI.trasero.respaldoAlto > 0)) {
   const rs = tra.find((q) => /^Tabla de respaldo/.test(q.nombre));
   const tp = tra.find((q) => /^Tapa \(un solo tablero\)/.test(q.nombre));
   const nv = data.equipos.find((q) => q.id === 'nevera');
-  const tM = cfgI.materiales.estructura.t;
-  exigir(rs && rs.mat === 'estructura', 'debería haber una tabla de respaldo de 15 mm');
-  exigir(rs.sy === cfgI.trasero.respaldoAlto && rs.sz === tM, 'la tabla de respaldo debería medir su alto de respaldoAlto y 15 mm de grosor');
-  exigir(Math.abs(rs.x - (cfgI.trasero.divisor1 + tM)) < 1e-6 && Math.abs(rs.x + rs.sx - cfgI.trasero.ancho) < 1e-6, 'la tabla de respaldo debería ir de la cara derecha del divisor 1 a la pared derecha');
+  const tM = cfgI.materiales.respaldo.t;
+  exigir(rs && rs.mat === 'respaldo' && tM === 20, 'debería haber una tabla de respaldo de 20 mm');
+  exigir(rs.sy === cfgI.trasero.respaldoAlto && rs.sz === tM, 'la tabla de respaldo debería medir su alto de respaldoAlto y su grosor');
+  exigir(Math.abs(rs.x - (cfgI.trasero.divisor1 + cfgI.materiales.estructura.t)) < 1e-6 && Math.abs(rs.x + rs.sx - cfgI.trasero.ancho) < 1e-6, 'la tabla de respaldo debería ir de la cara derecha del divisor 1 a la pared derecha');
   exigir(rs.x >= nv.x + nv.sx, 'la tabla de respaldo no debería quedar detrás de la heladera');
   exigir(Math.abs(rs.y - (tp.y + tp.sy)) < 1e-6, 'la tabla de respaldo debería apoyar sobre la tapa');
   exigir(rs.z >= tp.z && rs.z + rs.sz <= tp.z + tp.sz + 1e-6, 'la tabla de respaldo debería apoyar entera sobre la tapa');

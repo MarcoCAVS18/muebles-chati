@@ -62,6 +62,7 @@ export default {
     equipos: 'Vatten och kök',
     electrico: 'El och slangar',
     asientos: 'Säten',
+    chapa: 'Skiljeplåt (uppmätt profil)',
     pasarruedas: 'Hjulhus',
     interior: 'Visa insidan',
     tornillos: 'Visa skruvar',
@@ -393,6 +394,7 @@ export default {
       fondo: { t: 'Ryggskiva (mm)' },
       medio: { t: 'Bakre möbelns skiva: ryggar och lådor (mm)' },
       fina: { t: 'Trä över vänster hjulhus (mm)' },
+      respaldo: { t: 'Stänkskydd i bakre möbeln (mm)' },
     },
     corte: {
       kerf: 'Sågspår (mm)',

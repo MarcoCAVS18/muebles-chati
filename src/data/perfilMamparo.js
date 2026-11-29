@@ -20,3 +20,16 @@ export const PERFIL_MAMPARO = [
   [900, 22.5],
   [1000, 38.5],
 ];
+
+// Para dibujarlo en el 3D: dos cintas que siguen el perfil medido, como pares [z, y] de abajo hacia arriba (z = largo del mamparo + la
+// profundidad libre). La parte metálica llega hasta ALTO_METAL; entre ahí y ALTO_ASIENTO hay un hueco que no se dibuja, y de ALTO_ASIENTO
+// para arriba es la cara de los asientos
+export const ALTO_METAL = 255;
+export const ALTO_ASIENTO = 400;
+export function cintasDelPerfil(largoVan) {
+  const aZY = ([y, libre]) => [largoVan + libre, y];
+  return {
+    metal: PERFIL_MAMPARO.filter(([y]) => y <= ALTO_METAL).map(aZY),
+    asientos: PERFIL_MAMPARO.filter(([y]) => y >= ALTO_ASIENTO).map(aZY),
+  };
+}
