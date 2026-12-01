@@ -77,6 +77,11 @@ export function trasero(ctx, G) {
   if (aireBornes < 55) {
     ctx.aviso(`La batería queda a ${Math.round(aireBornes)} mm del estante del compartimento eléctrico: faltan ${Math.round(55 - aireBornes)} mm para los cables de los bornes.`);
   }
+  // Los bidones salen de costado por la abertura de la puerta corrediza de la van: el de atrás tiene que quedar dentro de ella
+  const finBidonAtras = Math.max(...W.bidones.map((b) => b.z + b.sz));
+  if (finBidonAtras > W.zPuertaFin - 3) {
+    ctx.aviso(`El bidón de atrás llega hasta z ${Math.round(finBidonAtras)} mm y la abertura de la puerta corrediza de la van termina en ${Math.round(W.zPuertaFin)} mm: no pasa por la tapa abatible (se pasa ${Math.round(finBidonAtras - W.zPuertaFin + 3)} mm con 3 mm de luz).`);
+  }
   // El anafe entra de canto por el hueco de su puerta y cabe en el guardado, sin rozar los montantes
   const fondoGuardado = zFinHasta(yPiso + eq.anafe.y) - zIn;
   if (eq.anafe.x + 6 > K.puerta.x1 - K.puerta.x0) {
@@ -107,8 +112,20 @@ export function trasero(ctx, G) {
     ...(inc ? bordeInclinado(zFL, 0, tr.alto - t) : {}),
     huecos: [{ tipo: 'puerta', a0: pl.y0, a1: pl.y1, b0: pl.z0 - zFL, b1: pl.z1 - zFL, r: 6 }],
   });
-  if (inc) ctx.parte({ grupo: G, nombre: 'Costado derecho', mat: 'estructura', x: x1 - t, y: 0, z: zF, sx: t, sy: tr.alto - t, ...bordeInclinado(zF, 0, tr.alto - t) });
-  else P('Costado derecho', x1 - t, 0, zF, t, tr.alto - t, prof - tb);
+  // El costado derecho lleva calada la tapa abatible de los bidones (da a la puerta corrediza de la van): la tapa es la pieza que sale del calado
+  const caladoBidones = { tipo: 'puerta', a0: W.tapa.y0, a1: W.tapa.y1, b0: W.tapa.z0 - zF, b1: W.tapa.z1 - zF, r: 6 };
+  ctx.parte({
+    grupo: G,
+    nombre: 'Costado derecho',
+    mat: 'estructura',
+    x: x1 - t,
+    y: 0,
+    z: zF,
+    sx: t,
+    sy: tr.alto - t,
+    ...(inc ? bordeInclinado(zF, 0, tr.alto - t) : { sz: prof - tb }),
+    huecos: [caladoBidones],
+  });
   // El fondo va en dos mitades, una por módulo (el mueble se arma en dos módulos que se unen adentro de la van)
   if (inc) fondoInc('Fondo eléctrico (inclinado)', t, d1);
   else P('Fondo eléctrico (contra el mamparo)', t, yBase, zB - tb, d1, tr.alto - t - yBase, tb, 'medio');
@@ -241,7 +258,7 @@ export function trasero(ctx, G) {
     hx1: hueco.W.x1,
     marco: 'Frente agua',
     huecos: [
-      { nombre: 'Frente cajón de bidones', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc', abre: 'bidon1' },
+      { nombre: 'Puerta de los bidones (bisagra a la izquierda)', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc', abre: 'bidon1' },
       { nombre: 'Frente cajón bajo el fregadero', y0: W.yCajonFregadero, y1: 760 },
     ],
   });
@@ -261,20 +278,54 @@ export function trasero(ctx, G) {
       fino: true,
     });
   }
-  cajon(ctx, {
+  // Bidones: sin cajón. La tapa abatible sale del calado del costado derecho (bisagra abajo, por la cara de afuera: abierta queda horizontal, a
+  // la altura del piso, y sirve de rellano para apoyar el bidón al sacarlo). El piso deslizante es una placa de 12 mm con laminado liso;
+  // detrás de cada bidón, del lado del divisor, va un tope de 12 mm para que no se corran al viajar. Estas cuatro piezas ocupan los
+  // lugares que tenía la caja del cajón (TRA-45 a 48): así casi todas las demás maderas conservan su número (solo se corren las tres últimas,
+  // porque ya no hay delantera de ese cajón).
+  const luzTapa = 2;
+  const nombreTapa = 'Tapa abatible de los bidones (bisagra abajo)';
+  ctx.parte({
     grupo: G,
-    nombre: 'Cajón de bidones',
-    x: W.xCajon,
-    y: W.yCajonBidones,
-    z: zIn + tb,
-    ancho: W.anchoCajon,
-    alto: W.altoCajonBidones,
-    fondo: W.fondoCajonBidones,
-    dir: 'z-',
-    pisoGrueso: true,
-    fino: true,
-    carga: '45 kg o más, dos bidones de 20 L pesan unos 40 kg',
+    nombre: nombreTapa,
+    mat: 'estructura',
+    x: x1 - t,
+    y: W.tapa.y0 + luzTapa,
+    z: W.tapa.z0 + luzTapa,
+    sx: t,
+    sy: W.tapa.y1 - W.tapa.y0 - 2 * luzTapa,
+    sz: W.tapa.z1 - W.tapa.z0 - 2 * luzTapa,
+    color: '#b3e5fc',
+    abre: 'bidon1',
+    lado: 1,
+    bisagraAbajo: true,
   });
+  // Botón push cerca del borde de arriba de la tapa, al centro, hacia la puerta corrediza
+  ctx.boton({ grupo: G, nombre: nombreTapa, eje: 'x+', x: x1, y: W.tapa.y1 - luzTapa - 60, z: (W.tapa.z0 + W.tapa.z1) / 2 });
+  ctx.parte({
+    grupo: G,
+    nombre: 'Piso deslizante de los bidones (placa de 12 mm con laminado liso)',
+    mat: 'medio',
+    x: sec.W.x0,
+    y: yPiso,
+    z: zIn,
+    sx: sec.W.x1 - sec.W.x0,
+    sy: tb,
+    sz: W.zPuertaFin - zIn,
+  });
+  for (const b of W.bidones) {
+    ctx.parte({
+      grupo: G,
+      nombre: `Tope del bidón de ${b.nombre === 'limpia' ? 'agua limpia' : 'aguas grises'} (placa de 12 mm, del lado del divisor)`,
+      mat: 'medio',
+      x: b.x - tb,
+      y: W.yPisoBidones,
+      z: b.z,
+      sx: tb,
+      sy: 60,
+      sz: b.sz,
+    });
+  }
   cajon(ctx, {
     grupo: G,
     nombre: 'Cajón bajo el fregadero',
@@ -311,7 +362,6 @@ export function trasero(ctx, G) {
   // Va delante de los laterales, ancho completo; el frente (que cierra a ras del marco) se atornilla a él desde adentro.
   const delantera = (nombre, x, y, ancho, alto) => P(`${nombre} - delantera`, x, y, zIn, ancho, alto, tb, 'medio');
   for (const c of K.cajones) delantera(c.nombre, K.xCajon, c.y0 + 5, K.anchoCajon, c.y1 - c.y0 - 25);
-  delantera('Cajón de bidones', W.xCajon, W.yCajonBidones, W.anchoCajon, W.altoCajonBidones);
   delantera('Cajón bajo el fregadero', W.xCajon, W.yCajonFregadero, W.anchoCajon, W.altoCajonFregadero);
   // Puerta del costado izquierdo: es la pieza que sale del calado del costado, con 2 mm de luz. Se ve al abrir la puerta lateral
   // de la van y deja a la vista la batería y todos los equipos. Abre hacia afuera, con la bisagra del lado del mamparo.
@@ -344,7 +394,8 @@ export function trasero(ctx, G) {
   // La puerta del guardado tiene la bisagra a la derecha: el botón va cerca del borde izquierdo
   bt('Puerta del guardado del anafe (bisagra a la derecha)', K.puerta.x0 + 2 + 45, K.yEstante - 3 - 60, zF);
   for (const c of K.cajones) bt(`Frente ${c.nombre.toLowerCase()}`, centro(hueco.K), (c.y0 + c.y1) / 2, zF);
-  bt('Frente cajón de bidones', centro(hueco.W), W.yEstante - 3 - 60, zF);
+  // La puerta de los bidones tiene la bisagra a la izquierda: el botón va cerca del borde derecho
+  bt('Puerta de los bidones (bisagra a la izquierda)', hueco.W.x1 - 2 - 45, W.yEstante - 3 - 60, zF);
   bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
 
   // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (la cocina y el agua; detrás de la heladera no va). Separa
@@ -399,8 +450,12 @@ export function trasero(ctx, G) {
   );
 
   // Herrajes
-  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 4, 'Dos en la puerta del guardado del anafe (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta del guardado del anafe (bisagra a la derecha), dos en la puerta de los bidones (bisagra a la izquierda) y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra continua (de piano) de 400 mm', 1, 'Tapa abatible de los bidones: va en el canto de abajo, por la cara de afuera del costado derecho. Tiene que aguantar un bidón de 20 kg al sacarlo');
+  ctx.herraje(G, 'Cadena o cinta limitadora (la tapa queda horizontal)', 2, 'Sostienen la tapa abatible de los bidones abierta, a la altura del piso, para apoyar el bidón al sacarlo');
+  ctx.herraje(G, 'Laminado liso (melamina o HPL) de 550 x 400 mm', 1, 'Se pega sobre el piso deslizante de los bidones, con el lado liso arriba, para que resbalen');
   ctx.herrajeBotones(G); // un botón push por frente: reemplaza al tirador y al imán
+  ctx.herraje(G, 'Conector rápido para manguera de agua (macho y hembra)', 2, 'Uno en la manguera de cada bidón: se sueltan para sacar el bidón por la tapa abatible');
   ctx.herraje(G, 'Soporte regulable de estante', 12, 'Estantes sueltos: el que cierra el eléctrico, el de la cocina y el del agua. El de la heladera es fijo (cola y tornillos)');
   ctx.herraje(G, 'Sifón y desagüe para fregadero', 1, 'Con la salida hacia un bidón de aguas grises o al piso');
   ctx.herraje(G, 'Detector de monóxido de carbono', 1, 'Cocinar con un anafe a cartucho dentro de la van produce monóxido: se usa con ventilación y con el detector instalado');
@@ -442,8 +497,8 @@ export function trasero(ctx, G) {
   });
   // El bidón 1 es el de agua limpia (atrás, cerca de la bomba) y el 2 el de aguas grises (adelante)
   const papeles = [
-    { nombre: 'Bidón de agua limpia (20 L, plano)', color: '#4fc3f7', nota: 'Atrás en el cajón de bidones, girado: la boca y la canilla miran a la pared derecha' },
-    { nombre: 'Bidón de aguas grises (20 L, plano)', color: '#a1887f', nota: 'Adelante en el cajón de bidones, girado: recibe el desagüe del fregadero' },
+    { nombre: 'Bidón de agua limpia (20 L, plano)', color: '#4fc3f7', nota: 'Atrás, sobre el piso deslizante, girado: la boca y la canilla miran a la tapa abatible del costado derecho. Sale de costado por esa tapa' },
+    { nombre: 'Bidón de aguas grises (20 L, plano)', color: '#a1887f', nota: 'Adelante, sobre el piso deslizante, girado: recibe el desagüe del fregadero. Sale de costado por la tapa abatible' },
   ];
   W.bidones.forEach((b, i) => {
     E_({
@@ -456,7 +511,7 @@ export function trasero(ctx, G) {
       sy: b.sy,
       sz: b.sz,
       color: papeles[i].color,
-      estado: 'A comprar: plano con canilla de 416 x 203 x 408 mm (Camping4u o Scandihills). Medirlo al llegar',
+      estado: `A comprar: plano con canilla de ${bid.x} x ${bid.z} x ${bid.y} mm (Camping4u o Scandihills). El grosor está medido; confirmar el resto al llegar`,
       nota: papeles[i].nota,
     });
   });

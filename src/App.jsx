@@ -171,9 +171,11 @@ export default function App() {
               // Un guardado con el anafe empotrado en la tapa (de 70 mm de alto o menos, con la garrafa de gas fija) pasa al anafe portátil
               // a cartucho que se guarda de canto: cambió lo que significan x, y y z
               if (an && an.y < 150) d.cfg.equipos.anafe = { ...CONFIG_INICIAL.equipos.anafe };
-              // Un guardado con el bidón de 215 x 400 x 290 pasa al bidón plano de 416 x 203 x 408
+              // Un guardado con el bidón de 215 x 400 x 290 pasa al bidón plano de 416 x 190 x 408
               const bd = d.cfg.equipos && d.cfg.equipos.bidon;
               if (bd && bd.x === 215 && bd.y === 400 && bd.z === 290) d.cfg.equipos.bidon = { ...CONFIG_INICIAL.equipos.bidon };
+              // Con el grosor medido (190 mm) el bidón de 203 mm estimado pasa a 190 una sola vez; si ya lo cambiaron a mano, se respeta
+              if (bd && (d.disenoV || 0) < 5 && bd.x === 416 && bd.y === 408 && bd.z === 203) bd.z = CONFIG_INICIAL.equipos.bidon.z;
               setCfg(mezclar(CONFIG_INICIAL, d.cfg));
             }
             // Un guardado viejo no trae los consumos nuevos: se suman los que falten
@@ -185,14 +187,14 @@ export default function App() {
               setColorPiezas(
                 Object.fromEntries(
                   Object.entries(d.colorPiezas)
-                    .map(([id, v]) => [idsViejos ? idMigrado(id) : id, v])
+                    .map(([id, v]) => [idsViejos ? idMigrado(id, d.idsV || 1) : id, v])
                     .filter(([id, v]) => id && esColorValido(v))
                 )
               );
             }
             // Si la lista inicial creció desde que se guardó, las maderas nuevas se suman una vez
             if (Array.isArray(d.tenemos)) {
-              const ids = d.tenemos.filter((x) => typeof x === 'string').map((x) => (idsViejos ? idMigrado(x) : x)).filter(Boolean);
+              const ids = d.tenemos.filter((x) => typeof x === 'string').map((x) => (idsViejos ? idMigrado(x, d.idsV || 1) : x)).filter(Boolean);
               setTenemos(d.stockV === STOCK_VERSION ? ids : [...new Set([...ids, ...TENEMOS_INICIAL])]);
             }
           }

@@ -162,14 +162,22 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   1560 x 500 mm, sin escalón: la sección eléctrica tiene la misma profundidad que las otras), que une los dos módulos por arriba. La base queda 20 mm sobre el
   piso y apoya en 6 tiras de canto (adelante, al medio y atrás de cada base). Los fondos, los pisos, los laterales, las traseras
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
-  (el que cierra el eléctrico, el del guardado y el de los bidones, con la cara de arriba a la altura de siempre); solo el piso del cajón de
-  bidones y el estante de la heladera, que cargan peso, quedan de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
+  (el que cierra el eléctrico, el del guardado y el de los bidones, con la cara de arriba a la altura de siempre); solo el estante de la
+  heladera, que carga peso, queda de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
+- Bidones del mueble trasero: ya no van en cajón (cargado se manejaba mal). Apoyan sobre un piso deslizante de 12 mm con laminado liso
+  (TRA-46), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-47 y 48). Salen de
+  costado por una tapa abatible (TRA-45, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
+  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Por delante queda una puerta común (TRA-33, bisagra a la
+  izquierda) para llegar a las mangueras. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
+  abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
+  atrás no pasa, el modelo avisa. Las piezas TRA-45 a 48 ocupan los lugares de la caja del cajón, así que casi todos los números se
+  conservan (solo se corren los últimos tres; un guardado viejo los pasa solo).
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.
 - Heladera del mueble trasero: Alpicool K25 de 25 L (585 x 335 x 350 mm), a la izquierda sobre el eléctrico y a la vista en el 3D (azul).
   Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 20 mm sobre
   la tapa del mueble (`equipos.nevera.sobresale`, ESTIMADO: medirlo con la heladera real). La tapa del mueble lleva un calado de 585 x 335 mm
   más 2 mm de luz por lado (`equipos.nevera.luz`), así que entra justa y no baila. El check verifica el calado, el asomo y el apoyo del estante.
-- Tabla de respaldo (TRA-65, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+- Tabla de respaldo (TRA-64, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
   agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
   no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
@@ -185,7 +193,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   estante y la puerta.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
 - Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
-  fregadero 340 de ancho x 400 de fondo, bidones de 20 L de 215 x 400 x 290 mm.
+  fregadero 340 de ancho x 400 de fondo, bidones de 20 L de 416 x 190 x 408 mm (el grosor está medido).
 - Cocinar con un anafe a cartucho dentro de la van produce monóxido: usarlo con la claraboya abierta y con detector de monóxido de carbono.
 - La cama no lleva cajones: cada ventana de los costados la cierra una puerta con bisagras de cazoleta en el borde de abajo que baja hasta el piso, como en las fotos de referencia (Standard Sliding Bed B120). Detrás queda el hueco de guardado del módulo.
 - La cama es como la del instructivo (paso 10): dos módulos, uno de 120 cm (cabecera) y otro de 60 cm (pie), unidos con dos

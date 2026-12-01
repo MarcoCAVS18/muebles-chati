@@ -10,7 +10,7 @@
 //       izquierda: electricidad al piso (batería, inversor, DC-DC, fusibles) y arriba interruptores,
 //                  enchufes y la heladera, con la tapa asomando de la mesada; esta sección llegaba a 570 mm (la L); con la cama colocada quedó en 500 mm, igual que las otras
 //       centro:    dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
-//       derecha:   grifo y fregadero, con dos bidones al piso (uno de agua limpia y uno de aguas grises)
+//       derecha:   grifo y fregadero, con dos bidones al piso (uno de agua limpia y uno de aguas grises) que salen por una tapa abatible del costado
 //   - Cama extensible (71 a 120 cm) de plywood: dos módulos (120 y 60) con ventanas y dos placas en peine cuyas varillas salen al pasillo
 //   - Mueble derecho con cajones, puerta bajo la mesa plegable y alacena alta
 
@@ -133,9 +133,9 @@ export const CONFIG_INICIAL = {
     fusibles: { x: 140, y: 50, z: 90 }, // caja de 9 x 14 cm (el alto es ESTIMADO); va apoyada con el lado de 14 cm hacia el fondo
     inversor: { x: 255, y: 190, z: 95 }, // 25,5 x 19 x 9,5 cm: de frente a la puerta de los equipos
     dcdc: { x: 185, y: 123, z: 67 }, // 18,5 x 12,3 x 6,7 cm: de frente a la puerta de los equipos
-    // Bidón plano de 20 L con canilla (Camping4u / Scandihills). Va girado: el largo a lo ancho del cajón y los dos uno detrás del otro.
-    // La canilla sobresale por el lado del largo (medida estimada con la foto: confirmar al llegar)
-    bidon: { x: 416, y: 408, z: 203, canilla: 40 }, // largo, alto, grosor
+    // Bidón plano de 20 L con canilla (Camping4u / Scandihills). Va girado: el largo a lo ancho del mueble y los dos uno detrás del otro;
+    // salen de costado por la tapa abatible. El grosor lo MIDIÓ Marco (190 mm); el largo, el alto y la canilla siguen ESTIMADOS (foto)
+    bidon: { x: 416, y: 408, z: 190, canilla: 40 }, // largo, alto, grosor
     // Alpicool K25 de 25 L, de tapa arriba: 585 sin manijas (unos 598 con ellas), alto 350, fondo 335. luz: lo que sobra por lado en el
     // calado de la tapa del mueble, por donde asoma la tapa de la heladera: entra justa y no baila. sobresale: lo que asoma la parte de
     // arriba (la tapa y el panel táctil) sobre la tapa del mueble; ESTIMADO, medirlo con la heladera real

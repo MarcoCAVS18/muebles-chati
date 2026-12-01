@@ -457,9 +457,9 @@ export default {
       nevera: { x: 'Kylbox: bredd', y: 'Kylbox: höjd', z: 'Kylbox: djup', sobresale: 'Kylbox: höjd över bänkskivan (uppskattad)' },
       fregadero: { x: 'Diskho: bredd (uppskattad)', z: 'Diskho: djup' },
       bidon: {
-        x: 'Vattendunk 20 L: längd (tvärs över lådan)',
+        x: 'Vattendunk 20 L: längd (tvärs över möbeln)',
         y: 'Vattendunk 20 L: höjd',
-        z: 'Vattendunk 20 L: tjocklek (längs lådan)',
+        z: 'Vattendunk 20 L: tjocklek (längs möbeln)',
         canilla: 'Vattendunk 20 L: hur mycket kranen sticker ut',
       },
       anafe: { x: 'Häll: höjd (dess tjocklek på högkant)', y: 'Häll: bredd (dess höjd på högkant)', z: 'Häll: längd' },

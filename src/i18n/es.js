@@ -457,9 +457,9 @@ export default {
       nevera: { x: 'Heladera: ancho', y: 'Heladera: alto', z: 'Heladera: fondo', sobresale: 'Heladera: lo que asoma sobre la mesada (estimado)' },
       fregadero: { x: 'Fregadero: ancho (estimado)', z: 'Fregadero: fondo' },
       bidon: {
-        x: 'Bidón 20 L: largo (a lo ancho del cajón)',
+        x: 'Bidón 20 L: largo (a lo ancho del mueble)',
         y: 'Bidón 20 L: alto',
-        z: 'Bidón 20 L: grosor (a lo largo del cajón)',
+        z: 'Bidón 20 L: grosor (a lo largo del mueble)',
         canilla: 'Bidón 20 L: lo que sobresale la canilla',
       },
       anafe: { x: 'Anafe: alto (su grosor de canto)', y: 'Anafe: ancho (su alto de canto)', z: 'Anafe: largo' },

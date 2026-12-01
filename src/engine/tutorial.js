@@ -409,7 +409,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
 
   pasos.push({
     id: 'tra-3',
-    titulo: 'Módulo eléctrico (el de la izquierda, en L)',
+    titulo: 'Módulo eléctrico (el de la izquierda)',
     intro: `Es una caja de ${r0(L.d1 + t)} mm de ancho con el costado izquierdo, el divisor 1 como pared derecha, la base y el fondo. Se arma afuera, igual que el otro módulo, y se le ponen ahí mismo los estantes, el marco, el frente y la puerta (pasos siguientes). La cara derecha del divisor 1 es donde después se apoya el otro módulo.`,
     hacer: [
       `Con la base boca abajo, pegá y atornillá los apoyos: adelante, al medio y atrás, a ras de los bordes (tornillos 3,5x30 desde arriba, uno cada 150 mm). La base queda ${L.yBase} mm sobre el piso y sin esto se pandea con la batería.`,
@@ -452,6 +452,13 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: `Es una caja de ${r0(L.x1 - (L.d1 + t))} mm de ancho con el costado derecho, el divisor 2, la base y el fondo. No tiene pared izquierda: la pared es el divisor 1 del otro módulo.`,
     hacer: [
       'Pegá y atornillá los tres apoyos debajo de la base, igual que en el módulo eléctrico.',
+      (() => {
+        const c = por(/^Costado derecho$/)[0];
+        const h = c && (c.huecos || []).find((q) => q.tipo === 'puerta');
+        return h
+          ? `El costado derecho lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}), con el borde de abajo a ${r0(h.a0)} mm del piso de la van: es por donde salen los bidones, de costado, hacia la puerta corrediza. Calalo ahora, con el costado acostado, antes de armar; la pieza que sale del calado es la tapa abatible.`
+          : 'El costado derecho lleva el calado de la tapa abatible de los bidones: calalo antes de armar.';
+      })(),
       'Apoyá el costado derecho acostado y fijale la base (4x40 desde afuera). Parate el divisor 2 sobre la base y atornillalo desde abajo, entre los apoyos.',
       inc
         ? `Pegá el zócalo al frente y el fondo inclinado de ${tm} mm atrás, con cola y los tornillos de la tabla de fijaciones, por la cara del fondo. Biselá a ${fmt(inc.grados)}° los cantos de atrás de la base y del divisor 2.`
@@ -459,7 +466,10 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Como falta la pared izquierda, la caja tiende a abrirse en V: atravesale un listón provisorio arriba (atornillado en los dos extremos) hasta que esté apoyada contra el divisor 1 en la van. Probá en el taller los dos módulos juntos, cara derecha del divisor 1 contra la caja de la cocina: tienen que calzar sin luz.',
     ],
     piezas: [...f(/^(Base|Zócalo frontal) \(cocina y agua\)|^Apoyo bajo la base.*\(cocina y agua\)/), ...f(/^Costado derecho$/), ...f(/^Divisor cocina y agua/), ...f(/^Fondo cocina y agua/)],
-    ojo: ['El costado derecho queda a la vista desde el pasillo: avellaná los tornillos y tapalos con masilla o tapones.'],
+    ojo: [
+      'El costado derecho queda a la vista desde el pasillo: avellaná los tornillos y tapalos con masilla o tapones.',
+      'El calado deja una franja de 15 mm en el borde de adelante del costado: queda pegada y atornillada al montante del frente (los dos trabajan juntos). No la recortes de más.',
+    ],
   });
 
   pasos.push({
@@ -507,10 +517,10 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-7',
     titulo: 'Cajones y correderas',
-    intro: `Cuatro cajones se tiran hacia el pasillo. Cada caja lleva dos laterales, una trasera, un piso y una delantera de ${tm} mm (el piso del cajón de bidones, de 15); el frente se atornilla a la delantera desde adentro.`,
+    intro: `${['Ningún', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis'][cajones.length] || cajones.length} cajones se tiran hacia el pasillo (los bidones ya no van en cajón: ver el paso siguiente). Cada caja lleva dos laterales, una trasera, un piso y una delantera de ${tm} mm; el frente se atornilla a la delantera desde adentro.`,
     hacer: [
       'Armá cada caja: laterales contra los cantos de la trasera y de la delantera (4x40 desde afuera, pretaladrando el canto) y escuadrala con la diagonal.',
-      `El piso va entre los laterales, al ras de abajo: cola y tornillos 4x40 desde afuera por los laterales al canto del piso. Pretaladrá bien centrado: el canto mide ${tm} mm. El de bidones es de 15 mm.`,
+      `El piso va entre los laterales, al ras de abajo: cola y tornillos 4x40 desde afuera por los laterales al canto del piso. Pretaladrá bien centrado: el canto mide ${tm} mm.`,
       'Corredera en el cajón: a ras del canto de adelante del lateral y centrada en el alto del lateral (tabla). Cada lado deja 13 mm de luz: la caja mide el hueco menos 26 mm.',
       'Corredera en el mueble: a la misma altura del piso de la van que la del cajón, a ras del borde de adelante del mueble. Nivelá con un listón de apoyo antes de atornillar.',
       'Colgá la caja y probala sin frente: tiene que correr y frenar sin rozar. Para llevar el módulo a la van sacá los cajones (las correderas se separan con su palanca): se vuelven a colgar adentro.',
@@ -519,8 +529,39 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     piezas: cajones.flatMap((c) => filas(c.piezas, cortes)),
     tablas: [tablaCajones(cajones)],
     ojo: [
-      'El cajón de bidones carga unos 40 kg: usá correderas de carga y fijalas con todos los tornillos que traen, en todos los agujeros.',
       'Los cajones de cocina miden 340 mm de fondo: respetá la medida de la tabla.',
+    ],
+  });
+
+  // Bidones: sin cajón, sobre un piso liso, saliendo de costado por la tapa abatible
+  const pisoBid = por(/^Piso deslizante de los bidones/);
+  const topesBid = por(/^Tope del bidón/);
+  const tapaBid = por(/^Tapa abatible de los bidones/)[0];
+  const bidL = L.W.bidones.find((b) => b.nombre === 'limpia');
+  const bidG = L.W.bidones.find((b) => b.nombre === 'grises');
+  pasos.push({
+    id: 'tra-13',
+    titulo: 'Bidones: piso deslizante, topes y tapa abatible',
+    intro: 'Los bidones no van en cajón: apoyan sobre un piso liso, uno detrás del otro, y salen de costado por la tapa abatible del costado derecho, que da a la puerta corrediza de la van. Esa tapa solo se abre con la puerta de la van abierta. Por delante queda una puerta común, para llegar a las mangueras y a la canilla.',
+    hacer: [
+      pisoBid[0]
+        ? `Piso deslizante (${pisoBid[0].id}): una placa de ${tm} mm de ${r0(pisoBid[0].sx)} x ${r0(pisoBid[0].sz)} mm. Pegale el laminado liso (melamina o HPL) con el lado liso arriba y sellá los cantos. Apoyala sobre la base del módulo de agua, contra el frente y contra el costado derecho, sin atornillarla por arriba: dos tornillos desde abajo.`
+        : 'Piso deslizante: una placa de 12 mm con laminado liso arriba, apoyada sobre la base.',
+      `Topes (${topesBid.map((p) => p.id).join(' y ')}): una placa de ${tm} mm por bidón, pegada al piso del lado del divisor, a ${bidG ? r0(bidG.x - tm) : '?'} mm del costado izquierdo del mueble. Marcá su posición con el bidón real: el tope tiene que tocarlo, no apretarlo.`,
+      bidL && bidG
+        ? `Los bidones quedan a z ${r0(bidG.z)} mm (aguas grises, adelante) y a z ${r0(bidL.z)} mm (agua limpia, atrás), con la canilla y la boca hacia la tapa. El de atrás termina a z ${r0(bidL.z + bidL.sz)} mm: la abertura de la puerta de la van termina a z ${r0(L.W.zPuertaFin)} mm. Medí esa abertura al nivel del piso antes de fijar los topes.`
+        : 'Los bidones van con la canilla y la boca hacia la tapa.',
+      tapaBid
+        ? `Tapa abatible (${tapaBid.id}): sale del calado del costado derecho (${r0(tapaBid.sz)} x ${r0(tapaBid.sy)} mm con 2 mm de luz). Bisagra continua de 400 mm sobre el canto de abajo, por la cara de afuera del costado, y una cadena o cinta limitadora a cada lado para que quede horizontal al abrirse.`
+        : 'Tapa abatible: bisagra continua sobre el canto de abajo y cadenas limitadoras.',
+      'Botón push en el centro de la tapa, cerca del borde de arriba. Para viajar, la tapa queda cerrada y trabada por el botón: los topes y la tapa sujetan los bidones.',
+      'Para sacar un bidón: abrí la puerta de la van, apretá el botón y bajá la tapa. Deslizá el bidón por el piso hasta la tapa horizontal y bajalo de ahí. El de adelante (aguas grises) sale primero.',
+    ],
+    piezas: [...filas(pisoBid, cortes), ...filas(topesBid, cortes), ...filas(tapaBid ? [tapaBid] : [], cortes)],
+    ojo: [
+      'Un bidón lleno pesa unos 20 kg: probá la tapa abierta con un bidón lleno antes de confiar en la bisagra. Si flexiona, agregá otra bisagra o un soporte debajo.',
+      'La puerta corrediza de la van tiene que estar abierta para abrir la tapa. Si no, la tapa pega contra la puerta.',
+      'El piso se moja: sellá los cantos y usá un laminado que no se hinche.',
     ],
   });
 
@@ -528,15 +569,19 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const tapa = por(/^Tapa \(un solo tablero\)/)[0];
   const luzAnafe = inc ? null : Math.round(L.K.guardado.fondo - cfg.equipos.anafe.z);
   const puertaL = por(/^Puerta lateral/)[0];
+  const puertaB = por(/^Puerta de los bidones/)[0];
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
-    intro: 'Hay dos puertas con bisagras de cazoleta: la del guardado del anafe (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones abren con botones push redondos: no hay tiradores.',
+    intro: 'Hay tres puertas con bisagras de cazoleta: la del guardado del anafe (bisagra a la derecha), la de los bidones (bisagra a la izquierda) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores.',
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
       puertaG
         ? `Puerta del guardado del anafe (${puertaG.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaG.sy)} mm. Ponelas a 60 mm de cada punta. El hueco de la puerta empieza después del borde de la cama, así que al abrirse no pasa por debajo de ella.`
         : 'Puerta del guardado del anafe: dos bisagras sobre el canto de la derecha.',
+      puertaB
+        ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la izquierda, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde derecho.`
+        : 'Puerta de los bidones: dos bisagras sobre el canto de la izquierda.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',
@@ -544,7 +589,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en el frente fijo de la heladera (una arriba y una abajo).',
       'Para llevar el módulo a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
-    piezas: [...filas(por(/^Puerta del guardado del anafe/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo de la heladera/), cortes)],
+    piezas: [...filas(por(/^Puerta del guardado del anafe/), cortes), ...filas(por(/^Puerta de los bidones/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo de la heladera/), cortes)],
     tablas: [tablaBotones(data, G)],
     ojo: [
       'Los montantes de 15 mm son muy angostos para la placa de la bisagra. Comprá la bisagra recién cuando tengas el contrachapado en la mano y probá una: puede hacer falta una placa con distanciador o un listón detrás del montante.',
@@ -620,7 +665,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: 'Esto no se improvisa: el orden evita que tengas que desarmar.',
     hacer: [
       'Eléctrica: la hace o la revisa el técnico. Los cables ya van en la pestaña Eléctrica, con calibres, fusibles y largos. La batería se conecta al final.',
-      'Agua: bidón de agua limpia atrás, bomba a la derecha del mueble, manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante.',
+      'Agua: bidón de agua limpia atrás, bomba a la derecha del mueble, manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
       'Fregadero: sifón con la salida hacia el bidón de aguas grises. Probalo con agua antes de tapar.',
       'Cocina: no hay gas fijo. El anafe a cartucho se guarda de canto detrás de su puerta, con los dos cartuchos parados a su lado, y se usa suelto sobre la tapa, en la sección de la cocina. Probá que entra y sale por la puerta antes de cerrar el mueble.',
       'Detector de monóxido y extintor: el detector junto a la cocina, el extintor cerca de la puerta, lejos de la hornalla.',
@@ -639,7 +684,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Cajones: abren y cierran sin rozar, frenan en el tope y los botones traban.',
       'Puertas: cierran a ras, con 2 mm de luz pareja. Los botones traban y sueltan.',
       'Cables y mangueras no rozan nada filoso y pasan por pasacables.',
-      'Hacé una prueba: cargá los bidones llenos (unos 40 kg) y sacá el cajón con la van en plano.',
+      'Hacé una prueba: cargá los bidones llenos (unos 40 kg), abrí la puerta de la van y sacá cada bidón por la tapa abatible, con la van en plano. Tienen que pasar sin rozar el borde de la abertura y la tapa tiene que aguantarlos.',
     ],
     piezas: [],
   });
@@ -649,7 +694,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     titulo: 'Mueble trasero',
     resumen: [
       `Detrás de los asientos, de pared a pared: ${r0(L.x1)} mm de ancho y ${r0(cfg.trasero.alto)} mm de alto, con tres secciones (eléctrica, cocina y agua).`,
-      'Se arma entero afuera, en dos módulos completos (cajas, estantes, marcos, cajones y puertas): el eléctrico (izquierda, en L, más profundo) y el de cocina y agua (derecha). Se llevan a la van, se unen adentro y recién ahí va la tapa, de un solo tablero.',
+      'Se arma entero afuera, en dos módulos completos (cajas, estantes, marcos, cajones y puertas): el eléctrico (izquierda) y el de cocina y agua (derecha). Se llevan a la van, se unen adentro y recién ahí va la tapa, de un solo tablero.',
       'La cama se une después al frente del módulo eléctrico.',
     ],
     lista: listaDe(data, G),

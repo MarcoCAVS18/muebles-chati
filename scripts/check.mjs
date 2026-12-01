@@ -316,8 +316,9 @@ exigir(Kd.puerta.x1 <= Kd.puerta.x0 + 260 && Kd.puerta.x1 - Kd.puerta.x0 >= data
 exigir(tra.some((p) => p.abre === 'nevera' && p.color), 'la puerta de la heladera debería tener color y abrir la heladera');
 exigir(tra.some((p) => p.abre === 'anafe'), 'falta la puerta del guardado del anafe');
 // El cajón de bidones llega hasta el piso, queda bajo la cama y los frentes altos sobre ella
-const frBid = tra.find((p) => p.nombre === 'Frente cajón de bidones');
-exigir(frBid && frBid.y < 30, 'el frente de bidones debería llegar al piso');
+const frBid = tra.find((p) => p.nombre === 'Puerta de los bidones (bisagra a la izquierda)');
+exigir(frBid && frBid.y < 30, 'la puerta de los bidones debería llegar al piso');
+exigir(!tra.some((p) => /Cajón de bidones|Frente cajón de bidones/.test(p.nombre)), 'ya no debería haber cajón de bidones');
 // Sección eléctrica: todo al piso y bajo el plano de la cama; el tablero con interruptores y enchufes, sobre la cama
 for (const id of ['bateria', 'inversor', 'dcdc', 'fusibles', 'fusiblePrincipal']) {
   const e = eqE(id);
@@ -365,7 +366,7 @@ exigir(ele.caminos.some((c) => /lámpara/.test(c.nombre)) && ele.caminos.some((c
 // Botones push: uno por frente, sobre la cara del frente, sin pisar otras piezas
 const cuentaB = {};
 for (const b of data.botones) cuentaB[b.grupo] = (cuentaB[b.grupo] || 0) + 1;
-exigir(cuentaB['Mueble trasero'] === 6 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
+exigir(cuentaB['Mueble trasero'] === 7 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
 const botonesDeco = data.decos.filter((d) => d.forma === 'boton');
 exigir(botonesDeco.length === data.botones.length, 'cada botón debería dibujarse en el 3D');
 for (const b of data.botones) {
@@ -628,7 +629,7 @@ function L_E() {
   const apoyos = tra.filter((p) => /^Apoyo bajo la base/.test(p.nombre));
   exigir(apoyos.length === 6 && apoyos.every((p) => p.y === 0 && Math.abs(p.sy - L.yBase) < 0.5), 'deberían ser 6 apoyos que llenan el hueco entre el piso y la base');
   const delanteras = tra.filter((p) => / - delantera$/.test(p.nombre));
-  exigir(delanteras.length === 4, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
+  exigir(delanteras.length === 3, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
   for (const d of delanteras) {
     const nom = d.nombre.replace(/ - delantera$/, '');
     const lat = tra.find((p) => p.nombre === `${nom} - lateral`);
@@ -663,7 +664,7 @@ function L_E() {
 {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
-    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-23': 'frente', 'TRA-64': 'frente', 'TRA-37': 'interior', 'TRA-38': 'interior', 'TRA-55': 'liston', 'TRA-14': 'horizontal',
+    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-23': 'frente', 'TRA-63': 'frente', 'TRA-37': 'interior', 'TRA-38': 'interior', 'TRA-55': 'liston', 'TRA-14': 'horizontal',
     'TRA-59': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
     'DER-02': 'lateral', 'DER-01': 'interior', 'DER-34': 'interior', 'DER-38': 'horizontal', 'DER-40': 'frente',
   };
@@ -691,11 +692,11 @@ function L_E() {
   const ab = planAbrir(data);
   const cajones = new Set(Object.values(ab.porParte).filter((m) => m.tipo === 'cajon'));
   const puertas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'puerta');
-  exigir(cajones.size === 6, `deberían abrirse 6 cajones y se abren ${cajones.size}`);
-  exigir(puertas.length === 4, `deberían abrirse 4 puertas y se abren ${puertas.length}`);
+  exigir(cajones.size === 5, `deberían abrirse 5 cajones y se abren ${cajones.size}`);
+  exigir(puertas.length === 5, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
   const tapas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'tapa' || m.tipo === 'tapaX');
-  exigir(tapas.length === 3 && tapas.every(([, m]) => Math.abs(Math.abs(m.giro) - Math.PI / 2) < 1e-6), 'las tres puertas de la cama deberían bajar 90 grados sobre su borde de abajo');
-  exigir(tapas.filter(([, m]) => m.tipo === 'tapa').length === 2 && tapas.filter(([, m]) => m.tipo === 'tapaX').length === 1, 'dos puertas bajan hacia el pasillo (eje en z) y la del frente del pie hacia la puerta trasera (eje en x)');
+  exigir(tapas.length === 4 && tapas.every(([, m]) => Math.abs(Math.abs(m.giro) - Math.PI / 2) < 1e-6), 'las tres puertas de la cama y la tapa de los bidones deberían bajar 90 grados sobre su borde de abajo');
+  exigir(tapas.filter(([, m]) => m.tipo === 'tapa').length === 3 && tapas.filter(([, m]) => m.tipo === 'tapaX').length === 1, 'dos puertas de la cama y la tapa de los bidones bajan hacia un costado (eje en z) y la del frente del pie hacia la puerta trasera (eje en x)');
   // Las puertas de los costados giran sobre su borde de abajo, por la cara de afuera: la esquina de abajo no baja y no roza el zócalo
   const pCab = data.partes.find((q) => q.id === 'CAM-10');
   exigir(Math.abs(ab.porParte['CAM-10'].pivote[0] - (pCab.x + pCab.sx)) < 0.01 && Math.abs(ab.porParte['CAM-10'].pivote[1] - pCab.y) < 0.01, 'la puerta del costado debería girar sobre su borde de abajo, por la cara de afuera');
@@ -708,8 +709,9 @@ function L_E() {
   const guardadoP = ab.porParte['TRA-23'];
   exigir(guardadoP && Math.abs(guardadoP.pivote[0] - 963) < 1.5, 'la puerta del guardado del anafe debería girar sobre su borde derecho');
   // La puerta lateral gira sobre el borde del lado del mamparo y se abre hacia el pasillo de la van
-  const lateralP = ab.porParte['TRA-64'];
-  const lat = data.partes.find((q) => q.id === 'TRA-64');
+  const lateralP = ab.porParte['TRA-63'];
+  const lat = data.partes.find((q) => q.id === 'TRA-63');
+  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-63 debería ser la puerta lateral del compartimento eléctrico');
   exigir(lateralP && Math.abs(lateralP.pivote[1] - (lat.z + lat.sz)) < 3, 'la puerta lateral debería girar sobre su borde del lado del mamparo');
 }
 

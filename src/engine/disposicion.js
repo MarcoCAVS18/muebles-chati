@@ -7,7 +7,7 @@
 //      fusibles, bajo el plano de la cama; sobre la cama, el tablero con interruptores y enchufes
 //      y la heladera de tapa arriba, con la tapa y el panel táctil asomando sobre la mesada
 //   K  cocina (500 mm, angosta): dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
-//   W  agua (500 mm): fregadero arriba, cajón bajo el fregadero y cajón de bidones al piso
+//   W  agua (500 mm): fregadero arriba, cajón bajo el fregadero y los bidones al piso (salen de costado, por una tapa abatible)
 //
 // La cama (superficie a 400 mm, 1800 mm de largo) termina contra el frente de la sección E. Al compartimento eléctrico se
 // entra por una puerta en el costado izquierdo; lo que está sobre la cama queda a la vista.
@@ -172,30 +172,34 @@ export function disposicionTrasero(cfg) {
   K.fondoCajonCocina = 340; // cortos: los cajones no llegan al fondo
 
   // --- Sección W: agua ---
+  // Los bidones no van en cajón (con unos 40 kg se manejaban mal): apoyan sobre un piso deslizante de 12 mm y salen de costado, por una
+  // tapa abatible en el costado derecho que queda frente a la puerta corrediza de la van (solo se abre con esa puerta abierta). Van girados
+  // (el largo a lo ancho del mueble) y uno detrás del otro; la canilla y la boca miran a la tapa. El de agua limpia va atrás, cerca de la
+  // bomba; el de aguas grises, adelante. Por delante queda una puerta común, para llegar a las mangueras y a la canilla del bidón.
   const W = {
-    yCajonBidones: yPiso + 1,
-    altoCajonBidones: 260,
-    anchoCajon: hueco.W.x1 - hueco.W.x0 - 26,
+    anchoCajon: hueco.W.x1 - hueco.W.x0 - 26, // el cajón que queda bajo el fregadero
     xCajon: hueco.W.x0 + 13,
   };
-  W.yPisoBidones = W.yCajonBidones + t; // el piso del cajón de bidones es de 15 mm
-  // Los dos bidones planos van girados (el largo a lo ancho del cajón) y uno detrás del otro: de frente no entran
-  // con la canilla en el fondo del cajón. El de agua limpia va atrás, cerca de la bomba; el de aguas grises, adelante.
-  // La canilla y la boca miran hacia la pared derecha.
-  const sepBid = 10;
   const canBid = bid.canilla ?? 0;
-  const zBid0 = zIn + td + 5; // 5 mm de luz contra la delantera del cajón
-  const xBid = W.xCajon + td + 2;
+  const sepBid = 5;
+  W.yPisoBidones = yPiso + tb; // cara de arriba del piso deslizante, donde apoyan los bidones
+  const zBid0 = zIn + 2; // 2 mm de luz contra la puerta de adelante
+  const xBid = x1 - t - 10 - canBid - bid.x; // la canilla queda a 10 mm de la tapa abatible
   W.bidones = [
     { nombre: 'limpia', x: xBid, y: W.yPisoBidones, z: zBid0 + bid.z + sepBid, sx: bid.x, sy: bid.y, sz: bid.z },
     { nombre: 'grises', x: xBid, y: W.yPisoBidones, z: zBid0, sx: bid.x, sy: bid.y, sz: bid.z },
   ];
-  // Fondo del cajón: luz, los dos bidones, separación, luz y la trasera; las correderas vienen de a 50 mm
-  const fondoNecesario = 5 + 2 * bid.z + sepBid + 5 + td;
-  W.fondoCajonBidones = Math.min(Math.ceil(fondoNecesario / 50) * 50, zFondo - (zIn + td));
-  // Sobra a lo ancho: lado interior del cajón menos el largo del bidón con la canilla y las luces
-  W.sobraBidones = W.anchoCajon - 2 * td - (2 + bid.x + canBid + 2);
   W.yEstante = W.yPisoBidones + bid.y + 12; // estante sobre los bidones
+  // Calado del costado derecho: el borde de abajo es la cara de arriba del piso (los bidones salen sin escalón) y el de arriba deja 8 mm
+  // sobre el bidón. A lo largo, desde la cara interior del frente hasta 5 mm detrás del bidón de atrás
+  W.tapa = {
+    y0: W.yPisoBidones,
+    y1: W.yPisoBidones + bid.y + 8,
+    z0: zIn,
+    z1: zBid0 + 2 * bid.z + sepBid + 5,
+  };
+  // La abertura de la puerta corrediza de la van termina antes del mamparo: lo que sobra de calado detrás de ahí no pasa
+  W.zPuertaFin = van.largo - (van.puertaLateral ? van.puertaLateral.desdeMamparo : 0);
   W.yCajonFregadero = 510;
   W.altoCajonFregadero = 120;
   W.fondoCajonFregadero = 260;

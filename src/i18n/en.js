@@ -457,9 +457,9 @@ export default {
       nevera: { x: 'Fridge: width', y: 'Fridge: height', z: 'Fridge: depth', sobresale: 'Fridge: height above the worktop (estimated)' },
       fregadero: { x: 'Sink: width (estimated)', z: 'Sink: depth' },
       bidon: {
-        x: '20 L jerrycan: length (across the drawer)',
+        x: '20 L jerrycan: length (across the unit)',
         y: '20 L jerrycan: height',
-        z: '20 L jerrycan: thickness (along the drawer)',
+        z: '20 L jerrycan: thickness (along the unit)',
         canilla: '20 L jerrycan: how far the tap sticks out',
       },
       anafe: { x: 'Hob: height (its thickness on edge)', y: 'Hob: width (its height on edge)', z: 'Hob: length' },

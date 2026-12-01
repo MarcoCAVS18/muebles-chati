@@ -7,20 +7,35 @@ export const STOCK_VERSION = 3;
 
 // Sube cuando cambia la numeración de las piezas (los ids que guarda el proyecto, como los colores pastel, dejan de coincidir).
 // 2: las tres tapas del mueble trasero pasan a ser una sola (TRA-14) y la madera de 5 mm del pasarruedas es CAM-33.
-export const IDS_VERSION = 2;
+// 3: el cajón de bidones se reemplaza por el piso deslizante, los topes y la tapa abatible (TRA-45 a 48 son piezas nuevas, TRA-62 desaparece
+//    y las tres maderas de después se corren un lugar).
+export const IDS_VERSION = 3;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
 // 4: con la cama colocada, la sección eléctrica del mueble trasero pasa de 570 a 500 mm de profundidad.
-export const DISENO_VERSION = 4;
-// Pasa un id guardado con la numeración anterior a la actual; devuelve null si esa pieza ya no existe.
-export function idMigrado(id) {
+// 5: el bidón mide 190 mm de grosor (medido) y los bidones salen de costado por una tapa abatible, sin cajón.
+export const DISENO_VERSION = 5;
+// Pasa un id guardado con la numeración anterior a la actual (desde = IDS_VERSION con la que se guardó); devuelve null si esa pieza ya no existe.
+export function idMigrado(id, desde = 1) {
   const m = /^(TRA|CAM)-(\d+)$/.exec(id);
   if (!m) return id;
-  const n = Number(m[2]);
+  let n = Number(m[2]);
   const con = (pref, k) => `${pref}-${String(k).padStart(2, '0')}`;
-  if (m[1] === 'TRA') return n === 15 || n === 16 ? null : n > 16 ? con('TRA', n - 2) : id;
-  return n >= 33 ? con('CAM', n + 1) : id;
+  if (m[1] === 'TRA') {
+    // 1 a 2: las tres tapas pasan a ser una (se van TRA-15 y 16)
+    if (desde < 2) {
+      if (n === 15 || n === 16) return null;
+      if (n > 16) n -= 2;
+    }
+    // 2 a 3: la caja del cajón de bidones (TRA-45 a 48) pasa a ser otras piezas y se va su delantera (TRA-62)
+    if (desde < 3) {
+      if (n === 62 || (n >= 45 && n <= 48)) return null;
+      if (n > 62) n -= 1;
+    }
+    return con('TRA', n);
+  }
+  return desde < 2 && n >= 33 ? con('CAM', n + 1) : id;
 }
 export const TENEMOS_INICIAL = [
   'CAM-01', 'CAM-02', 'CAM-03', 'CAM-04', 'CAM-05', 'CAM-06', 'CAM-07',
