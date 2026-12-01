@@ -41,14 +41,19 @@ export default {
       nota: 'Charges the 150 Ah battery from the car battery. On the floor, between the fuse box and the inverter',
     },
     cortacircuitos1: {
-      nombre: '120 A circuit breaker (DC-DC to battery)',
+      nombre: '150 A circuit breaker (DC-DC to battery)',
       nota: 'On the floor, in front of the battery, lever up. Manually cuts the DC-DC line to the battery',
-      estado: 'Still to buy (sold as a pack of 2, with ring terminals)',
+      estado: '150 A manual-reset circuit breaker (all three are the same)',
     },
     cortacircuitos2: {
-      nombre: '120 A circuit breaker (battery to fuse box)',
+      nombre: '150 A circuit breaker (battery to fuse box)',
       nota: 'On the floor, in front of the battery, next to the first one. Manually cuts everything at 12 V that the fuse box feeds',
-      estado: 'Still to buy (sold as a pack of 2, with ring terminals)',
+      estado: '150 A manual-reset circuit breaker (all three are the same)',
+    },
+    cortacircuitos3: {
+      nombre: '150 A circuit breaker (battery to inverter)',
+      nota: 'On the floor, in front of the battery, to the right of the thermostat and below the ANL fuse. Manually cuts the inverter line',
+      estado: '150 A manual-reset circuit breaker (all three are the same)',
     },
     aislante: {
       nombre: 'Insulation under the battery (10 mm foam)',
@@ -107,9 +112,13 @@ export default {
       nombre: 'Battery to the main fuse',
       nota: 'Fuse as close as possible to the positive terminal: it drops straight down to the fuse cover, about 30 cm.',
     },
-    c_fusp_inv: {
-      nombre: 'Main fuse to the inverter',
-      nota: 'Short, thick cable from the fuse to the back of the inverter. It is the heaviest load in the system.',
+    c_fusp_cb3: {
+      nombre: 'Main fuse to circuit breaker 3',
+      nota: 'Short, thick cable: leaves the ANL fuse, passes over the circuit breaker and drops to its input terminal.',
+    },
+    c_cb3_inv: {
+      nombre: 'Circuit breaker 3 to the inverter',
+      nota: 'From the circuit breaker to the back of the inverter, over the other cables. It is the heaviest load in the system. The fuse of this line is the ANL one of the previous run.',
     },
     c_bat_cb2: {
       nombre: 'Battery to circuit breaker 2',
@@ -164,12 +173,12 @@ export default {
       nota: 'The probe is stuck with thermal tape to the side of the battery that faces the front, at mid height and away from the pad, so that it measures the battery temperature and not the heater.',
     },
     c_panel_mando: {
-      nombre: 'Panel to the inverter remote',
-      nota: '2-wire signal cable: switch 5 turns the inverter on or off without touching it. Goes down through a grommet in the shelf.',
+      nombre: 'Remote with screen to the inverter (RJ45 cable)',
+      nota: 'RJ45 cable of the remote with an LCD screen (comes with the inverter; check the length). The remote goes on the front board, next to the switch panel, and turns the inverter on and off and shows its status without touching it. Goes down through a grommet in the shelf. Switch 5 of the panel stays free.',
     },
     c_inv_ench1: {
       nombre: 'Inverter to socket 1 (230 V)',
-      nota: '3-wire cable (live, neutral and earth) through a grommet in the shelf. Always with a circuit breaker downstream of the inverter.',
+      nota: '3-wire cable (live, neutral and earth) through a grommet in the shelf. Protected by the 16 A, 30 mA (type A) RCBO at the inverter output; the value in the table is the calculated minimum.',
     },
     c_ench1_ench2: { nombre: 'Branch from socket 1 to socket 2', nota: 'Same 230 V line.' },
     m_bidon_bomba: {
@@ -228,14 +237,14 @@ export default {
   },
   avisos: {
     autonomia: 'Autonomy without driving is below 1.5 days. Review the loads or add battery.',
-    inversor: 'At full load the inverter draws about {{amp}} A from the battery (at {{v}} V) and more when starting motor loads. Check on the datasheet of the {{ah}} Ah battery that the BMS can deliver that current continuously, and the inverter peak.',
+    inversor: 'At full load the inverter draws about {{amp}} A from the battery (at {{v}} V) and more when starting motor loads. The BMS of the {{ah}} Ah battery is 120 A: enough for the inverter alone, but with the fridge and the lights on at the same time there is little margin.',
     cargadorSupera: 'The actual charging current is higher than the nominal one of the DC-DC.',
     dcdcEntrada: 'DC-DC input: with {{nominal}} A output at {{vCarga}} V, about {{amp}} A of input is calculated (at {{vEntrada}} V and {{ef}} % efficiency). Check the manual of the DC-DC you buy and use the input fuse the manufacturer asks for.',
     dcdcAlternador: 'The DC-DC must be compatible with a smart alternator (the Jumpy is) and needs its ignition signal cable with its own fuse. The ANL fuse goes less than 30 cm from the car battery terminal.',
     heladeraBomba: 'Fridge and pump: the fuse is calculated at 2.5 times the running current because of the motor start-up. Check the manual of each one (some fridges ask for a 15 A fuse and 2.5 mm2 cable).',
-    lado230: 'The 230 V side: the inverter needs a 30 mA RCD and a circuit breaker (6 A). The installer decides whether neutral and earth need to be bonded, depending on the inverter model.',
-    disyuntores120: 'The two 120 A circuit breakers (DC-DC to battery and battery to fuse box) are manual disconnects and last-resort protection (assumption: check on the battery datasheet that 120 A suits its BMS). They do not replace the fuses: a 120 A breaker does not protect a thinner cable, so every line keeps the fuse from the table.',
-    faltan: 'Not yet in the design: a manual disconnect for the inverter line, a shunt or battery monitor and a busbar for the main negative (the 12-way box already has individual negatives, but the negative of the DC-DC, the inverter and the battery needs a busbar).',
+    lado230: 'The 230 V side: between the inverter and the sockets goes a 16 A, 30 mA type A RCBO (RCD with overcurrent protection) in a 5-module IP65 box. Whether the RCBO trips or not depends on whether the inverter bonds neutral and earth: check the inverter manual.',
+    disyuntores150: 'The three 150 A circuit breakers (DC-DC to battery, battery to fuse box and battery to inverter) are manual disconnects. Since the battery BMS is 120 A, the breakers sit above it: they do not protect the battery. The real protection is the BMS and the fuse of each line (125 A ANL on the inverter), which stay.',
+    faltan: 'Not yet placed in the 3D: the 16 A RCBO with its IP65 box, the inverter remote with its screen and the 250 A busbars. There is no shunt: the battery current is read with the Bluetooth app of the BMS.',
     calefactor: 'Battery heater: the 30 W pad goes under the battery, on an insulating sheet, and the thermostat turns it on at 4 degrees and off at 10 (probe taped to the battery, away from the pad). Fed from a 5 A output of the fuse box. Check on the battery label or manual down to what temperature it can be charged (winter in Sweden).',
     caminoPasa: 'Some path exceeds the maximum drop even with the largest cable size on the list: shorten the route.',
     largosCable: 'Cable lengths come from the route drawn in the 3D, with 15 % extra. Measure in the van before cutting.',
@@ -251,7 +260,7 @@ export default {
     1: 'Side ceiling lights (strips 3 and 4, next to the walls)',
     2: 'Flexible lamp (left side)',
     3: 'Water pump',
-    4: 'Inverter (remote)',
+    4: 'Free (unassigned)',
   },
   busquedaCable: {
     dc: '12v van camper wiring installation step by step',
@@ -279,36 +288,46 @@ export default {
       busqueda: 'install DC-DC charger campervan smart alternator',
     },
     bateria: {
-      descripcion: '150 Ah lithium (LiFePO4) battery. Powers the fridge, the lights, the pump and the inverter.',
+      descripcion: 'ECO-WORTHY 12.8 V, 150 Ah lithium (LiFePO4) battery with a 120 A BMS, Bluetooth and low-temperature charge cut-off. Powers the fridge, the lights, the pump and the inverter.',
       ubicacion: 'Electrical section (left) of the rear unit, on the floor, against the back and under the bed plane. It is away from the sink and the kitchen.',
       consejos: [
         'Fix it with a frame or straps: it must not move when braking. The terminals are on top, with about 6 cm free up to the shelf.',
         'It sits on the heating pad and the insulating sheet: in the cold (below 0 degrees) it must not be charged.',
-        'Confirm that the BMS delivers the current the inverter asks for.',
+        'The BMS is 120 A: enough for the inverter (about 98 A at full load), but with other loads at the same time there is little margin. The current is read with the Bluetooth app of the battery (there is no shunt).',
         'The main fuse goes as close as possible to the positive terminal.',
       ],
       busqueda: 'install 12v lithium battery campervan',
     },
     cortacircuitos1: {
-      descripcion: '120 A manual-reset circuit breaker (12-48 V, surface mount, waterproof). Manually cuts the line that charges the battery from the DC-DC and trips on a short circuit.',
+      descripcion: '150 A manual-reset circuit breaker (surface mount). Manually cuts the line that charges the battery from the DC-DC and trips on a short circuit.',
       ubicacion: 'On the floor of the electrical section, in front of the battery (on the left, next to breaker 2), lever up.',
       consejos: [
         'It goes on the positive cable between the DC-DC and the battery, as close as possible to the battery terminal.',
-        'It is a manual disconnect and a last resort: a 120 A breaker does not protect a cable thinner than what that value can carry, so the fuse of the line stays. Check on the battery datasheet that 120 A suits its BMS.',
-        'Sold in pairs, with ring terminals and screws. Tighten both terminals well and fit the rubber cover.',
+        'It is a manual disconnect and a last resort: a 150 A breaker does not protect a cable thinner than what that value can carry, so the fuse of the line stays. It does not protect the battery either: its BMS is 120 A.',
+        'The three breakers are the same. Tighten both terminals well and fit the cover if it comes with one.',
         'To leave the installation without power, lower the lever before touching any cables.',
       ],
-      busqueda: 'install 120A manual reset circuit breaker battery campervan',
+      busqueda: 'install 150A manual reset circuit breaker battery campervan',
     },
     cortacircuitos2: {
-      descripcion: 'Second 120 A manual-reset circuit breaker. Manually cuts everything at 12 V that the fuse box feeds (fridge, lights, pump and heater).',
+      descripcion: 'Second 150 A manual-reset circuit breaker. Manually cuts everything at 12 V that the fuse box feeds (fridge, lights, pump and heater).',
       ubicacion: 'On the floor of the electrical section, in front of the battery, next to breaker 1.',
       consejos: [
-        'It goes on the positive between the battery and the fuse box. The inverter has its own main fuse and does not go through here.',
-        'With this breaker open, the whole 12 V installation is off except the inverter (unless that is cut separately).',
+        'It goes on the positive between the battery and the fuse box. The inverter has its own ANL fuse and its own breaker (number 3) and does not go through here.',
+        'With this breaker open, the whole 12 V installation is off except the inverter, which is cut with breaker 3.',
         'It is the last protection: every output of the box still carries its fuse.',
       ],
-      busqueda: 'install 120A manual reset circuit breaker battery campervan',
+      busqueda: 'install 150A manual reset circuit breaker battery campervan',
+    },
+    cortacircuitos3: {
+      descripcion: 'Third 150 A manual-reset circuit breaker. Manually cuts the inverter line, after its 125 A ANL fuse.',
+      ubicacion: 'On the floor of the electrical section, in front of the battery, to the right of the thermostat and below the ANL fuse.',
+      consejos: [
+        'It goes on the positive between the ANL fuse and the inverter, in that order: first the fuse, right next to the battery, then the breaker.',
+        'It is a manual disconnect: what protects the cable is the 125 A ANL fuse. With this breaker open the inverter has no power.',
+        'To leave the inverter without power before touching its cables, lower the lever.',
+      ],
+      busqueda: 'install 150A manual reset circuit breaker inverter campervan',
     },
     calefactor: {
       descripcion: '12 V silicone heating pad of about 30 W. Keeps the lithium battery above 0 degrees so that it can be charged in the cold.',
@@ -342,9 +361,9 @@ export default {
       busqueda: 'insulate lithium battery cold foam insulation campervan',
     },
     fusiblePrincipal: {
-      descripcion: 'Main fuse of the inverter. Protects the thickest cable of the installation.',
+      descripcion: '125 A ANL fuse of the inverter. Protects the thickest cable of the installation.',
       ubicacion: 'On the floor of the electrical section, next to the end of the battery with the positive terminal and behind the inverter.',
-      consejos: ['Choose the fuse from the cable table in the Electrical tab.', 'Use a good quality fuse holder (MEGA or ANL type).'],
+      consejos: ['It is a 125 A ANL fuse: above what the inverter asks for at full load (about 98 A) and within what the 35 mm2 cable can carry.', 'Use an ANL fuse holder with a cover, right next to the positive terminal of the battery.'],
       busqueda: 'main fuse inverter campervan installation',
     },
     fusibles: {
@@ -359,21 +378,21 @@ export default {
       busqueda: 'install 12v fuse box campervan',
     },
     inversor: {
-      descripcion: 'Inverter that turns the 12 V of the battery into 230 V for the sockets. Already bought. It has an input for a remote switch.',
+      descripcion: 'Starkbaer 1000 W pure sine wave inverter that turns the 12 V of the battery into 230 V for the sockets. Already bought. It comes with a remote with an LCD screen (RJ45 cable).',
       ubicacion: 'Electrical section of the rear unit, on the floor, behind the equipment door and against the kitchen divider.',
-      consejos: ['Short, thick input cables, with a main fuse.', 'Leave ventilation: it gets hot under load.', 'If it has a remote, connect it to switch 5 of the panel.'],
+      consejos: ['Short, thick input cables, with a main fuse.', 'Leave ventilation: it gets hot under load.', 'The remote with a screen connects by RJ45 cable straight to the inverter; it does not go through the switch panel. It goes on the front board, next to the panel (position to be confirmed).', 'The 16 A / 30 mA RCBO goes on the 230 V output, before the sockets.'],
       busqueda: 'install 12v 230v inverter campervan with remote',
     },
     panelSwitches: {
       descripcion: 'Panel with 5 switches. Each one turns a part of the installation on or off.',
       ubicacion: 'On the front board of the electrical section, above the bed, above the fuse box (left of the rear unit).',
-      consejos: ['Each switch has its fuse in the fuse box.', 'Switches 1 and 2 turn on two LED strips each (central and side); 3 is the flexible lamp, 4 the pump and 5 the inverter remote.', 'Label each switch.'],
+      consejos: ['Each switch has its fuse in the fuse box.', 'Switches 1 and 2 turn on two LED strips each (central and side); 3 is the flexible lamp and 4 the pump. Switch 5 stays free (unassigned).', 'Label each switch.'],
       busqueda: 'install 12v switch panel campervan',
     },
     enchufe1: {
       descripcion: '230 V socket with USB-C charging included. Fed from the inverter.',
       ubicacion: 'On the front board of the electrical section, above the bed and above the inverter, for charging a phone and a laptop.',
-      consejos: ['230 V line with a circuit breaker.', 'Use 3-wire cable with earth.', 'Keep the 230 V cable separate from the 12 V ones.'],
+      consejos: ['230 V line with a 16 A, 30 mA (type A) RCBO in its IP65 box.', 'Use 3-wire cable with earth.', 'Keep the 230 V cable separate from the 12 V ones.'],
       busqueda: 'install 230v socket with usb campervan',
     },
     enchufe2: {

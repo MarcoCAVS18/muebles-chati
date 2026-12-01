@@ -410,7 +410,8 @@ exigir(tramoDe('c_panel_bomba').fusible >= 2 * tramoDe('c_panel_bomba').amperes,
 exigir(tramoDe('c_largo').amperes > ELECTRICA_INICIAL.cargadorNominalA, 'la entrada del DC-DC debería calcularse con una corriente mayor que la de salida');
 exigir(tramoDe('c_inv_ench1').fusible === 6, 'la línea de 230 V debería llevar un disyuntor de 6 A');
 exigir(ele.filas.some((f) => f.id === 'inversorEspera'), 'falta el consumo propio del inversor');
-exigir(compras.some((r) => /Interruptor diferencial/.test(r.item)), 'falta el diferencial de 230 V en la lista de compras');
+exigir(compras.some((r) => /RCBO 16 A, 30 mA/.test(r.item)) && compras.some((r) => /Caja IP65 de 5 módulos/.test(r.item)), 'falta el diferencial RCBO de 16 A y su caja IP65 en la lista de compras');
+exigir(!compras.some((r) => /Corte manual para la línea del inversor|Shunt/.test(r.item)), 'el corte del inversor ya es el disyuntor 3 y no hay shunt: no deberían figurar como faltantes');
 exigir(!compras.some((r) => /Fusible 7\.5 A/.test(r.item) && /230/.test(r.nota)), 'la línea de 230 V no debería llevar fusible sino disyuntor');
 // Cocina portátil: el anafe y los dos cartuchos son equipos, y no queda nada de gas fijo
 for (const id of ['anafe', 'cartucho', 'cartucho2']) exigir(data.equipos.some((e) => e.id === id), `falta el equipo ${id}`);
@@ -552,18 +553,29 @@ for (const p of data.partes) {
 const sinContorno = data.partes.find((p) => !contorno(p));
 exigir(describirPieza(sinContorno, CONFIG_INICIAL).lineas[0].tipo === 'recto', 'una pieza recta debería describirse con corte recto a 90 grados');
 
-// ---- Disyuntores de 120 A y calefactor de la batería ----
+// ---- Disyuntores de 150 A y calefactor de la batería ----
 {
   const cb1 = eqE('cortacircuitos1');
   const cb2 = eqE('cortacircuitos2');
-  exigir(cb1 && cb2 && !solapan(cb1, cb2), 'faltan los dos disyuntores de 120 A o se pisan');
-  exigir(cb1.y < 60 && cb2.y < 60 && cb1.x + cb1.sx <= xDiv1 && cb2.x + cb2.sx <= xDiv1, 'los disyuntores deberían ir al piso de la sección eléctrica');
+  const cb3 = eqE('cortacircuitos3');
+  const termo = eqE('termostato');
+  const fusp = eqE('fusiblePrincipal');
+  exigir(cb1 && cb2 && cb3 && !solapan(cb1, cb2) && !solapan(cb2, cb3) && !solapan(cb1, cb3), 'faltan los tres disyuntores de 150 A o se pisan');
+  exigir(!solapan(cb3, termo) && !solapan(cb2, termo) && !solapan(cb3, fusp), 'el disyuntor 3 no debería pisar el termostato ni el fusible ANL');
+  exigir(cb1.y < 60 && cb2.y < 60 && cb3.y < 60 && cb1.x + cb1.sx <= xDiv1 && cb2.x + cb2.sx <= xDiv1 && cb3.x + cb3.sx <= xDiv1, 'los disyuntores deberían ir al piso de la sección eléctrica');
   const unen = (id, a, b) => {
     const c = e3.cables.find((q) => q.id === id);
     return c && c.desde === a && c.hasta === b;
   };
   exigir(unen('c_dcdc_cb1', 'dcdc', 'cortacircuitos1') && unen('c_cb1_bat', 'cortacircuitos1', 'bateria'), 'el disyuntor 1 debería ir entre el DC-DC y la batería');
   exigir(unen('c_bat_cb2', 'bateria', 'cortacircuitos2') && unen('c_cb2_caja', 'cortacircuitos2', 'fusibles'), 'el disyuntor 2 debería ir entre la batería y la caja de fusibles');
+  exigir(unen('c_bat_fusp', 'bateria', 'fusiblePrincipal') && unen('c_fusp_cb3', 'fusiblePrincipal', 'cortacircuitos3') && unen('c_cb3_inv', 'cortacircuitos3', 'inversor'), 'el inversor debería ir batería, fusible ANL, disyuntor 3 e inversor, en ese orden');
+  exigir(!e3.cables.some((c) => c.id === 'c_fusp_inv'), 'el cable directo del fusible al inversor no debería quedar: ahora pasa por el disyuntor 3');
+  exigir(ele.caminos.find((c) => c.id === 'inversor')?.ids.length === 3 && ele.caminos.find((c) => c.id === 'inversor').ok, 'el camino de la batería al inversor debería incluir el disyuntor 3 y cumplir la caída');
+  exigir(tramoDe('c_cb3_inv').sinFusible && tramoDe('c_fusp_cb3').fusible === 125, 'el inversor debería llevar un solo fusible ANL de 125 A');
+  const mando = e3.cables.find((c) => c.id === 'c_panel_mando');
+  exigir(mando && mando.tipo === 'senal' && mando.sinCompra && !ele.cableCompras.some((c) => c.tipo === 'senal' && c.metros > 0.5), 'el mando del inversor va con cable RJ45 propio: no se compra cable de señal para él');
+  exigir(/Libre/.test(ELECTRICA_INICIAL.switches[4]), 'el interruptor 5 debería quedar libre');
   exigir(!e3.cables.some((c) => c.id === 'c_bat_caja' || c.id === 'c_dcdc_bat'), 'los cables viejos sin disyuntor no deberían quedar');
   // Calefactor: piso -> aislante -> almohadilla -> batería, con la almohadilla dentro de la huella de la batería
   const ais = eqE('aislante');
@@ -580,7 +592,7 @@ exigir(describirPieza(sinContorno, CONFIG_INICIAL).lineas[0].tipo === 'recto', '
   exigir(Math.abs(pSonda[2] - bat.z) <= 2 && pSonda[0] > cal.x && pSonda[0] < cal.x + cal.sx + 1, 'la sonda debería tocar la cara de la batería que mira al frente');
   exigir(unen('c_caja_calef', 'fusibles', 'termostato') && unen('c_termo_calef', 'termostato', 'calefactor'), 'el calefactor debería salir de la caja de fusibles por el termostato');
   exigir(compras.some((r) => /Fusible 5 A/.test(r.item)), 'falta el fusible de 5 A del calefactor en la lista de compras');
-  exigir(compras.some((r) => /Disyuntor 120 A \(DC-DC/.test(r.item) && /Falta comprar/.test(r.nota)) && compras.some((r) => /Almohadilla calefactora/.test(r.item) && /Falta comprar/.test(r.nota)), 'los disyuntores y la almohadilla deberían figurar como pendientes de compra');
+  exigir(compras.some((r) => /Disyuntor 150 A \(batería a inversor/.test(r.item)) && compras.some((r) => /Almohadilla calefactora/.test(r.item) && /Falta comprar/.test(r.nota)), 'los tres disyuntores de 150 A deberían figurar en la lista y la almohadilla como pendiente de compra');
   exigir(tramoDe('c_caja_calef').fusible === 5 && tramoDe('c_termo_calef').sinFusible, 'el calefactor debería llevar un solo fusible de 5 A');
   exigir(ele.filas.some((f) => f.id === 'calefBateria') && ele.caminos.some((c) => /calefactor/.test(c.nombre)), 'faltan el consumo y el camino del calefactor');
   // Los bornes de la batería tienen que quedar bajo el estante con lugar para el cable

@@ -41,14 +41,19 @@ export default {
       nota: 'Laddar 150 Ah-batteriet från bilens batteri. På golvet, mellan säkringsboxen och växelriktaren',
     },
     cortacircuitos1: {
-      nombre: 'Automatsäkring 120 A (DC-DC till batteri)',
+      nombre: 'Automatsäkring 150 A (DC-DC till batteri)',
       nota: 'På golvet, framför batteriet, med spaken uppåt. Bryter för hand ledningen från DC-DC till batteriet',
-      estado: 'Ska köpas (säljs i förpackning om 2, med ringkabelskor)',
+      estado: 'Automatsäkring 150 A med manuell återställning (alla tre är likadana)',
     },
     cortacircuitos2: {
-      nombre: 'Automatsäkring 120 A (batteri till säkringsbox)',
+      nombre: 'Automatsäkring 150 A (batteri till säkringsbox)',
       nota: 'På golvet, framför batteriet, bredvid den första. Bryter för hand allt 12 V som säkringsboxen matar',
-      estado: 'Ska köpas (säljs i förpackning om 2, med ringkabelskor)',
+      estado: 'Automatsäkring 150 A med manuell återställning (alla tre är likadana)',
+    },
+    cortacircuitos3: {
+      nombre: 'Automatsäkring 150 A (batteri till växelriktare)',
+      nota: 'På golvet, framför batteriet, till höger om termostaten och under ANL-säkringen. Bryter för hand växelriktarens ledning',
+      estado: 'Automatsäkring 150 A med manuell återställning (alla tre är likadana)',
     },
     aislante: {
       nombre: 'Isolering under batteriet (skumplast 10 mm)',
@@ -107,9 +112,13 @@ export default {
       nombre: 'Batteri till huvudsäkringen',
       nota: 'Säkringen så nära pluspolen som möjligt: kabeln går rakt ner till säkringslocket, cirka 30 cm.',
     },
-    c_fusp_inv: {
-      nombre: 'Huvudsäkring till växelriktaren',
-      nota: 'Kort och grov kabel från säkringen till baksidan av växelriktaren. Det är systemets kraftigaste förbrukare.',
+    c_fusp_cb3: {
+      nombre: 'Huvudsäkring till automatsäkring 3',
+      nota: 'Kort, grov kabel: lämnar ANL-säkringen, går över automatsäkringen och ner till dess ingångspol.',
+    },
+    c_cb3_inv: {
+      nombre: 'Automatsäkring 3 till växelriktaren',
+      nota: 'Från automatsäkringen till växelriktarens baksida, över de andra kablarna. Det är systemets kraftigaste förbrukare. Den här ledningens säkring är ANL-säkringen på föregående sträcka.',
     },
     c_bat_cb2: {
       nombre: 'Batteri till automatsäkring 2',
@@ -164,12 +173,12 @@ export default {
       nota: 'Givaren fästs med värmetålig tejp på den sida av batteriet som vetter framåt, på mitten av höjden och långt från mattan, så att den mäter batteriets temperatur och inte värmarens.',
     },
     c_panel_mando: {
-      nombre: 'Panel till växelriktarens fjärrkontroll',
-      nota: 'Signalkabel med 2 ledare: strömbrytare 5 slår på och av växelriktaren utan att man rör den. Går ner genom en kabelgenomföring i hyllan.',
+      nombre: 'Fjärrkontroll med display till växelriktaren (RJ45-kabel)',
+      nota: 'RJ45-kabel till fjärrkontrollen med LCD-display (följer med växelriktaren; kontrollera längden). Fjärrkontrollen sitter på framskivan, intill brytarpanelen, och slår på och av växelriktaren och visar dess status utan att man rör den. Går ner genom en kabelgenomföring i hyllan. Strömbrytare 5 på panelen är ledig.',
     },
     c_inv_ench1: {
       nombre: 'Växelriktare till uttag 1 (230 V)',
-      nota: 'Kabel med 3 ledare (fas, nolla och jord) genom en kabelgenomföring i hyllan. Alltid med automatsäkring efter växelriktaren.',
+      nota: 'Kabel med 3 ledare (fas, nolla och jord) genom en kabelgenomföring i hyllan. Skyddas av RCBO:n på 16 A, 30 mA (typ A) vid växelriktarens utgång; värdet i tabellen är det beräknade minimivärdet.',
     },
     c_ench1_ench2: { nombre: 'Avgrening från uttag 1 till uttag 2', nota: 'Samma 230 V-ledning.' },
     m_bidon_bomba: {
@@ -228,14 +237,14 @@ export default {
   },
   avisos: {
     autonomia: 'Drifttiden utan körning är under 1,5 dygn. Se över förbrukarna eller lägg till batteri.',
-    inversor: 'Vid full last drar växelriktaren cirka {{amp}} A från batteriet (vid {{v}} V) och mer när motorlaster startar. Kontrollera i databladet för {{ah}} Ah-batteriet att BMS:en kan leverera den strömmen kontinuerligt, samt växelriktarens toppeffekt.',
+    inversor: 'Vid full last drar växelriktaren cirka {{amp}} A från batteriet (vid {{v}} V) och mer när motorlaster startar. BMS:en i {{ah}} Ah-batteriet är på 120 A: det räcker för enbart växelriktaren, men med kylbox och lampor samtidigt blir marginalen liten.',
     cargadorSupera: 'Den verkliga laddströmmen är högre än DC-DC:ns nominella.',
     dcdcEntrada: 'DC-DC-ingång: med {{nominal}} A utgång vid {{vCarga}} V beräknas cirka {{amp}} A ingång (vid {{vEntrada}} V och {{ef}} % verkningsgrad). Kontrollera manualen för den DC-DC som köps och använd den ingångssäkring som tillverkaren anger.',
     dcdcAlternador: 'DC-DC:n måste vara kompatibel med smart generator (Jumpy är det) och behöver sin signalkabel för tändning med egen säkring. ANL-säkringen sitter mindre än 30 cm från bilbatteriets pol.',
     heladeraBomba: 'Kylbox och pump: säkringen beräknas med 2,5 gånger driftströmmen på grund av motorstarten. Kontrollera manualen för respektive apparat (vissa kylboxar kräver 15 A-säkring och 2,5 mm2 kabel).',
-    lado230: '230 V-sidan: växelriktaren behöver en jordfelsbrytare på 30 mA och en automatsäkring (6 A). Installatören avgör om nolla och jord behöver förbindas, beroende på växelriktarens modell.',
-    disyuntores120: 'De två automatsäkringarna på 120 A (DC-DC till batteri och batteri till säkringsbox) är manuella brytare och sista skydd (antagande: kontrollera i batteriets datablad att 120 A passar dess BMS). De ersätter inte säkringarna: en automatsäkring på 120 A skyddar inte en tunnare kabel, så varje ledning behåller säkringen från tabellen.',
-    faltan: 'Finns ännu inte i designen: manuell brytare för växelriktarens ledning, shunt eller batterimonitor och en samlingsskena för huvudminus (säkringsboxen med 12 utgångar har redan individuella minus, men minus från DC-DC, växelriktaren och batteriet behöver en skena).',
+    lado230: '230 V-sidan: mellan växelriktaren och uttagen sitter en RCBO (jordfelsbrytare med överströmsskydd) på 16 A, 30 mA, typ A, i en IP65-låda med 5 moduler. Om RCBO:n löser ut eller inte beror på om växelriktaren förbinder nolla och jord: kontrollera i växelriktarens manual.',
+    disyuntores150: 'De tre automatsäkringarna på 150 A (DC-DC till batteri, batteri till säkringsbox och batteri till växelriktare) är manuella brytare. Eftersom batteriets BMS är på 120 A ligger automatsäkringarna över den: de skyddar inte batteriet. Det verkliga skyddet är BMS:en och säkringen på varje ledning (ANL 125 A på växelriktaren), som finns kvar.',
+    faltan: 'Ännu utan plats i 3D: RCBO:n på 16 A med sin IP65-låda, växelriktarens fjärrkontroll med display och samlingsskenorna på 250 A. Det finns ingen shunt: batteriströmmen läses av med BMS:ens Bluetooth-app.',
     calefactor: 'Batterivärmare: mattan på 30 W ligger under batteriet, på en isolerskiva, och termostaten slår på den vid 4 grader och av vid 10 (givaren fastlimmad på batteriet, långt från mattan). Matas från en 5 A-utgång på säkringsboxen. Kontrollera på batteriets etikett eller i manualen till vilken temperatur det får laddas (vinter i Sverige).',
     caminoPasa: 'Någon väg överskrider största spänningsfallet även med den största kabelarean i listan: korta ner dragningen.',
     largosCable: 'Kabellängderna kommer från dragningen i 3D, med 15 % överskott. Mät i bilen innan du kapar.',
@@ -251,7 +260,7 @@ export default {
     1: 'Sidolampor i taket (slinga 3 och 4, intill väggarna)',
     2: 'Flexibel lampa (vänster sida)',
     3: 'Vattenpump',
-    4: 'Växelriktare (fjärrkontroll)',
+    4: 'Ledig (ej tilldelad)',
   },
   busquedaCable: {
     dc: 'elinstallation 12v husbil camper kablage steg för steg',
@@ -279,36 +288,46 @@ export default {
       busqueda: 'installera DC-DC-laddare husbil smart generator',
     },
     bateria: {
-      descripcion: 'Litiumbatteri (LiFePO4) på 150 Ah. Driver kylboxen, lamporna, pumpen och växelriktaren.',
+      descripcion: 'ECO-WORTHY litiumbatteri (LiFePO4) på 12,8 V och 150 Ah med 120 A BMS, Bluetooth och laddningsstopp vid kyla. Driver kylboxen, lamporna, pumpen och växelriktaren.',
       ubicacion: 'Elavsnittet (vänster) i bakre möbeln, på golvet, mot ryggen och under sängplanet. Det ligger långt från diskhon och köket.',
       consejos: [
         'Fäst det med ram eller remmar: det får inte röra sig vid inbromsning. Polerna sitter upptill, med cirka 6 cm fritt upp till hyllan.',
         'Det vilar på värmemattan och isolerskivan: i kyla (under 0 grader) får det inte laddas.',
-        'Bekräfta att BMS:en levererar den ström som växelriktaren kräver.',
+        'BMS:en är på 120 A: det räcker för växelriktaren (cirka 98 A vid full last), men med andra förbrukare samtidigt blir marginalen liten. Strömmen läses av med batteriets Bluetooth-app (det finns ingen shunt).',
         'Huvudsäkringen placeras så nära pluspolen som möjligt.',
       ],
       busqueda: 'installera 12v litiumbatteri husbil',
     },
     cortacircuitos1: {
-      descripcion: 'Automatsäkring på 120 A med manuell återställning (12-48 V, ytmontering, vattentät). Bryter för hand ledningen som laddar batteriet från DC-DC och löser ut vid kortslutning.',
+      descripcion: 'Automatsäkring på 150 A med manuell återställning (ytmontering). Bryter för hand ledningen som laddar batteriet från DC-DC och löser ut vid kortslutning.',
       ubicacion: 'På golvet i elavsnittet, framför batteriet (till vänster, intill automatsäkring 2), med spaken uppåt.',
       consejos: [
         'Den sitter på pluskabeln mellan DC-DC och batteriet, så nära batteripolen som möjligt.',
-        'Det är en manuell brytare och sista utväg: en automatsäkring på 120 A skyddar inte en tunnare kabel än vad det värdet tål, så ledningens säkring behålls. Kontrollera i batteriets datablad att 120 A passar dess BMS.',
-        'Säljs parvis och levereras med ringkabelskor och skruvar. Dra åt båda polerna ordentligt och sätt på gummiskyddet.',
+        'Det är en manuell brytare och sista utväg: en automatsäkring på 150 A skyddar inte en tunnare kabel än vad det värdet tål, så ledningens säkring behålls. Den skyddar inte heller batteriet: dess BMS är på 120 A.',
+        'De tre automatsäkringarna är likadana. Dra åt båda polerna ordentligt och sätt på skyddet om det medföljer.',
         'För att göra installationen strömlös: fäll ner spaken innan du rör kablarna.',
       ],
-      busqueda: 'installera automatsäkring 120A manuell återställning batteri husbil',
+      busqueda: 'installera automatsäkring 150A manuell återställning batteri husbil',
     },
     cortacircuitos2: {
-      descripcion: 'Andra automatsäkringen på 120 A med manuell återställning. Bryter för hand allt 12 V som säkringsboxen matar (kylbox, lampor, pump och värmare).',
+      descripcion: 'Andra automatsäkringen på 150 A med manuell återställning. Bryter för hand allt 12 V som säkringsboxen matar (kylbox, lampor, pump och värmare).',
       ubicacion: 'På golvet i elavsnittet, framför batteriet, bredvid automatsäkring 1.',
       consejos: [
-        'Den sitter på plus mellan batteriet och säkringsboxen. Växelriktaren har egen huvudsäkring och går inte via den här.',
-        'Med den här automatsäkringen öppen är hela 12 V-installationen av utom växelriktaren (om den inte bryts separat).',
+        'Den sitter på plus mellan batteriet och säkringsboxen. Växelriktaren har egen ANL-säkring och egen automatsäkring (nummer 3) och går inte via den här.',
+        'Med den här automatsäkringen öppen är hela 12 V-installationen av utom växelriktaren, som bryts med automatsäkring 3.',
         'Det är sista skyddet: varje utgång i boxen har fortfarande sin säkring.',
       ],
-      busqueda: 'installera automatsäkring 120A manuell återställning batteri husbil',
+      busqueda: 'installera automatsäkring 150A manuell återställning batteri husbil',
+    },
+    cortacircuitos3: {
+      descripcion: 'Tredje automatsäkringen på 150 A med manuell återställning. Bryter för hand växelriktarens ledning, efter dess ANL-säkring på 125 A.',
+      ubicacion: 'På golvet i elavsnittet, framför batteriet, till höger om termostaten och under ANL-säkringen.',
+      consejos: [
+        'Den sitter på plus mellan ANL-säkringen och växelriktaren, i den ordningen: först säkringen, alldeles intill batteriet, sedan automatsäkringen.',
+        'Det är en manuell brytare: det som skyddar kabeln är ANL-säkringen på 125 A. Med den här automatsäkringen öppen är växelriktaren strömlös.',
+        'För att göra växelriktaren strömlös innan du rör dess kablar: fäll ner spaken.',
+      ],
+      busqueda: 'installera automatsäkring 150A manuell återställning växelriktare husbil',
     },
     calefactor: {
       descripcion: 'Värmematta av silikon, 12 V och cirka 30 W. Håller litiumbatteriet över 0 grader så att det kan laddas i kyla.',
@@ -342,9 +361,9 @@ export default {
       busqueda: 'isolera litiumbatteri kyla skumisolering husbil',
     },
     fusiblePrincipal: {
-      descripcion: 'Växelriktarens huvudsäkring. Skyddar installationens grövsta kabel.',
+      descripcion: 'Växelriktarens ANL-säkring på 125 A. Skyddar installationens grövsta kabel.',
       ubicacion: 'På golvet i elavsnittet, intill den ände av batteriet där pluspolen sitter och bakom växelriktaren.',
-      consejos: ['Välj säkring enligt kabeltabellen på fliken El.', 'Använd en säkringshållare av god kvalitet (typ MEGA eller ANL).'],
+      consejos: ['Det är en ANL-säkring på 125 A: över vad växelriktaren kräver vid full last (cirka 98 A) och inom vad 35 mm2-kabeln tål.', 'Använd en ANL-säkringshållare med lock, alldeles intill batteriets pluspol.'],
       busqueda: 'huvudsäkring växelriktare husbil installation',
     },
     fusibles: {
@@ -359,21 +378,21 @@ export default {
       busqueda: 'installera säkringsbox 12v husbil',
     },
     inversor: {
-      descripcion: 'Växelriktare som omvandlar batteriets 12 V till 230 V för uttagen. Redan köpt. Har ingång för fjärrkontroll.',
+      descripcion: 'Starkbaer växelriktare på 1000 W med ren sinusvåg som omvandlar batteriets 12 V till 230 V för uttagen. Redan köpt. Levereras med fjärrkontroll med LCD-display (RJ45-kabel).',
       ubicacion: 'Elavsnittet i bakre möbeln, på golvet, bakom utrustningsdörren och mot köksskiljeväggen.',
-      consejos: ['Korta och grova ingångskablar, med huvudsäkring.', 'Lämna ventilation: den blir varm under last.', 'Om den har fjärrkontroll, anslut den till strömbrytare 5 på panelen.'],
+      consejos: ['Korta och grova ingångskablar, med huvudsäkring.', 'Lämna ventilation: den blir varm under last.', 'Fjärrkontrollen med display ansluts med RJ45-kabel direkt till växelriktaren och går inte via brytarpanelen. Den sitter på framskivan, intill panelen (läge ska bekräftas).', 'RCBO:n på 16 A / 30 mA sitter på 230 V-utgången, före uttagen.'],
       busqueda: 'installera växelriktare 12v 230v husbil med fjärrkontroll',
     },
     panelSwitches: {
       descripcion: 'Panel med 5 strömbrytare. Var och en slår på eller av en del av installationen.',
       ubicacion: 'På framskivan i elavsnittet, ovanför sängen, ovanför säkringsboxen (till vänster i bakre möbeln).',
-      consejos: ['Varje strömbrytare har sin säkring i säkringsboxen.', 'Strömbrytare 1 och 2 tänder två LED-slingor var (mitten och sidor); 3 är den flexibla lampan, 4 pumpen och 5 växelriktarens fjärrkontroll.', 'Märk varje strömbrytare.'],
+      consejos: ['Varje strömbrytare har sin säkring i säkringsboxen.', 'Strömbrytare 1 och 2 tänder två LED-slingor var (mitten och sidor); 3 är den flexibla lampan och 4 pumpen. Strömbrytare 5 är ledig (ej tilldelad).', 'Märk varje strömbrytare.'],
       busqueda: 'installera brytarpanel 12v husbil',
     },
     enchufe1: {
       descripcion: '230 V-uttag med USB-C-laddning inbyggd. Matas från växelriktaren.',
       ubicacion: 'På framskivan i elavsnittet, ovanför sängen och ovanför växelriktaren, för att ladda mobil och dator.',
-      consejos: ['230 V-ledning med automatsäkring.', 'Använd kabel med 3 ledare med jord.', 'Håll 230 V-kabeln separerad från 12 V-kablarna.'],
+      consejos: ['230 V-ledning med RCBO på 16 A, 30 mA (typ A) i sin IP65-låda.', 'Använd kabel med 3 ledare med jord.', 'Håll 230 V-kabeln separerad från 12 V-kablarna.'],
       busqueda: 'installera 230v uttag med usb husbil',
     },
     enchufe2: {

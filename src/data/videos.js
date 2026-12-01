@@ -91,6 +91,7 @@ export const VIDEOS = {
   fusiblePrincipal: CAJA_FUSIBLES,
   cortacircuitos1: BATERIA,
   cortacircuitos2: CAJA_FUSIBLES,
+  cortacircuitos3: INVERSOR,
   calefactor: BATERIA,
   termostato: BATERIA,
   aislante: BATERIA,

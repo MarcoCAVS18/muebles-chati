@@ -124,13 +124,13 @@ export function listaDeCompras(data, plan, cfg, resElec, elec3d) {
     }
     // Fusibles por cable que lleva protección propia
     const fus = new Map();
-    const disy = new Map();
+    let hayAc = false;
     for (const t of resElec.tramos) {
       // La señal no lleva fusible; los tramos marcados sinFusible ya los protege el fusible o el disyuntor del tramo anterior
       if (t.tipo === 'senal' || t.sinFusible) continue;
       if (t.tipo === 'ac') {
-        // De 230 V: un disyuntor por línea (las dos tomas comparten el del inversor), no un fusible
-        disy.set(t.fusible, 1);
+        // De 230 V: una sola protección para la línea (las dos tomas comparten el diferencial del inversor), no un fusible
+        hayAc = true;
         continue;
       }
       const k = `Fusible ${t.fusible} A`;
@@ -139,15 +139,11 @@ export function listaDeCompras(data, plan, cfg, resElec, elec3d) {
     for (const [item, cantidad] of fus) {
       filas.push({ categoria: 'Cables y protecciones', item, cantidad, nota: 'Uno por línea; la caja de fusibles reparte las de 12 V' });
     }
-    for (const [amp] of disy) {
-      filas.push({ categoria: 'Cables y protecciones', item: `Disyuntor ${amp} A curva B (230 V)`, cantidad: 1, nota: 'A la salida del inversor, antes de las tomas' });
+    if (hayAc) {
+      filas.push({ categoria: 'Cables y protecciones', item: 'Diferencial con protección RCBO 16 A, 30 mA, tipo A (Schneider Resi9 R9D01616)', cantidad: 1, nota: 'A la salida del inversor, antes de las tomas. Confirmar con el manual del inversor si une neutro y tierra' });
+      filas.push({ categoria: 'Cables y protecciones', item: 'Caja IP65 de 5 módulos para riel DIN', cantidad: 1, nota: 'Para el diferencial. Todavía sin lugar en el 3D' });
     }
-    if (disy.size) {
-      filas.push({ categoria: 'Cables y protecciones', item: 'Interruptor diferencial 30 mA (2 polos)', cantidad: 1, nota: 'A la salida del inversor. El técnico confirma el puenteo neutro-tierra' });
-    }
-    filas.push({ categoria: 'Cables y protecciones', item: 'Corte manual para la línea del inversor', cantidad: 1, nota: 'Falta en el diseño: los dos disyuntores de 120 A cubren el DC-DC y la caja de fusibles, no el inversor' });
-    filas.push({ categoria: 'Cables y protecciones', item: 'Shunt o monitor de batería', cantidad: 1, nota: 'Falta en el diseño: confirmar con el técnico' });
-    filas.push({ categoria: 'Cables y protecciones', item: 'Barra para el negativo general', cantidad: 1, nota: 'Falta en el diseño: la caja de 12 salidas ya trae negativos individuales, pero el DC-DC, el inversor y la batería necesitan una barra' });
+    filas.push({ categoria: 'Cables y protecciones', item: 'Barras colectoras 250 A (M8)', cantidad: 1, nota: 'La caja de 12 salidas ya trae negativos individuales, pero el DC-DC, el inversor y la batería necesitan una barra. Todavía sin lugar en el 3D' });
     filas.push({ categoria: 'Cables y protecciones', item: 'Cinta térmica para la sonda del termostato y bridas', cantidad: 1, nota: 'Para pegar la sonda a la batería y sujetar la almohadilla' });
     filas.push({ categoria: 'Cables y protecciones', item: 'Terminales de ojal y termocontraíbles', cantidad: 1, nota: 'Un surtido para todos los calibres' });
     filas.push({ categoria: 'Cables y protecciones', item: 'Pasacables de goma 20 mm', cantidad: 13, nota: 'Estantes, divisores, tablero, fondo y mamparo' });

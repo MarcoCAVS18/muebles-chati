@@ -3,10 +3,12 @@
 //
 // Camino de la energía:
 //   batería del auto (bajo el asiento del acompañante) -> fusible ANL -> cable largo por el piso bajo los asientos
-//   -> hueco inferior del mamparo -> DC-DC -> disyuntor 1 (120 A) -> batería de 150 Ah -> fusible principal -> inversor -> enchufes
-//   batería -> disyuntor 2 (120 A) -> caja de fusibles de 12 salidas -> heladera y panel de 5 interruptores -> 4 tiras LED,
-//   lámpara flexible, bomba y mando del inversor; y una salida propia de 5 A al termostato del calefactor de la batería
+//   -> hueco inferior del mamparo -> DC-DC -> disyuntor 1 (150 A) -> batería de 150 Ah -> fusible ANL de 125 A -> disyuntor 3
+//   (150 A) -> inversor -> diferencial 16 A / 30 mA (todavía sin lugar en el 3D) -> enchufes
+//   batería -> disyuntor 2 (150 A) -> caja de fusibles de 12 salidas -> heladera y panel de 5 interruptores (el 5 queda libre)
+//   -> 4 tiras LED, lámpara flexible y bomba; y una salida propia de 5 A al termostato del calefactor de la batería
 //   (almohadilla bajo la batería sobre una plancha aislante, con la sonda pegada a la batería)
+//   El mando del inversor (pantalla LCD, cable RJ45) va en el tablero junto al panel de interruptores
 //
 // Todo lo eléctrico del mueble está en la sección izquierda (E), al piso y bajo el plano de la cama, con la
 // batería (bornes arriba). El tablero con interruptores y enchufes queda sobre la cama, en el frente de esa misma
@@ -67,20 +69,27 @@ export function electrico3d(cfg) {
     nota: 'Carga la batería de 150 Ah desde la del auto. Al piso, entre la caja de fusibles y el inversor',
   });
 
-  // --- Disyuntores de 120 A de rearme manual (pack de 2) ---
+  // --- Disyuntores de 150 A de rearme manual (los tres iguales) ---
   const c1 = E.cb1;
   const c2 = E.cb2;
-  const cortacircuitos1 = caja('cortacircuitos1', 'Disyuntor 120 A (DC-DC a batería)', c1.x, c1.y, c1.z, c1.sx, c1.sy, c1.sz, {
+  const c3 = E.cb3;
+  const cortacircuitos1 = caja('cortacircuitos1', 'Disyuntor 150 A (DC-DC a batería)', c1.x, c1.y, c1.z, c1.sx, c1.sy, c1.sz, {
     en: EN,
     color: '#212121',
-    estado: 'Falta comprar (se vende en pack de 2, con terminales de ojal)',
+    estado: 'Disyuntor de 150 A con rearme manual (los tres son iguales)',
     nota: 'Al piso, delante de la batería, con la palanca hacia arriba. Corta a mano la línea del DC-DC a la batería',
   });
-  const cortacircuitos2 = caja('cortacircuitos2', 'Disyuntor 120 A (batería a caja de fusibles)', c2.x, c2.y, c2.z, c2.sx, c2.sy, c2.sz, {
+  const cortacircuitos2 = caja('cortacircuitos2', 'Disyuntor 150 A (batería a caja de fusibles)', c2.x, c2.y, c2.z, c2.sx, c2.sy, c2.sz, {
     en: EN,
     color: '#212121',
-    estado: 'Falta comprar (se vende en pack de 2, con terminales de ojal)',
+    estado: 'Disyuntor de 150 A con rearme manual (los tres son iguales)',
     nota: 'Al piso, delante de la batería, al lado del primero. Corta a mano todo lo de 12 V que reparte la caja de fusibles',
+  });
+  const cortacircuitos3 = caja('cortacircuitos3', 'Disyuntor 150 A (batería a inversor)', c3.x, c3.y, c3.z, c3.sx, c3.sy, c3.sz, {
+    en: EN,
+    color: '#212121',
+    estado: 'Disyuntor de 150 A con rearme manual (los tres son iguales)',
+    nota: 'Al piso, delante de la batería, a la derecha del termostato y debajo del fusible ANL. Corta a mano la línea del inversor',
   });
 
   // --- Calefactor de la batería contra el frío: aislante, almohadilla y termostato con sonda ---
@@ -161,7 +170,7 @@ export function electrico3d(cfg) {
   });
 
   const equipos = [
-    bateria, fusibles, fusiblePrincipal, inversor, dcdc, cortacircuitos1, cortacircuitos2, aislante, calefactor, termostato,
+    bateria, fusibles, fusiblePrincipal, inversor, dcdc, cortacircuitos1, cortacircuitos2, cortacircuitos3, aislante, calefactor, termostato,
     panelSwitches, enchufe1, enchufe2,
     ledA, ledB, ledC, ledD, lampara, extractor, bateriaAuto, anlCaja,
   ];
@@ -188,6 +197,9 @@ export function electrico3d(cfg) {
   const yGap = L.E.yEstante + 15 + 28; // altura de los cables en el hueco entre el estante del eléctrico y el de la heladera
   const yBajo = iv.y + iv.sy + 1; // por encima de los equipos de la fila del frente
   const xPan = panelSwitches.x;
+  const xFusp = fusiblePrincipal.x + fusiblePrincipal.sx / 2; // centro del fusible ANL del inversor
+  // Saca los puntos repetidos seguidos (si dos medidas coinciden, el cable no debe tener un tramo de largo cero)
+  const sinRepetidos = (pts) => pts.filter((p, i) => i === 0 || p.some((v, k) => v !== pts[i - 1][k]));
   const yAlto = dcdc.y + dcdc.sy + 14; // los cables del DC-DC pasan por encima de la caja de fusibles
   const yCaja = 100; // el cable del segundo disyuntor a la caja de fusibles pasa por encima de ellos
   const yCalef = 115; // el cable de la caja al termostato pasa por encima de los disyuntores
@@ -287,18 +299,39 @@ export function electrico3d(cfg) {
       nota: 'Fusible lo más cerca posible del borne positivo: baja directo a la tapa del fusible, a unos 30 cm.',
     },
     {
-      id: 'c_fusp_inv',
-      nombre: 'Fusible principal al inversor',
+      id: 'c_fusp_cb3',
+      nombre: 'Fusible principal al disyuntor 3',
       tipo: 'dc',
       desde: 'fusiblePrincipal',
+      hasta: 'cortacircuitos3',
+      video: 'inversor',
+      corriente: 'inversor',
+      puntos: sinRepetidos([
+        [xFusp, 58, fusiblePrincipal.z - 1],
+        [xFusp, 58, fusiblePrincipal.z - 30],
+        [xFusp, 105, fusiblePrincipal.z - 30],
+        [xFusp, 105, c3.z + 20],
+        [c3.x + 62, 105, c3.z + 20],
+        [c3.x + 62, c3.y + c3.sy + 1, c3.z + 20],
+      ]),
+      nota: 'Cable corto y grueso: sale del fusible ANL, pasa por encima del disyuntor y baja a su borne de entrada.',
+    },
+    {
+      id: 'c_cb3_inv',
+      nombre: 'Disyuntor 3 al inversor',
+      tipo: 'dc',
+      desde: 'cortacircuitos3',
       hasta: 'inversor',
       video: 'inversor',
       corriente: 'inversor',
-      puntos: [
-        [fusiblePrincipal.x + fusiblePrincipal.sx / 2, 58, fusiblePrincipal.z - 1],
-        [fusiblePrincipal.x + fusiblePrincipal.sx / 2, 58, inversor.z + inversor.sz + 1],
-      ],
-      nota: 'Cable corto y grueso, del fusible a la parte de atrás del inversor. Es el consumo más fuerte del sistema.',
+      sinFusible: true,
+      puntos: sinRepetidos([
+        [c3.x + 18, c3.y + c3.sy + 1, c3.z + 50],
+        [c3.x + 18, 120, c3.z + 50],
+        [xFusp + 14, 120, c3.z + 50],
+        [xFusp + 14, 120, inversor.z + inversor.sz + 1],
+      ]),
+      nota: 'Del disyuntor a la parte de atrás del inversor, por encima de los demás cables. Es el consumo más fuerte del sistema. El fusible de esta línea es el ANL del tramo anterior.',
     },
     {
       id: 'c_bat_cb2',
@@ -534,8 +567,9 @@ export function electrico3d(cfg) {
     },
     {
       id: 'c_panel_mando',
-      nombre: 'Panel al mando del inversor',
+      nombre: 'Mando con pantalla al inversor (cable RJ45)',
       tipo: 'senal',
+      sinCompra: true, // el cable RJ45 viene con el mando: no se compra cable de señal
       desde: 'panelSwitches',
       hasta: 'inversor',
       video: 'inversor',
@@ -548,7 +582,7 @@ export function electrico3d(cfg) {
         [inversor.x + 100, yBajo + 17, inversor.z + 15],
         [inversor.x + 100, yBajo - 1, inversor.z + 15],
       ],
-      nota: 'Cable de señal de 2 hilos: el interruptor 5 enciende o apaga el inversor sin tocarlo. Baja por un pasacables del estante.',
+      nota: 'Cable RJ45 del mando con pantalla LCD (viene con el inversor; confirmar el largo). El mando va en el tablero, junto al panel de interruptores, y enciende, apaga y muestra el estado del inversor sin tocarlo. Baja por un pasacables del estante. El interruptor 5 del panel queda libre.',
     },
     {
       id: 'c_inv_ench1',
@@ -563,7 +597,7 @@ export function electrico3d(cfg) {
         [inversor.x + 30, enchufe1.y + 25, inversor.z + 40],
         [inversor.x + 30, enchufe1.y + 25, zTr],
       ],
-      nota: 'Cable de 3 hilos (fase, neutro y tierra) por un pasacables del estante. Siempre con disyuntor aguas abajo del inversor.',
+      nota: 'Cable de 3 hilos (fase, neutro y tierra) por un pasacables del estante. Lo protege el diferencial RCBO de 16 A y 30 mA (tipo A) a la salida del inversor; el valor de la tabla es el mínimo calculado.',
     },
     {
       id: 'c_ench1_ench2',

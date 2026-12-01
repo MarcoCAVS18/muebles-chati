@@ -154,7 +154,7 @@ export const CONFIG_INICIAL = {
     calefactor: { x: 150, y: 3, z: 150 }, // almohadilla de silicona 12 V de 30 W, plana (x ancho, y espesor, z fondo)
     aislante: { x: 305, y: 10, z: 230 }, // plancha de espuma aislante bajo la almohadilla; sobresale de la batería
     termostato: { x: 60, y: 35, z: 22 }, // módulo con sonda: enciende a 4 grados y apaga a 10
-    // Disyuntor de 120 A de rearme manual, de montaje en superficie (ESTIMADO: confirmar con el producto). Se monta con la cara hacia arriba
+    // Disyuntor de 150 A de rearme manual, de montaje en superficie (medida ESTIMADA: confirmar con el producto). Se monta con la cara hacia arriba
     cortacircuitos: { x: 80, y: 45, z: 70 },
     panelSwitches: { x: 165, y: 40, z: 25 }, // panel de 16,5 x 4 cm (la profundidad es ESTIMADA)
     enchufe: { x: 50, y: 50, z: 25 }, // 5 x 5 cm (la profundidad es ESTIMADA)
@@ -207,5 +207,5 @@ export const ELECTRICA_INICIAL = {
   eficienciaInversor: 0.85,
   caidaMaxPct: 3,
   margenCable: 1.15, // sobrante de cable en cada tramo
-  switches: ['Luces centrales del techo (tiras 1 y 2, junto a la claraboya)', 'Luces laterales del techo (tiras 3 y 4, junto a las paredes)', 'Lámpara flexible (lado izquierdo)', 'Bomba de agua', 'Inversor (mando)'],
+  switches: ['Luces centrales del techo (tiras 1 y 2, junto a la claraboya)', 'Luces laterales del techo (tiras 3 y 4, junto a las paredes)', 'Lámpara flexible (lado izquierdo)', 'Bomba de agua', 'Libre (sin asignar)'],
 };

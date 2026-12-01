@@ -10,7 +10,7 @@ const FACTOR_FUSIBLE = { nevera: 2.5, bomba: 2.5 };
 const CAMINOS = [
   { id: 'dcdcEntrada', nombre: 'Entrada del DC-DC (batería del auto hasta el DC-DC)', ids: ['c_auto_anl', 'c_largo'] },
   { id: 'dcdcSalida', nombre: 'Salida del DC-DC hasta la batería de 150 Ah (pasa por el disyuntor 1)', ids: ['c_dcdc_cb1', 'c_cb1_bat'] },
-  { id: 'inversor', nombre: 'Batería hasta el inversor', ids: ['c_bat_fusp', 'c_fusp_inv'] },
+  { id: 'inversor', nombre: 'Batería hasta el inversor', ids: ['c_bat_fusp', 'c_fusp_cb3', 'c_cb3_inv'] },
   { id: 'nevera', nombre: 'Batería hasta la heladera', ids: ['c_bat_cb2', 'c_cb2_caja', 'c_caja_nevera'] },
   { id: 'bomba', nombre: 'Batería hasta la bomba', ids: ['c_bat_cb2', 'c_cb2_caja', 'c_caja_panel', 'c_panel_bomba'] },
   { id: 'ledA', nombre: 'Batería hasta la tira LED 1', ids: ['c_bat_cb2', 'c_cb2_caja', 'c_caja_panel', 'c_panel_ledA'] },
@@ -175,7 +175,7 @@ export function calcularElectrica(cargas, e, cables = []) {
       sumar(`dc-${t.seccion}`, `Cable de cobre flexible ${t.seccion} mm2 (rojo y negro)`, m * 2, 'dc', t.seccion);
     } else if (t.tipo === 'ac') {
       sumar(`ac-${t.seccion}`, `Cable 3 x ${t.seccion} mm2 para 230 V`, m, 'ac', t.seccion);
-    } else if (t.tipo === 'senal') {
+    } else if (t.tipo === 'senal' && !t.sinCompra) {
       sumar(`se-${t.seccion}`, `Cable de señal 2 x ${t.seccion} mm2`, m, 'senal', t.seccion);
     }
   }
@@ -195,7 +195,7 @@ export function calcularElectrica(cargas, e, cables = []) {
     aviso(
       'inversor',
       { amp: Math.round(ampInversor), v: vDiseno, ah: e.bateriaAh },
-      `El inversor a plena carga pide unos ${Math.round(ampInversor)} A de la batería (a ${vDiseno} V) y más en el arranque de cargas con motor. Confirmar con la ficha de la batería de ${e.bateriaAh} Ah que el BMS entrega esa corriente de forma continua y el pico del inversor.`
+      `El inversor a plena carga pide unos ${Math.round(ampInversor)} A de la batería (a ${vDiseno} V) y más en el arranque de cargas con motor. El BMS de la batería de ${e.bateriaAh} Ah es de 120 A: alcanza para el inversor solo, pero con la heladera y las luces al mismo tiempo queda poco margen.`
     );
   }
   if (e.cargadorRealA > e.cargadorNominalA) aviso('cargadorSupera', {}, 'La corriente real de carga supera la nominal del DC-DC.');
@@ -207,10 +207,10 @@ export function calcularElectrica(cargas, e, cables = []) {
   aviso('dcdcAlternador', {}, 'El DC-DC debe ser compatible con alternador inteligente (el Jumpy lo es) y necesita su cable de señal de encendido (ignición) con fusible propio. El fusible ANL va a menos de 30 cm del borne de la batería del auto.');
   aviso('heladeraBomba', {}, 'Heladera y bomba: el fusible se calcula con 2,5 veces la corriente de trabajo por el arranque del motor. Confirmar con el manual de cada una (algunas heladeras piden fusible de 15 A y cable de 2,5 mm2).');
   if (inversor) {
-    aviso('lado230', {}, 'Lado de 230 V: el inversor necesita un diferencial de 30 mA y un disyuntor (6 A). El técnico define si hace falta puentear neutro y tierra según el modelo del inversor.');
+    aviso('lado230', {}, 'Lado de 230 V: entre el inversor y los enchufes va un diferencial con protección (RCBO) de 16 A y 30 mA tipo A, en una caja IP65 de 5 módulos. Si el diferencial salta o no depende de si el inversor une neutro y tierra: confirmarlo con el manual del inversor.');
   }
-  aviso('disyuntores120', {}, 'Los dos disyuntores de 120 A (DC-DC a batería y batería a caja de fusibles) son corte manual y protección de último recurso (supuesto: confirmar con la ficha de la batería que 120 A es adecuado para su BMS). No reemplazan a los fusibles: un disyuntor de 120 A no protege a un cable más fino, así que cada línea mantiene el fusible de la tabla.');
-  aviso('faltan', {}, 'Todavía no están en el diseño: corte manual para la línea del inversor, shunt o monitor de batería y una barra para el negativo general (la caja de 12 salidas ya trae negativos individuales, pero el negativo del DC-DC, del inversor y de la batería necesita una barra).');
+  aviso('disyuntores150', {}, 'Los tres disyuntores de 150 A (DC-DC a batería, batería a caja de fusibles y batería a inversor) son corte manual. Como el BMS de la batería es de 120 A, los disyuntores quedan por encima: no protegen a la batería. La protección real es el BMS y el fusible de cada línea (ANL de 125 A en el inversor), que se mantienen.');
+  aviso('faltan', {}, 'Todavía sin lugar en el 3D: el diferencial de 16 A con su caja IP65, el mando con pantalla del inversor y las barras colectoras de 250 A. No hay shunt: la corriente de la batería se mira con la aplicación Bluetooth del BMS.');
   aviso('calefactor', {}, 'Calefactor de la batería: la almohadilla de 30 W va bajo la batería, sobre una plancha aislante, y el termostato la enciende a 4 grados y la apaga a 10 (sonda pegada a la batería, lejos de la almohadilla). Con su salida de 5 A en la caja de fusibles. Confirmar en la etiqueta o el manual de la batería hasta qué temperatura se puede cargar (invierno en Suecia).');
   if (caminosRes.some((c) => !c.ok)) aviso('caminoPasa', {}, 'Algún camino pasa la caída máxima aunque se usó la sección más grande de la lista: acortar el recorrido.');
   aviso('largosCable', {}, 'Los largos de cable salen del recorrido dibujado en 3D, con 15 % de sobrante. Medir en la van antes de cortar.');
