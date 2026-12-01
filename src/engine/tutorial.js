@@ -573,15 +573,15 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
-    intro: 'Hay tres puertas con bisagras de cazoleta: la del guardado del anafe (bisagra a la derecha), la de los bidones (bisagra a la izquierda) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores.',
+    intro: 'Hay tres puertas con bisagras de cazoleta: la del guardado del anafe (bisagra a la derecha), la de los bidones (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores.',
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
       puertaG
         ? `Puerta del guardado del anafe (${puertaG.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaG.sy)} mm. Ponelas a 60 mm de cada punta. El hueco de la puerta empieza después del borde de la cama, así que al abrirse no pasa por debajo de ella.`
         : 'Puerta del guardado del anafe: dos bisagras sobre el canto de la derecha.',
       puertaB
-        ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la izquierda, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde derecho.`
-        : 'Puerta de los bidones: dos bisagras sobre el canto de la izquierda.',
+        ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde izquierdo. Las bisagras de esta puerta y las del anafe quedan en lados opuestos del divisor: así las dos hojas abren sin tocarse.`
+        : 'Puerta de los bidones: dos bisagras sobre el canto de la derecha.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',

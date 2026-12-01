@@ -238,7 +238,7 @@ export function trasero(ctx, G) {
     hx1: K.puerta.x1,
     marco: 'Frente cocina (guardado)',
     tope: 'Frente cocina (guardado) - travesaño',
-    huecos: [{ nombre: 'Puerta del guardado del anafe (bisagra a la derecha)', y0: yBase, y1: K.yEstante - 3, color: '#ffcc80', abre: 'anafe' }],
+    huecos: [{ nombre: 'Puerta del guardado del anafe (bisagra a la derecha)', y0: yBase, y1: K.yEstante - 3, color: '#ffcc80' }],
   });
   frenteZ(ctx, {
     ...f,
@@ -258,7 +258,7 @@ export function trasero(ctx, G) {
     hx1: hueco.W.x1,
     marco: 'Frente agua',
     huecos: [
-      { nombre: 'Puerta de los bidones (bisagra a la izquierda)', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc', abre: 'bidon1' },
+      { nombre: 'Puerta de los bidones (bisagra a la derecha)', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc' },
       { nombre: 'Frente cajón bajo el fregadero', y0: W.yCajonFregadero, y1: 760 },
     ],
   });
@@ -296,7 +296,6 @@ export function trasero(ctx, G) {
     sy: W.tapa.y1 - W.tapa.y0 - 2 * luzTapa,
     sz: W.tapa.z1 - W.tapa.z0 - 2 * luzTapa,
     color: '#b3e5fc',
-    abre: 'bidon1',
     lado: 1,
     bisagraAbajo: true,
   });
@@ -394,8 +393,9 @@ export function trasero(ctx, G) {
   // La puerta del guardado tiene la bisagra a la derecha: el botón va cerca del borde izquierdo
   bt('Puerta del guardado del anafe (bisagra a la derecha)', K.puerta.x0 + 2 + 45, K.yEstante - 3 - 60, zF);
   for (const c of K.cajones) bt(`Frente ${c.nombre.toLowerCase()}`, centro(hueco.K), (c.y0 + c.y1) / 2, zF);
-  // La puerta de los bidones tiene la bisagra a la izquierda: el botón va cerca del borde derecho
-  bt('Puerta de los bidones (bisagra a la izquierda)', hueco.W.x1 - 2 - 45, W.yEstante - 3 - 60, zF);
+  // La puerta de los bidones tiene la bisagra a la derecha (del lado de la van, lejos de la puerta del anafe, que también la tiene a la
+  // derecha pero en el otro extremo del divisor: con las dos bisagras juntas las hojas se cruzan al abrir): el botón va cerca del borde izquierdo
+  bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
   bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
 
   // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (la cocina y el agua; detrás de la heladera no va). Separa
@@ -450,7 +450,7 @@ export function trasero(ctx, G) {
   );
 
   // Herrajes
-  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta del guardado del anafe (bisagra a la derecha), dos en la puerta de los bidones (bisagra a la izquierda) y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta del guardado del anafe (bisagra a la derecha), dos en la puerta de los bidones (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
   ctx.herraje(G, 'Bisagra continua (de piano) de 400 mm', 1, 'Tapa abatible de los bidones: va en el canto de abajo, por la cara de afuera del costado derecho. Tiene que aguantar un bidón de 20 kg al sacarlo');
   ctx.herraje(G, 'Cadena o cinta limitadora (la tapa queda horizontal)', 2, 'Sostienen la tapa abatible de los bidones abierta, a la altura del piso, para apoyar el bidón al sacarlo');
   ctx.herraje(G, 'Laminado liso (melamina o HPL) de 550 x 400 mm', 1, 'Se pega sobre el piso deslizante de los bidones, con el lado liso arriba, para que resbalen');

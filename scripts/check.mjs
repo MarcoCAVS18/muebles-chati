@@ -294,7 +294,7 @@ exigir(Kd.puerta.x1 <= Kd.puerta.x0 + 260 && Kd.puerta.x1 - Kd.puerta.x0 >= data
   exigir(baseK && !(baseK.huecos || []).some((h) => h.tipo === 'asiento'), 'la base de la cocina ya no lleva el círculo del asiento');
   exigir(!tra.some((p) => /garrafa/i.test(p.nombre)), 'ninguna pieza del mueble debería nombrar la garrafa');
   const puerta = tra.find((p) => /^Puerta del guardado del anafe/.test(p.nombre));
-  exigir(puerta && puerta.abre === 'anafe' && Math.abs(puerta.x - (Kd.puerta.x0 + 2)) < 0.01, 'falta la puerta del guardado del anafe o está mal ubicada');
+  exigir(puerta && !puerta.abre && Math.abs(puerta.x - (Kd.puerta.x0 + 2)) < 0.01, 'falta la puerta del guardado del anafe o está mal ubicada');
   exigir(puerta.y + puerta.sy <= Kd.yEstante, 'la puerta del guardado no puede pasar del estante');
   exigir(!tra.some((p) => /Cajón de la garrafa|cajón del gas/i.test(p.nombre)), 'ya no debería haber un cajón de la garrafa');
   // Los dos cajones de cocina quedan igual que antes: 755 mm es donde terminaba el segundo, 80 mm bajo la tapa
@@ -314,9 +314,11 @@ exigir(Kd.puerta.x1 <= Kd.puerta.x0 + 260 && Kd.puerta.x1 - Kd.puerta.x0 >= data
 }
 // Heladera visible: la puerta tiene color propio y abre la ficha del equipo
 exigir(tra.some((p) => p.abre === 'nevera' && p.color), 'la puerta de la heladera debería tener color y abrir la heladera');
-exigir(tra.some((p) => p.abre === 'anafe'), 'falta la puerta del guardado del anafe');
+exigir(tra.some((p) => /^Puerta del guardado del anafe/.test(p.nombre)), 'falta la puerta del guardado del anafe');
+// Las puertas del anafe y de los bidones y la tapa de los bidones se eligen como madera (TRA-xx), no abren la ficha de un equipo
+exigir(tra.filter((p) => /^(Puerta del guardado del anafe|Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre)).length === 3 && !tra.some((p) => /^(Puerta del guardado del anafe|Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre) && p.abre), 'las puertas del anafe y de los bidones y la tapa deberían ser maderas comunes (sin abrir la ficha de un equipo)');
 // El cajón de bidones llega hasta el piso, queda bajo la cama y los frentes altos sobre ella
-const frBid = tra.find((p) => p.nombre === 'Puerta de los bidones (bisagra a la izquierda)');
+const frBid = tra.find((p) => p.nombre === 'Puerta de los bidones (bisagra a la derecha)');
 exigir(frBid && frBid.y < 30, 'la puerta de los bidones debería llegar al piso');
 exigir(!tra.some((p) => /Cajón de bidones|Frente cajón de bidones/.test(p.nombre)), 'ya no debería haber cajón de bidones');
 // Sección eléctrica: todo al piso y bajo el plano de la cama; el tablero con interruptores y enchufes, sobre la cama
@@ -694,6 +696,40 @@ function L_E() {
   const puertas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'puerta');
   exigir(cajones.size === 5, `deberían abrirse 5 cajones y se abren ${cajones.size}`);
   exigir(puertas.length === 5, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
+  // Con las puertas abiertas (giran 100 grados sobre su bisagra) ninguna hoja puede cruzarse con la hoja de otra puerta
+  {
+    const hoja = (q, m) => {
+      const [px, pz] = m.pivote;
+      const c = Math.cos(m.giro);
+      const s = Math.sin(m.giro);
+      return [[q.x, q.z], [q.x + q.sx, q.z], [q.x + q.sx, q.z + q.sz], [q.x, q.z + q.sz]].map(([x, z]) => [px + (x - px) * c + (z - pz) * s, pz - (x - px) * s + (z - pz) * c]);
+    };
+    // Prueba de ejes separadores entre dos rectángulos girados: se cruzan si ningún eje los separa (con 0,5 mm de tolerancia)
+    const seCruzan = (A, B) => {
+      for (const P of [A, B]) {
+        for (let i = 0; i < 4; i++) {
+          const nx = P[(i + 1) % 4][1] - P[i][1];
+          const nz = P[i][0] - P[(i + 1) % 4][0];
+          const pr = (R) => R.map(([x, z]) => x * nx + z * nz);
+          const pa = pr(A);
+          const pb = pr(B);
+          const l = Math.hypot(nx, nz);
+          if (Math.max(...pa) - Math.min(...pb) < 0.5 * l || Math.max(...pb) - Math.min(...pa) < 0.5 * l) return false;
+        }
+      }
+      return true;
+    };
+    for (let i = 0; i < puertas.length; i++) {
+      for (let j = i + 1; j < puertas.length; j++) {
+        const [ia, ma] = puertas[i];
+        const [ib, mb] = puertas[j];
+        const qa = data.partes.find((q) => q.id === ia);
+        const qb = data.partes.find((q) => q.id === ib);
+        if (qa.y + qa.sy <= qb.y || qb.y + qb.sy <= qa.y) continue; // a otra altura: no se tocan
+        exigir(!seCruzan(hoja(qa, ma), hoja(qb, mb)), `las puertas ${ia} (${qa.nombre}) y ${ib} (${qb.nombre}) se chocan al abrirse`);
+      }
+    }
+  }
   const tapas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'tapa' || m.tipo === 'tapaX');
   exigir(tapas.length === 4 && tapas.every(([, m]) => Math.abs(Math.abs(m.giro) - Math.PI / 2) < 1e-6), 'las tres puertas de la cama y la tapa de los bidones deberían bajar 90 grados sobre su borde de abajo');
   exigir(tapas.filter(([, m]) => m.tipo === 'tapa').length === 3 && tapas.filter(([, m]) => m.tipo === 'tapaX').length === 1, 'dos puertas de la cama y la tapa de los bidones bajan hacia un costado (eje en z) y la del frente del pie hacia la puerta trasera (eje en x)');

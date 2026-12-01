@@ -592,7 +592,7 @@ function Escena(props) {
                 setEnfoque(p.id);
                 return;
               }
-              // Las puertas de la heladera, del anafe y de lo eléctrico abren la ficha del equipo
+              // Las puertas de la heladera y de lo eléctrico abren la ficha del equipo; el resto de las puertas y tapas se eligen como madera
               if (p.abre) setElemento(p.abre);
               else setSeleccion(p.id);
             },
