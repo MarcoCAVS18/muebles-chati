@@ -146,8 +146,8 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   autonomía baja a 1,7 días; se edita en la pestaña Eléctrica.
 - Lámpara flexible (MRYC de 12 V con interruptor táctil y USB 5 V 2 A): 13 W estimados (3 W de luz y 10 W de USB) durante 0,5 h por día,
   base a 68 cm del piso (z 1230, centro de la viga de 22 cm). Se asumió la viga izquierda igual a la derecha.
-- Mueble trasero de pared a pared (1720 mm) y de 500 mm de profundidad, con una L de 570 mm solo en la sección eléctrica
-  (a la izquierda), que llega hasta el pie de la cama de 180 cm. Si tapa la puerta corrediza, achicar el ancho en la barra
+- Mueble trasero de pared a pared (1720 mm) y de 500 mm de profundidad, también en la sección eléctrica
+  (a la izquierda), que llega hasta la cabecera de la cama de 180 cm (medido con la cama ya colocada: antes era una L de 570 mm). Si tapa la puerta corrediza, achicar el ancho en la barra
   lateral. Secciones (x): eléctrico 15-617, cocina 632-1087 y agua 1102-1705.
 - La cama queda a 40 cm: el pasarruedas izquierdo, con su tapa, mide 38 cm; con una madera de 5 mm pegada encima (CAM-33, 185 x 800 mm, sale de un
   retazo) y la placa de 15 mm la superficie llega a
@@ -159,7 +159,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Mueble trasero: se arma entero afuera (cajas, estantes, marcos, cajones y puertas) en dos módulos que pasan por las puertas y se
   unen adentro de la van: el eléctrico (izquierda, con el divisor 1 como pared derecha) y el de cocina y agua (sin pared izquierda:
   apoya contra ese divisor). Por eso el fondo es de dos piezas. Después va la tapa, de un solo tablero de pared a pared (TRA-14,
-  1560 x 570 mm con un escalón de 70 mm donde termina la L), que une los dos módulos por arriba. La base queda 20 mm sobre el
+  1560 x 500 mm, sin escalón: la sección eléctrica tiene la misma profundidad que las otras), que une los dos módulos por arriba. La base queda 20 mm sobre el
   piso y apoya en 6 tiras de canto (adelante, al medio y atrás de cada base). Los fondos, los pisos, los laterales, las traseras
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
   (el que cierra el eléctrico, el del guardado y el de los bidones, con la cara de arriba a la altura de siempre); solo el piso del cajón de
@@ -204,13 +204,13 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   Las varillas no figuran en la tabla de cortes: salen de la placa. Se cambian en `cama.ranura`, `cama.lomo`, `cama.lomoMovil` y `cama.ventana` (defaults.js).
 - Placas de la cama: la de la cabecera mide 1183,5 mm y la del pie 583,5 mm de largo (710 mm de ancho, 3 mm de luz entre las dos y 15 mm
   de pared en cada extremo dentro de los 180 cm). Las dos tienen el mismo ancho y no llevan recortes. Se cambia en "Largo placa cabecera".
-  Un guardado con la cama de 170 cm y la L de 670 mm pasa solo a 180 cm y 570 mm, y uno con la plataforma a 395 mm pasa a 400 mm.
+  Un guardado con la cama de 170 cm y la L de 670 mm pasa solo a 180 cm y 570 mm (y, con la cama colocada, a 500 mm), y uno con la plataforma a 395 mm pasa a 400 mm.
 - Equipos eléctricos con las medidas que tomó Marco (ancho x alto x profundidad, en cm): batería 29,5 x 28 x 20, inversor
   25,5 x 19 x 9,5, DC-DC 18,5 x 12,3 x 6,7, caja de fusibles 9 x 14, panel de interruptores 16,5 x 4, enchufes 5 x 5 y bomba de
   agua 16,4 x 9. Inversor y DC-DC van de frente a la puerta lateral (la profundidad es la que entra hacia el fondo) y la
   batería contra el fondo con los bornes arriba. Todo lo demás de la lista de equipos sigue ESTIMADO (alto de la caja de
-  fusibles y profundidad de interruptores y enchufes también). Con la L de 570 mm entran uno detrás de otro los equipos del frente,
-  el paso del cable largo y la batería; si algún día la L se achica tanto que no entren, el inversor se pone atravesado solo.
+  fusibles y profundidad de interruptores y enchufes también). Con 500 mm entran uno detrás de otro los equipos del frente,
+  el paso del cable largo y la batería (que se pega al fondo inclinado, unos 80 mm más atrás que con el fondo recto); si la sección se achica tanto que no entren, el inversor se pone atravesado solo.
   Los dos cajones de cocina de la L usan correderas de 500 mm.
 - Cama extensible: las varillas van a la misma altura que la placa fija. Los costados del pasillo (CAM-04 y CAM-05) son fijos y llegan a 350 mm;
   los portales (CAM-31 y CAM-32) acompañan a los listones de las correderas y salen con la extensión: van atornillados al lomo móvil y a las

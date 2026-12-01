@@ -590,7 +590,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Antes de poner la tapa, pasá lo que va por abajo: mangueras, cables y la batería. Probá antes que el tablero entra: se mete de canto por la puerta trasera, a lo largo de la van, y se gira adentro.',
       'Apoyá la tapa, marcá con cinta de enmascarar el contorno del aparato y dejá 3 a 5 mm de luz. Las medidas de la tabla son del modelo, no del catálogo.',
       'Calá con la caladora (primero un agujero de 10 mm en una esquina), lijá y sellá el canto. Sellá bien el del fregadero: ahí cae agua.',
-      `Sobre el compartimento eléctrico (a la izquierda, la parte de la L) va la heladera con su calado: la tapa y el panel táctil asoman ${r0(cfg.equipos.nevera.sobresale ?? 0)} mm sobre la tapa (medida estimada: verificala con la heladera real, con la tapa abierta y el panel a la vista); en el centro, sobre la cocina, no hay calado: el anafe se apoya suelto encima; a la derecha va el fregadero.`,
+      `Sobre el compartimento eléctrico (a la izquierda) va la heladera con su calado: la tapa y el panel táctil asoman ${r0(cfg.equipos.nevera.sobresale ?? 0)} mm sobre la tapa (medida estimada: verificala con la heladera real, con la tapa abierta y el panel a la vista); en el centro, sobre la cocina, no hay calado: el anafe se apoya suelto encima; a la derecha va el fregadero.`,
       'Atornillá desde arriba cada 150 mm, a 15 mm del borde, con avellanado y masilla, y también al divisor 1 y al divisor 2.',
       (() => {
         const tb_ = por(/^Tabla de respaldo/)[0];
@@ -610,7 +610,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ojo: [
       'El fregadero todavía no está elegido, y la medida de los enchufes y del panel es estimada. No cortes nada de esta tabla hasta tener el aparato.',
       'Cuidado con el fuego: la madera se quema y el vinilo (PVC) se derrite y larga humo tóxico. Cociná con el anafe a más de 150 mm de la tabla, o pegá detrás de las hornallas una chapa de acero inoxidable o azulejos de verdad en vez de vinilo.',
-      `Con la tabla puesta, la tapa mide ${tapa ? r0(tapa.sx) : '1560'} x ${tapa ? r0(tapa.sz) : '570'} mm de planta y ${r0(tapa ? tapa.sy + (por(/^Tabla de respaldo/)[0]?.sy || 0) : 15)} mm de alto: antes de armar, probá que pasa por la puerta trasera y que se puede girar adentro. Si no, se fija la tabla ya en la van, con listones pegados y atornillados a la tapa por delante.`,
+      `Con la tabla puesta, la tapa mide ${tapa ? r0(tapa.sx) : '1560'} x ${tapa ? r0(tapa.sz) : '500'} mm de planta y ${r0(tapa ? tapa.sy + (por(/^Tabla de respaldo/)[0]?.sy || 0) : 15)} mm de alto: antes de armar, probá que pasa por la puerta trasera y que se puede girar adentro. Si no, se fija la tabla ya en la van, con listones pegados y atornillados a la tapa por delante.`,
     ],
   });
 

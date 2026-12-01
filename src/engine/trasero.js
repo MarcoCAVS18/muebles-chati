@@ -117,13 +117,13 @@ export function trasero(ctx, G) {
   P('Zócalo frontal (eléctrico)', t, 0, zFL, d1 + t - t, yBase, t);
   P('Zócalo frontal (cocina y agua)', d1 + t, 0, zF, x1 - t - (d1 + t), yBase, t);
 
-  // Divisores entre secciones: el primero sigue la L y queda a la vista como escalón
+  // Divisores entre secciones: el primero es el de la sección eléctrica
   const altoDiv = yTapa - yPiso;
   if (inc) {
-    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina (escalón de la L)', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, ...bordeInclinado(E.zIn, yPiso, altoDiv) });
+    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, ...bordeInclinado(E.zIn, yPiso, altoDiv) });
     ctx.parte({ grupo: G, nombre: 'Divisor cocina y agua', mat: 'estructura', x: d2, y: yPiso, z: zIn, sx: t, sy: altoDiv, ...bordeInclinado(zIn, yPiso, altoDiv) });
   } else {
-    P('Divisor eléctrico y cocina (escalón de la L)', d1, yPiso, E.zIn, t, altoDiv, largoIntE);
+    P('Divisor eléctrico y cocina', d1, yPiso, E.zIn, t, altoDiv, largoIntE);
     P('Divisor cocina y agua', d2, yPiso, zIn, t, altoDiv, largoInt);
   }
 
@@ -138,7 +138,7 @@ export function trasero(ctx, G) {
   Pe('Estante sobre los bidones', sec.W.x0, W.yEstante, zIn, sec.W.x1 - sec.W.x0, largoHasta(zIn, W.yEstante + t, largoInt));
 
   // Tapa: un solo tablero de pared a pared, atornillado desde arriba a los costados, divisores y marcos. Sobre la sección eléctrica
-  // llega hasta la L (570 mm de fondo) y sobre la cocina y el agua hasta los 500 mm: queda un escalón en el lado del frente.
+  // llega hasta la sección eléctrica (hoy 500 mm de fondo, igual que la cocina y el agua; si se vuelve a poner una L más profunda queda un escalón en el lado del frente).
   // Va después de unir los dos módulos adentro de la van, así que no se arma con ninguno de los dos.
   const escalon = zF - zFL; // lo que la L sobresale del resto del mueble
   const fri0 = cfg.equipos.nevera;

@@ -86,7 +86,7 @@ export const SECCIONES_CFG = [
     campos: [
       { ruta: 'trasero.ancho', etiqueta: 'Ancho total' },
       { ruta: 'trasero.profundidad', etiqueta: 'Profundidad (cocina y agua)' },
-      { ruta: 'trasero.profundidadL', etiqueta: 'Profundidad de la L (eléctrico)' },
+      { ruta: 'trasero.profundidadL', etiqueta: 'Profundidad de la sección eléctrica' },
       { ruta: 'trasero.alto', etiqueta: 'Alto' },
       { ruta: 'trasero.zocalo', etiqueta: 'Zócalo' },
       { ruta: 'trasero.divisor1', etiqueta: 'Fin del eléctrico (x)' },

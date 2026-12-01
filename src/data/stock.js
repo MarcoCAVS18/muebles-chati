@@ -11,7 +11,8 @@ export const IDS_VERSION = 2;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
-export const DISENO_VERSION = 3;
+// 4: con la cama colocada, la sección eléctrica del mueble trasero pasa de 570 a 500 mm de profundidad.
+export const DISENO_VERSION = 4;
 // Pasa un id guardado con la numeración anterior a la actual; devuelve null si esa pieza ya no existe.
 export function idMigrado(id) {
   const m = /^(TRA|CAM)-(\d+)$/.exec(id);

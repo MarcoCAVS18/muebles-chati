@@ -403,7 +403,7 @@ export default {
     trasero: {
       ancho: 'Total bredd',
       profundidad: 'Djup (kök och vatten)',
-      profundidadL: 'Djup på L:et (el)',
+      profundidadL: 'Djup på elsektionen',
       alto: 'Höjd',
       zocalo: 'Sockel',
       divisor1: 'Elavsnittets slut (x)',

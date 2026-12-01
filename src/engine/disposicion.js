@@ -3,7 +3,7 @@
 //
 // Secciones de izquierda a derecha, vistas desde la puerta trasera hacia los asientos
 // (x = 0 es la pared izquierda):
-//   E  eléctrico (la L, 570 mm de fondo): al piso la batería acostada, el inversor, el DC-DC y los
+//   E  eléctrico (hoy 500 mm de fondo, como las otras; antes era una L de 570 mm): al piso la batería acostada, el inversor, el DC-DC y los
 //      fusibles, bajo el plano de la cama; sobre la cama, el tablero con interruptores y enchufes
 //      y la heladera de tapa arriba, con la tapa y el panel táctil asomando sobre la mesada
 //   K  cocina (500 mm, angosta): dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
@@ -11,6 +11,8 @@
 //
 // La cama (superficie a 400 mm, 1800 mm de largo) termina contra el frente de la sección E. Al compartimento eléctrico se
 // entra por una puerta en el costado izquierdo; lo que está sobre la cama queda a la vista.
+
+import { planoFondo } from './fondoInclinado.js';
 
 export function disposicionTrasero(cfg) {
   const { van, trasero: tr, equipos: eq, cama: ca } = cfg;
@@ -78,7 +80,7 @@ export function disposicionTrasero(cfg) {
   E.zNevera = zInE + 80;
   E.xNevera = t + (d1 - t - fri.x) / 2;
   // Inversor y DC-DC contra el borde derecho; los fusibles a su izquierda.
-  // Si la L es profunda el inversor va de largo sobre z (como los demás equipos). Si es angosta (570 mm), el inversor,
+  // Si la sección es profunda el inversor va de largo sobre z (como los demás equipos). Si es angosta, el inversor,
   // el paso del cable largo y la batería no entran uno detrás de otro: el inversor va atravesado, con el largo sobre x.
   const fondoE = zFondo - zInE;
   E.inversorAtravesado = 15 + inv.z + 70 + bat.z + 60 > fondoE;
@@ -92,8 +94,11 @@ export function disposicionTrasero(cfg) {
   const aisl = eq.aislante;
   const cal = eq.calefactor;
   const xBat = sec.E.x0 + 15;
-  const zBat = zFondo - 70 - bat.z;
   const yBat = yE + aisl.y + cal.y;
+  // Con el fondo inclinado, a la altura de la batería el fondo queda más atrás que el vertical (abajo se gana mucho fondo): la
+  // batería deja sus 70 mm de pasada contra el fondo inclinado medido en su cara de arriba. Con el fondo plano, contra el plano
+  const zFondoBat = tr.fondoInclinado ? Math.max(zFondo, planoFondo(cfg).zFrente(yBat + bat.y)) : zFondo;
+  const zBat = zFondoBat - 70 - bat.z;
   E.bateria = { x: xBat, y: yBat, z: zBat, sx: bat.x, sy: bat.y, sz: bat.z };
   E.yTopeBateria = yBat + bat.y;
   // La plancha aislante es más grande que la batería (sobresale en el frente y los costados)

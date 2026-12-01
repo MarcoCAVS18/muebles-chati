@@ -140,6 +140,8 @@ export default function App() {
                 if (tr && (d.disenoV || 0) < 2) tr.fondoInclinado = true;
                 // La tabla de respaldo baja de 30 a 20 cm de alto (y vuelve a 15 mm de grosor: el campo de la madera aparte ya no existe)
                 if (tr && (d.disenoV || 0) < 3) tr.respaldoAlto = CONFIG_INICIAL.trasero.respaldoAlto;
+                // Con la cama colocada la sección eléctrica queda en 500 mm de profundidad: un guardado con 570 mm lo recibe una sola vez
+                if (tr && (d.disenoV || 0) < 4 && tr.profundidadL === 570) tr.profundidadL = CONFIG_INICIAL.trasero.profundidadL;
                 // Con 2 mm de luz las varillas se chocaban al extender: pasan a 4 mm por lado (varilla de 92 mm en ranura de 100)
                 if (cm.luzVarilla === 2) cm.luzVarilla = CONFIG_INICIAL.cama.luzVarilla;
                 delete cm.huecoMueble;

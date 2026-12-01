@@ -91,11 +91,11 @@ exigir(xMax - CONFIG_INICIAL.cama.x0 >= 1200 - 1, 'la cama extendida no llega a 
 exigir(data.partes.filter((p) => p.perfil).length === 4, 'faltan los contornos de las placas y de las varillas');
 exigir(data.decos.every((d) => d.id), 'decos sin id');
 
-// ---- Diseño: mueble trasero de 500 mm con una L de 570 mm a la izquierda (eléctrico), cocina al centro, agua a la derecha ----
+// ---- Diseño: mueble trasero de 500 mm de profundidad (la sección eléctrica también, con la cama colocada), cocina al centro, agua a la derecha ----
 const cfgI = CONFIG_INICIAL;
 const tra = data.partes.filter((p) => p.grupo === 'Mueble trasero');
 exigir(cfgI.trasero.profundidad === 500, 'el mueble trasero debería tener 500 mm de profundidad');
-exigir(cfgI.trasero.profundidadL === 570, 'la sección eléctrica (la L) debería tener 570 mm de profundidad');
+exigir(cfgI.trasero.profundidadL === 500, 'la sección eléctrica debería tener 500 mm de profundidad (medida con la cama colocada)');
 // Medidas tomadas en la van: puerta lateral de 98 cm, vigas de 22 cm, pasarruedas de 80 x 42,5 x 18,5 cm
 const vn = cfgI.van;
 exigir(vn.puertaLateral.largo === 980 && vn.puertaLateral.vigas === 220, 'la puerta lateral debería medir 980 mm y las vigas 220 mm');
@@ -602,6 +602,23 @@ function L_E() {
   return disposicionTrasero(cfgI).E;
 }
 
+// ---- Sección eléctrica de 500 mm: los equipos entran sin pisarse, la batería respeta los 70 mm hasta el fondo y la heladera entra ----
+{
+  const E = disposicionTrasero(cfgI).E;
+  const ids = ['fusibles', 'dcdc', 'inversor', 'cb1', 'cb2', 'cb3', 'termostato', 'aislante', 'calefactor', 'bateria', 'anl'];
+  const pisa = (a, b) => a.x < b.x + b.sx && b.x < a.x + a.sx && a.y < b.y + b.sy && b.y < a.y + a.sy && a.z < b.z + b.sz && b.z < a.z + a.sz;
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) exigir(!pisa(E[ids[i]], E[ids[j]]), `en la sección eléctrica se pisan ${ids[i]} y ${ids[j]}`);
+  }
+  // Con el fondo inclinado la batería se pega al fondo de la altura de su tapa, dejando 70 mm para pasar el cable largo
+  const bt = E.bateria;
+  const fondoBat = planoFondo(cfgI).zFrente(bt.y + bt.sy);
+  exigir(cfgI.trasero.fondoInclinado && fondoBat - (bt.z + bt.sz) >= 70 - 0.5, `la batería debería quedar a 70 mm del fondo inclinado: ${Math.round(fondoBat - (bt.z + bt.sz))}`);
+  // La heladera girada (585 mm a lo ancho, 335 de fondo) entra en el ancho interior de la sección y antes del fondo
+  const nev = cfgI.equipos.nevera;
+  exigir(E.zNevera >= 0 && E.zNevera + nev.z <= disposicionTrasero(cfgI).zFondo, 'la heladera debería entrar en la sección eléctrica de 500 mm');
+}
+
 // ---- Mueble trasero: fondo en dos mitades, apoyos bajo las bases y delanteras de los cajones ----
 {
   const L = disposicionTrasero(cfgI);
@@ -881,10 +898,14 @@ function L_E() {
   const viga = caja(/^Viga del medio/)[0];
   const postes = caja(/^Poste/);
   exigir(rielP && rielC && listonP && viga && postes.length === 8, 'faltan piezas de la base reforzada');
-  exigir(rielP.x === 190 && rielP.sx === 45 && rielP.z === 100 && Math.abs(rielP.sz - 487.5) < 0.01, `el riel del pie debería ir a 190 mm de la pared, de 100 a 587,5 mm: ${rielP.x} ${rielP.z} ${rielP.sz}`);
-  exigir(rielC.x === 190 && rielC.z === 1120 && rielC.z + rielC.sz === 1780, 'el riel de la cabecera debería ir desde el final del pasarruedas (1120) hasta el refuerzo de la tapa (1780)');
-  exigir(listonP.x === 10 && listonP.z === 100 && listonP.z + listonP.sz === 320, 'el listón contra la pared del pie debería ir de 100 a 320 mm (hasta el pasarruedas)');
-  exigir(viga.x === 235 && viga.x + viga.sx === 660 && viga.z === 1211, 'la viga del medio debería ir entre los dos rieles de la cabecera, a la mitad de los largueros');
+  // Con la sección eléctrica en 500 mm la cama quedó pegada a su frente: el pie arranca a 110 mm de la puerta trasera (antes a 40)
+  // y todo lo que se mide desde la cama se corre esos 70 mm; lo que se mide desde el pasarruedas (320 y 1120) queda donde estaba
+  const dz = cfgI.van.largo - cfgI.trasero.profundidadL - cfgI.cama.largo - 40;
+  exigir(dz === 70, `la cama debería haberse corrido 70 mm hacia el mamparo: ${dz}`);
+  exigir(rielP.x === 190 && rielP.sx === 45 && rielP.z === 100 + dz && Math.abs(rielP.sz - 487.5) < 0.01, `el riel del pie debería ir a 190 mm de la pared, de ${100 + dz} a ${587.5 + dz} mm: ${rielP.x} ${rielP.z} ${rielP.sz}`);
+  exigir(rielC.x === 190 && rielC.z === 1120 && rielC.z + rielC.sz === 1780 + dz, `el riel de la cabecera debería ir desde el final del pasarruedas (1120) hasta el refuerzo de la tapa (${1780 + dz}): ${rielC.z} ${rielC.sz}`);
+  exigir(listonP.x === 10 && listonP.z === 100 + dz && listonP.z + listonP.sz === 320, `el listón contra la pared del pie debería ir de ${100 + dz} a 320 mm (hasta el pasarruedas): ${listonP.z} ${listonP.sz}`);
+  exigir(viga.x === 235 && viga.x + viga.sx === 660 && viga.z === 1211 + dz, `la viga del medio debería ir entre los dos rieles de la cabecera, a la mitad de los largueros: ${viga.z}`);
   // Ninguna madera nueva se cruza con otra del modelo
   const cruza = (a, b) => a.x < b.x + b.sx - 0.01 && b.x < a.x + a.sx - 0.01 && a.y < b.y + b.sy - 0.01 && b.y < a.y + a.sy - 0.01 && a.z < b.z + b.sz - 0.01 && b.z < a.z + a.sz - 0.01;
   for (const n of nuevas) {

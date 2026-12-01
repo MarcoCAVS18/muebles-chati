@@ -403,7 +403,7 @@ export default {
     trasero: {
       ancho: 'Total width',
       profundidad: 'Depth (kitchen and water)',
-      profundidadL: 'Depth of the L (electrical)',
+      profundidadL: 'Depth of the electrical section',
       alto: 'Height',
       zocalo: 'Plinth',
       divisor1: 'End of the electrical part (x)',
