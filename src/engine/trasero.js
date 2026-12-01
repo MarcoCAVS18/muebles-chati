@@ -206,9 +206,9 @@ export function trasero(ctx, G) {
     } } : {}),
   });
 
-  // Frentes planos con puertas a ras. En la sección eléctrica los frentes bajos terminan antes del plano
-  // de la cama y el tablero cubre desde ahí: el travesaño del medio es donde se atornilla la cama.
-  const yTopeE = L.yTopeBajo;
+  // Frente de la sección eléctrica: una sola plancha de montante a montante, de la base a la tapa. No lleva puertas ni cajones: tapa los
+  // equipos y la heladera, y lleva los huecos del panel de interruptores, de los enchufes y de las dos rejillas (se marcan con las piezas
+  // en la mano). A los equipos se entra por la puerta lateral del costado izquierdo; la plancha se saca con tornillos para llegar al compresor.
   frenteZ(ctx, {
     grupo: G,
     zf: zFL,
@@ -219,13 +219,8 @@ export function trasero(ctx, G) {
     hx0: hueco.E.x0,
     hx1: hueco.E.x1,
     marco: 'Frente eléctrico',
-    tope: 'Frente de la heladera - travesaño superior',
-    huecos: [
-      // Frente fijo: los equipos se alcanzan por la puerta del costado izquierdo
-      { nombre: 'Frente fijo del eléctrico (tapa de los equipos)', y0: yBase, y1: yTopeE, marcoBajo: 'Frente eléctrico - travesaño' },
-      // Frente fijo de la heladera, con rejillas: la heladera se abre por arriba. Se saca con tornillos para llegar al compresor.
-      { nombre: 'Frente fijo de la heladera (con rejillas)', y0: E.yTableroFin, y1: yTapa - 25, color: '#cfd8dc', abre: 'nevera', marcoBajo: 'Tablero del panel y los enchufes' },
-    ],
+    tope: 'Frente fijo del eléctrico y la heladera (una sola plancha)',
+    huecos: [],
   });
   const f = { grupo: G, zf: zF, ya: yBase, yb: yTapa };
   // Puerta del guardado del anafe: sube hasta el estante y arranca después del borde de la cama, con la bisagra a la derecha
@@ -460,7 +455,7 @@ export function trasero(ctx, G) {
   ctx.herraje(G, 'Sifón y desagüe para fregadero', 1, 'Con la salida hacia un bidón de aguas grises o al piso');
   ctx.herraje(G, 'Detector de monóxido de carbono', 1, 'Cocinar con un anafe a cartucho dentro de la van produce monóxido: se usa con ventilación y con el detector instalado');
   ctx.herraje(G, 'Extintor de polvo ABC de 1 kg', 1, 'Cerca de la puerta, lejos de la cocina');
-  ctx.herraje(G, 'Rejilla de ventilación de la heladera', 2, 'Una abajo y una arriba del frente fijo, para el aire del compresor');
+  ctx.herraje(G, 'Rejilla de ventilación de la heladera', 2, 'Una abajo y una arriba, en la plancha del frente a la altura de la heladera, para el aire del compresor');
   ctx.herraje(G, 'Rejilla de ventilación para el inversor y el DC-DC', 2, 'En la puerta lateral del compartimento eléctrico: se calientan con carga');
 
   // ---- Equipos que no son eléctricos ----

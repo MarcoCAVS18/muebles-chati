@@ -9,7 +9,8 @@ export const STOCK_VERSION = 3;
 // 2: las tres tapas del mueble trasero pasan a ser una sola (TRA-14) y la madera de 5 mm del pasarruedas es CAM-33.
 // 3: el cajón de bidones se reemplaza por el piso deslizante, los topes y la tapa abatible (TRA-45 a 48 son piezas nuevas, TRA-62 desaparece
 //    y las tres maderas de después se corren un lugar).
-export const IDS_VERSION = 3;
+// 4: el frente de la sección eléctrica pasa a ser una sola plancha (TRA-17): se van TRA-18, 19 y 20 y las maderas de después se corren tres lugares.
+export const IDS_VERSION = 4;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -32,6 +33,11 @@ export function idMigrado(id, desde = 1) {
     if (desde < 3) {
       if (n === 62 || (n >= 45 && n <= 48)) return null;
       if (n > 62) n -= 1;
+    }
+    // 3 a 4: el frente eléctrico (TRA-17 a 20: dos frentes fijos, el tablero y el travesaño) pasa a ser una sola plancha, TRA-17
+    if (desde < 4) {
+      if (n >= 18 && n <= 20) return null;
+      if (n > 20) n -= 3;
     }
     return con('TRA', n);
   }

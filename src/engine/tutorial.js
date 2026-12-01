@@ -196,8 +196,8 @@ export function caladosDe(data, e3) {
       });
     }
   }
-  // Tablero: el panel de interruptores y los enchufes se meten por detrás del frente, el cuerpo atraviesa el tablero
-  const tab = placas.find((p) => /^Tablero del panel/.test(p.nombre));
+  // Plancha del frente eléctrico: el panel de interruptores y los enchufes se meten por detrás, el cuerpo atraviesa la plancha
+  const tab = placas.find((p) => /^Frente fijo del eléctrico/.test(p.nombre));
   if (tab) {
     for (const e of eqs.filter((q) => EN_TABLERO.includes(q.id))) {
       out.push({
@@ -496,7 +496,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ],
   });
 
-  const marcoE = por(/^Frente eléctrico - montante|^Tablero del panel|^Frente de la heladera - travesaño|^Frente fijo del eléctrico/);
+  const marcoE = por(/^Frente eléctrico - montante|^Frente fijo del eléctrico/);
   const marcoK = por(/^Frente cocina( \(guardado\))? - /);
   const marcoW = por(/^Frente agua - /);
   pasos.push({
@@ -507,8 +507,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Armá cada marco sobre el banco: travesaño entre montantes, cola y dos tornillos 4x25 por unión, pretaladrando el canto del travesaño.',
       'Llevalo al módulo, que está sobre el banco: cola en los cantos de la base y de los divisores, y 4x25 desde adentro del costado o del divisor hacia el montante.',
       'Medí cada hueco con una regla antes de cortar o colocar una puerta: tiene que dar el ancho de la puerta más 4 mm.',
-      `El frente fijo de la heladera (${por(/^Frente fijo de la heladera/)[0]?.id || 'TRA'}) se saca para llegar al compresor: sujetalo con 4 tornillos a tacos de 15x15 pegados detrás del marco.`,
-      `El frente fijo del eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) tapa los equipos desde adelante y queda atornillado: al compartimento se entra por la puerta lateral del costado izquierdo, no por debajo de la cama.`,
+      `La plancha del frente eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) es una sola pieza de montante a montante, de la base a la tapa: no lleva puertas ni cajones. Se saca para llegar al compresor: sujetala con tornillos a tacos de 15x15 pegados detrás de los montantes. Los huecos del panel, de los enchufes y de las dos rejillas se marcan con las piezas en la mano (medidas en la tabla de calados).`,
+      `La plancha del frente eléctrico tapa los equipos desde adelante y queda atornillada: al compartimento se entra por la puerta lateral del costado izquierdo, no por debajo de la cama.`,
     ],
     piezas: [...filas(marcoE, cortes), ...filas(marcoK, cortes), ...filas(marcoW, cortes)],
     ojo: ['Los montantes miden solo 15 mm de ancho. Con ese ancho entra un tornillo, pero la unión depende de la cola: apretá bien con sargentos y dejá secar una noche.'],
@@ -586,10 +586,10 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',
       'Botones push: taladrá del diámetro que diga la ficha del botón que compres (el modelo supone 28 mm) y fijalos con su pestillo. Medidas en la tabla.',
-      'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en el frente fijo de la heladera (una arriba y una abajo).',
+      'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
       'Para llevar el módulo a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
-    piezas: [...filas(por(/^Puerta del guardado del anafe/), cortes), ...filas(por(/^Puerta de los bidones/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo de la heladera/), cortes)],
+    piezas: [...filas(por(/^Puerta del guardado del anafe/), cortes), ...filas(por(/^Puerta de los bidones/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo del eléctrico/), cortes)],
     tablas: [tablaBotones(data, G)],
     ojo: [
       'Los montantes de 15 mm son muy angostos para la placa de la bisagra. Comprá la bisagra recién cuando tengas el contrachapado en la mano y probá una: puede hacer falta una placa con distanciador o un listón detrás del montante.',

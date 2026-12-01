@@ -312,8 +312,14 @@ exigir(Kd.puerta.x1 <= Kd.puerta.x0 + 260 && Kd.puerta.x1 - Kd.puerta.x0 >= data
   exigir(!tra.some((p) => /^Puerta de la batería/.test(p.nombre)), 'la puerta de la batería por debajo de la cama ya no existe');
   exigir(tra.some((p) => /^Frente fijo del eléctrico/.test(p.nombre)), 'falta el frente fijo del eléctrico');
 }
-// Heladera visible: la puerta tiene color propio y abre la ficha del equipo
-exigir(tra.some((p) => p.abre === 'nevera' && p.color), 'la puerta de la heladera debería tener color y abrir la heladera');
+// Frente eléctrico: una sola plancha de montante a montante (TRA-17), sin puertas ni cajones y sin enlace a la ficha de un equipo
+{
+  const planchas = tra.filter((p) => /^Frente fijo del eléctrico/.test(p.nombre));
+  exigir(planchas.length === 1 && planchas[0].id === 'TRA-17' && !planchas[0].abre, 'el frente eléctrico debería ser una sola plancha (TRA-17)');
+  exigir(!tra.some((p) => /^(Tablero del panel|Frente fijo de la heladera|Frente de la heladera)/.test(p.nombre)), 'ya no deberían quedar el tablero, el frente de la heladera ni su travesaño como piezas aparte');
+  const LE = disposicionTrasero(cfgI);
+  exigir(planchas[0] && Math.abs(planchas[0].y - LE.yBase) < 0.01 && Math.abs(planchas[0].y + planchas[0].sy - LE.yTapa) < 0.01, 'la plancha del frente eléctrico debería ir de la base a la tapa');
+}
 exigir(tra.some((p) => /^Puerta del guardado del anafe/.test(p.nombre)), 'falta la puerta del guardado del anafe');
 // Las puertas del anafe y de los bidones y la tapa de los bidones se eligen como madera (TRA-xx), no abren la ficha de un equipo
 exigir(tra.filter((p) => /^(Puerta del guardado del anafe|Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre)).length === 3 && !tra.some((p) => /^(Puerta del guardado del anafe|Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre) && p.abre), 'las puertas del anafe y de los bidones y la tapa deberían ser maderas comunes (sin abrir la ficha de un equipo)');
@@ -666,8 +672,8 @@ function L_E() {
 {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
-    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-23': 'frente', 'TRA-63': 'frente', 'TRA-37': 'interior', 'TRA-38': 'interior', 'TRA-55': 'liston', 'TRA-14': 'horizontal',
-    'TRA-59': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
+    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-20': 'frente', 'TRA-60': 'frente', 'TRA-34': 'interior', 'TRA-35': 'interior', 'TRA-52': 'liston', 'TRA-14': 'horizontal',
+    'TRA-56': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
     'DER-02': 'lateral', 'DER-01': 'interior', 'DER-34': 'interior', 'DER-38': 'horizontal', 'DER-40': 'frente',
   };
   for (const [id, r] of Object.entries(esperado)) exigir(rol(id) === r, `${id} debería ser ${r} y es ${rol(id)}`);
@@ -742,12 +748,12 @@ function L_E() {
   exigir(llaveCajon('Frente cajón de cocina 1') === llaveCajon('Cajón de cocina 1 - lateral'), 'el frente de un cajón y su caja deberían ser el mismo cajón');
   for (const m of cajones) exigir(Math.abs(m.v[0]) + Math.abs(m.v[2]) > 0 && m.v[1] === 0, 'un cajón debería deslizar en horizontal');
   // Las bisagras están del lado contrario al botón. La puerta del guardado del anafe gira sobre su borde derecho (hueco 724 a 965)
-  const guardadoP = ab.porParte['TRA-23'];
+  const guardadoP = ab.porParte['TRA-20'];
   exigir(guardadoP && Math.abs(guardadoP.pivote[0] - 963) < 1.5, 'la puerta del guardado del anafe debería girar sobre su borde derecho');
   // La puerta lateral gira sobre el borde del lado del mamparo y se abre hacia el pasillo de la van
-  const lateralP = ab.porParte['TRA-63'];
-  const lat = data.partes.find((q) => q.id === 'TRA-63');
-  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-63 debería ser la puerta lateral del compartimento eléctrico');
+  const lateralP = ab.porParte['TRA-60'];
+  const lat = data.partes.find((q) => q.id === 'TRA-60');
+  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-60 debería ser la puerta lateral del compartimento eléctrico');
   exigir(lateralP && Math.abs(lateralP.pivote[1] - (lat.z + lat.sz)) < 3, 'la puerta lateral debería girar sobre su borde del lado del mamparo');
 }
 
