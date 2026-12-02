@@ -137,8 +137,8 @@ export const CONFIG_INICIAL = {
     inversor: { x: 255, y: 190, z: 95 }, // 25,5 x 19 x 9,5 cm: de frente a la puerta de los equipos
     dcdc: { x: 185, y: 123, z: 67 }, // 18,5 x 12,3 x 6,7 cm: de frente a la puerta de los equipos
     // Bidón plano de 20 L con canilla (Camping4u / Scandihills). Va girado: el largo a lo ancho del mueble y los dos uno detrás del otro;
-    // salen de costado por la tapa abatible. El grosor lo MIDIÓ Marco (190 mm); el largo, el alto y la canilla siguen ESTIMADOS (foto)
-    bidon: { x: 416, y: 408, z: 190, canilla: 40 }, // largo, alto, grosor
+    // salen de costado por la tapa abatible. El grosor (190 mm) y el alto (unos 430 mm, aproximado) los MIDIÓ Marco; el largo y la canilla siguen ESTIMADOS (foto)
+    bidon: { x: 416, y: 430, z: 190, canilla: 40 }, // largo, alto, grosor
     // Alpicool K25 de 25 L, de tapa arriba: 585 sin manijas (unos 598 con ellas), alto 350, fondo 335. luz: lo que sobra por lado en el
     // calado de la tapa del mueble, por donde asoma la tapa de la heladera: entra justa y no baila. sobresale: lo que asoma la parte de
     // arriba (la tapa y el panel táctil) sobre la tapa del mueble; ESTIMADO, medirlo con la heladera real
