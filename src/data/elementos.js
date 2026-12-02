@@ -225,12 +225,13 @@ export const ELEMENTOS = {
   },
   bomba: {
     descripcion: 'Bomba de agua de 12 V. Saca el agua de los bidones y la manda a la canilla.',
-    ubicacion: 'Sección del agua, sobre el estante de los bidones, atrás del cajón que está bajo el fregadero.',
+    ubicacion: 'Sección del agua, debajo del fregadero: sobre el estante de los bidones y pegada a la pared derecha, donde se fija. No se ve.',
     consejos: [
       'Va con el interruptor 4 del panel.',
       'Fijarla sobre goma para que no vibre.',
       'Filtro de agua antes de la bomba.',
-      'Se alcanza sacando el cajón de abajo del fregadero.',
+      'Se alcanza por la puerta de servicio que está bajo el fregadero.',
+      'Queda a pocos milímetros del fondo de la cubeta: medir la profundidad real del fregadero antes de fijarla.',
       'El cable de 12 V llega desde el panel (lado izquierdo) por el fondo del mueble: dentro de una funda.',
     ],
     busqueda: 'instalar bomba de agua 12v camper',

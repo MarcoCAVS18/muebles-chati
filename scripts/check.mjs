@@ -241,6 +241,14 @@ if (!(cfgI.trasero.respaldoAlto > 0)) {
   const fg = data.equipos.find((q) => q.id === 'fregadero');
   exigir(cn.z + cn.sz <= rs.z, 'la canilla debería quedar delante de la tabla de respaldo');
   exigir(cn.x >= fg.x && cn.x + cn.sx <= fg.x + fg.sx && cn.z >= fg.z && cn.z + cn.sz <= fg.z + fg.sz, 'la canilla integrada debería quedar sobre el borde del fregadero, dentro de su planta');
+  // La bomba va debajo del fregadero (no se ve), sobre el estante de los bidones y contra el costado derecho
+  const bm = data.equipos.find((q) => q.id === 'bomba');
+  const est = tra.find((q) => /^Estante sobre los bidones/.test(q.nombre));
+  const cd = tra.find((q) => q.nombre === 'Costado derecho');
+  exigir(bm.x >= fg.x && bm.x + bm.sx <= fg.x + fg.sx && bm.z >= fg.z && bm.z + bm.sz <= fg.z + fg.sz, 'la bomba debería quedar debajo del fregadero (dentro de su planta)');
+  exigir(bm.y + bm.sy <= fg.y - 3, `la bomba (tope a ${bm.y + bm.sy} mm) debería quedar bajo el fondo de la cubeta (${fg.y} mm) con aire`);
+  exigir(Math.abs(bm.y - (est.y + est.sy)) <= 3, 'la bomba debería apoyar sobre el estante de los bidones');
+  exigir(cd.x - (bm.x + bm.sx) >= 0 && cd.x - (bm.x + bm.sx) <= 6, 'la bomba debería quedar contra el costado derecho (a menos de 6 mm), para fijarla a esa pared');
   // El vinilo cubre toda la cara de adelante
   const vin = data.decos.find((d) => /^Vinilo de mosaico/.test(d.nombre));
   exigir(vin && vin.x === rs.x && vin.sx === rs.sx && vin.sy === rs.sy && vin.z < rs.z, 'el vinilo debería cubrir la cara de adelante de la tabla de respaldo');

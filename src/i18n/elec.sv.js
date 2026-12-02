@@ -13,7 +13,7 @@ export default {
       nota: 'Längst fram, på det glidande golvet, vriden åt sidan: tar emot avloppet från diskhon. Den tas ut åt sidan genom den nedfällbara luckan',
       estado: 'Ska köpas: platt dunk med kran, 416 x 190 x 408 mm (Camping4u eller Scandihills). Tjockleken är mätt; kontrollera resten när den kommer',
     },
-    bomba: { nombre: 'Vattenpump 12 V', nota: 'På dunkhyllan, bakom lådan under diskhon' },
+    bomba: { nombre: 'Vattenpump 12 V', nota: 'Under diskhon, på dunkhyllan, fäst på högra sidan' },
     canilla: { nombre: 'Kran', nota: 'På toppskivan (Tapa), bredvid diskhon' },
     nevera: {
       nombre: 'Kompressorkylbox (Alpicool K25, 25 L)',
@@ -489,12 +489,13 @@ export default {
     },
     bomba: {
       descripcion: 'Vattenpump 12 V. Tar vattnet från dunkarna och skickar det till kranen.',
-      ubicacion: 'Vattenavsnittet, på dunkhyllan, bakom lådan under diskhon.',
+      ubicacion: 'Vattenavsnittet, under diskhon: på dunkhyllan och mot högra väggen, där den fästs. Den syns inte.',
       consejos: [
         'Styrs av strömbrytare 4 på panelen.',
         'Fäst den på gummi så att den inte vibrerar.',
         'Vattenfilter före pumpen.',
-        'Nås genom att ta ut lådan under diskhon.',
+        'Nås genom servicedörren under diskhon.',
+        'Den sitter några millimeter under diskhons botten: mät diskhons verkliga djup innan du fäster den.',
         'Den 12 V-kabeln kommer från panelen (vänster sida) längs möbelns rygg: i ett rör.',
       ],
       busqueda: 'installera vattenpump 12v husbil',

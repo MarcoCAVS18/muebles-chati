@@ -632,6 +632,7 @@ export function electrico3d(cfg) {
   const bl = W.bidones[0]; // bidón de agua limpia, atrás y cerca de la bomba
   const cuello = [bl.x + bl.sx - 30, bl.y + bl.sy, bl.z + bl.sz / 2]; // boca del bidón, del lado de la pared derecha
   const xBombaC = W.xBomba + W.bomba.sx / 2; // centro de la bomba
+  const yMang = W.bomba.y + 40; // las mangueras llegan a la bomba a media altura
   const zB = zb;
   const mangueras = [
     {
@@ -643,9 +644,9 @@ export function electrico3d(cfg) {
       video: 'bomba',
       puntos: [
         [cuello[0], cuello[1], cuello[2]],
-        [cuello[0], 520, cuello[2]],
-        [cuello[0], 520, zF + 380],
-        [W.xBomba + 120 + 1, 520, zF + 380],
+        [cuello[0], yMang, cuello[2]], // sube por un agujero del estante
+        [xBombaC, yMang, cuello[2]],
+        [xBombaC, yMang, W.bomba.z + W.bomba.sz + 1], // entra a la bomba por atrás
       ],
       nota: 'Manguera de grado alimenticio, con conexión rápida para soltarla antes de tirar el cajón. Sube por un agujero del estante.',
     },
@@ -657,14 +658,12 @@ export function electrico3d(cfg) {
       hasta: 'canilla',
       video: 'canilla',
       puntos: [
-        [xBombaC, W.bomba.y + W.bomba.sy + 1, zF + 380],
-        [xBombaC, 600, zF + 380],
-        [W.xFregadero + cfg.equipos.fregadero.x + 12, 600, zF + 380],
-        [W.xFregadero + cfg.equipos.fregadero.x + 12, yTapa - 30, zF + 380],
-        [W.xFregadero + cfg.equipos.fregadero.x + 12, yTapa - 30, W.zCanilla + 15],
-        [W.xFregadero + cfg.equipos.fregadero.x + 1, yTapa - 30, W.zCanilla + 15], // se conecta a la canilla integrada por debajo del borde del fregadero
+        [xBombaC - 25, yMang + 15, W.bomba.z + W.bomba.sz + 1], // sale de la bomba por atrás
+        [xBombaC - 25, yMang + 15, W.zCanilla + 15],
+        [W.xCanilla + 15, yMang + 15, W.zCanilla + 15],
+        [W.xCanilla + 15, W.fregaderoY - 1, W.zCanilla + 15], // se conecta por debajo del fregadero a la canilla integrada
       ],
-      nota: 'Sube por al lado del fregadero (por el lado de la bomba) y se conecta por debajo del borde a la canilla integrada del fregadero.',
+      nota: 'Va por debajo del fregadero, sobre el estante de los bidones, y se conecta por abajo a la canilla integrada del fregadero.',
     },
   ];
 

@@ -182,7 +182,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   (TRA-33), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-34 y 35). Salen de
   costado por una tapa abatible (TRA-32, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
   (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Por delante queda una puerta común (TRA-24, bisagra a la
-  derecha) para llegar a las mangueras. Bajo el fregadero ya no hay cajón (se sacó): sobre el estante de los bidones quedan la bomba y los tubos
+  derecha) para llegar a las mangueras. Bajo el fregadero ya no hay cajón (se sacó): sobre el estante de los bidones quedan la bomba (pegada a la pared derecha, bajo el fregadero, que también se arrima a esa pared) y los tubos
   de PVC, y su frente (TRA-26) es una puerta de servicio con bisagra a la derecha. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
   abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
   atrás no pasa, el modelo avisa. Un guardado viejo pasa solo a la numeración nueva (`idMigrado`, `IDS_VERSION`; la 5 es la del nido del anafe).

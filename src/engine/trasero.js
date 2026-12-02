@@ -526,10 +526,10 @@ export function trasero(ctx, G) {
     id: 'fregadero',
     nombre: 'Fregadero',
     x: W.xFregadero,
-    y: yTapa - freg.y,
+    y: W.fregaderoY, // la profundidad de la cubeta se cuenta desde el borde, que asoma 3 mm sobre la tapa
     z: zF + 20,
     sx: freg.x,
-    sy: freg.y + t + 3,
+    sy: freg.y,
     sz: freg.z,
     color: '#b0bec5',
     nota: 'Encastrado en la tapa, sección del agua (derecha), arriba de los dos cajones',
@@ -570,7 +570,7 @@ export function trasero(ctx, G) {
     nombre: 'Bomba de agua 12 V',
     ...W.bomba,
     color: '#26a69a',
-    nota: 'Sobre el estante de los bidones, bajo el fregadero',
+    nota: 'Bajo el fregadero, sobre el estante de los bidones y fija al costado derecho',
   });
   E_({
     id: 'canilla',

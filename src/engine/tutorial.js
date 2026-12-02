@@ -709,7 +709,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: 'Esto no se improvisa: el orden evita que tengas que desarmar.',
     hacer: [
       'Eléctrica: la hace o la revisa el técnico. Los cables ya van en la pestaña Eléctrica, con calibres, fusibles y largos. La batería se conecta al final.',
-      'Agua: bidón de agua limpia atrás, bomba a la derecha del mueble, manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
+      'Agua: bidón de agua limpia atrás, bomba bajo el fregadero (sobre el estante de los bidones, contra la pared derecha), manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
       'Fregadero: sifón con la salida hacia el bidón de aguas grises. Probalo con agua antes de tapar.',
       'Cocina: no hay gas fijo. El anafe a cartucho va fijo en el nido, acostado sobre su estante y sujeto con una cinta con hebilla (o ganchos). Los dos cartuchos viajan parados en el cajón de cubiertos y uno se conecta al anafe para cocinar. Probá que el anafe entra y sale por el frente del nido y que con la tapa levantada la olla de atrás no la toca.',
       'Detector de monóxido y extintor: el detector junto a la cocina, el extintor cerca de la puerta, lejos de la hornalla.',

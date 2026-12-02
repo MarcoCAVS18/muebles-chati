@@ -13,7 +13,7 @@ export default {
       nota: 'At the front, on the sliding floor, turned sideways: receives the sink drain. It comes out sideways through the hinged side flap',
       estado: 'To buy: flat jerrycan with tap, 416 x 190 x 408 mm (Camping4u or Scandihills). The thickness is measured; check the rest when it arrives',
     },
-    bomba: { nombre: '12 V water pump', nota: 'On the jerrycan shelf, behind the drawer under the sink' },
+    bomba: { nombre: '12 V water pump', nota: 'Under the sink, on the jerrycan shelf, fixed to the right side panel' },
     canilla: { nombre: 'Tap', nota: 'On the top panel (Tapa), next to the sink' },
     nevera: {
       nombre: 'Compressor fridge (Alpicool K25, 25 L)',
@@ -489,12 +489,13 @@ export default {
     },
     bomba: {
       descripcion: '12 V water pump. Takes the water from the jerrycans and sends it to the tap.',
-      ubicacion: 'Water section, on the jerrycan shelf, behind the drawer under the sink.',
+      ubicacion: 'Water section, under the sink: on the jerrycan shelf and against the right wall, where it is fixed. It is not visible.',
       consejos: [
         'Goes with switch 4 of the panel.',
         'Fix it on rubber so that it does not vibrate.',
         'Water filter before the pump.',
-        'Reached by taking out the drawer under the sink.',
+        'Reached through the service door under the sink.',
+        'It sits a few millimetres below the bottom of the sink bowl: measure the real depth of the sink before fixing it.',
         'The 12 V cable arrives from the panel (left side) along the back of the unit: inside a sleeve.',
       ],
       busqueda: 'install 12v water pump campervan',

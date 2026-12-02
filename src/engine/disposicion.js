@@ -235,14 +235,16 @@ export function disposicionTrasero(cfg) {
   // Bajo el fregadero ya no hay cajón (se sacó): queda el espacio para los tubos de PVC y la bomba, con una puerta de servicio en el frente
   W.yPuertaFregadero = W.yEstante + t + 3; // arriba del estante de los bidones, donde quedan la bomba y los tubos
   W.yPuertaFregaderoFin = yTapa - 40; // deja un travesaño de 40 mm bajo la tapa
-  // El fregadero se acomoda desde el borde izquierdo de la sección de agua
-  W.xFregadero = sec.W.x0 + 25;
+  // El fregadero se arrima a la pared derecha (3 mm): la bomba va debajo de él, contra esa misma pared
+  W.xFregadero = sec.W.x1 - 3 - eq.fregadero.x;
+  W.fregaderoY = tr.alto + 3 - eq.fregadero.y; // fondo de la cubeta: la profundidad se cuenta desde el borde, que asoma 3 mm sobre la tapa
   // El fregadero trae la canilla integrada: va sobre su borde, atrás a la derecha, y no ocupa lugar aparte en la tapa. Mide 30 x 30 mm de planta.
   W.xCanilla = W.xFregadero + eq.fregadero.x - 70;
   W.zCanilla = zF + 20 + eq.fregadero.z - 50; // el fregadero empieza a z = zF + 20
-  // La bomba va sobre el estante de los bidones, a la derecha del fregadero, de costado: 90 mm de ancho y 164 de largo.
-  // Bajo el fregadero no entra: entre el estante y el fondo de la cubeta quedan unos 70 mm y la bomba mide 80 de alto
-  W.xBomba = sec.W.x1 - 10 - 90;
+  // La bomba va bajo el fregadero, sobre el estante de los bidones y contra el costado derecho (se fija a esa pared): 90 mm de ancho, 80 de alto
+  // y 164 de largo. Entre el estante y el fondo de la cubeta (desde el borde del fregadero) queda lugar para ella; no se ve y queda al lado de
+  // la boca del bidón de agua limpia
+  W.xBomba = sec.W.x1 - 3 - 90;
   W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 100, sx: 90, sy: 80, sz: 164 };
 
   return { t, tb, td, zF, zFL, zB, zIn, zFondo, x1, yBase, yPiso, yTapa, d1, d2, yCamaSup, yCamaInf, yTopeBajo, yInicioAlto, sec, hueco, E, K, W };
