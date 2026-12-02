@@ -470,7 +470,7 @@ export default {
       bateria: { x: 'Batería 150 Ah: largo', y: 'Batería 150 Ah: alto', z: 'Batería 150 Ah: ancho' },
       inversor: { x: 'Inversor: ancho', z: 'Inversor: largo' },
       nevera: { x: 'Heladera: ancho', y: 'Heladera: alto', z: 'Heladera: fondo', sobresale: 'Heladera: lo que asoma sobre la mesada (estimado)' },
-      fregadero: { x: 'Fregadero: ancho (estimado)', z: 'Fregadero: fondo' },
+      fregadero: { x: 'Fregadero: ancho', z: 'Fregadero: fondo' },
       bidon: {
         x: 'Bidón 20 L: largo (a lo ancho del mueble)',
         y: 'Bidón 20 L: alto',

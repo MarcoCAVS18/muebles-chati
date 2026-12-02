@@ -151,7 +151,7 @@ export const SECCIONES_CFG = [
       { ruta: 'equipos.nevera.y', etiqueta: 'Heladera: alto' },
       { ruta: 'equipos.nevera.z', etiqueta: 'Heladera: fondo' },
       { ruta: 'equipos.nevera.sobresale', etiqueta: 'Heladera: lo que asoma sobre la mesada (estimado)' },
-      { ruta: 'equipos.fregadero.x', etiqueta: 'Fregadero: ancho (estimado)' },
+      { ruta: 'equipos.fregadero.x', etiqueta: 'Fregadero: ancho' },
       { ruta: 'equipos.fregadero.z', etiqueta: 'Fregadero: fondo' },
       { ruta: 'equipos.bidon.x', etiqueta: 'Bidón 20 L: largo (a lo ancho del mueble)' },
       { ruta: 'equipos.bidon.y', etiqueta: 'Bidón 20 L: alto' },

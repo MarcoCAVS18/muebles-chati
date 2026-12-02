@@ -147,7 +147,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   alto x 18,5 cm de profundidad, vigas sin aislar de 22 cm, puerta lateral de 98 cm (queda 9 cm antes de la mampara) y
   84 cm desde lo alto del pasarruedas hasta el techo construible. La mampara entre los asientos ya no está: tenía una curva con
   10 cm libres abajo que se usan para pasar el cable largo.
-- Medidas de la batería de 150 Ah, inversor, DC-DC, caja de fusibles, batería del auto, fregadero y bidones (estimadas).
+- Medidas de la batería de 150 Ah, inversor, DC-DC, caja de fusibles, batería del auto y bidones (estimadas; el fregadero entero está medido: 365 x 414 mm, ancho x fondo, y su alto sigue estimado).
 - Medidas de los disyuntores de 150 A (80 x 45 x 70 mm, estimadas, se montan con la palanca hacia arriba), de la almohadilla (150 x 150 x 3 mm), del aislante (305 x 10 x 230 mm) y del termostato (60 x 35 x 22 mm), y la potencia del calefactor (30 W, un quinto del tiempo encendido, 8 horas por día).
 - Potencia del inversor (se supuso 1000 W) y consumo de las tiras LED (9,6 W por metro, 4 horas por día cada una).
 - Qué hace cada uno de los 5 interruptores (supuesto: luces centrales del techo, luces laterales del techo, lámpara flexible,
@@ -221,7 +221,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   a la tapa parada: probar con la más grande.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
 - Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
-  fregadero 340 de ancho x 400 de fondo, bidones de 20 L de 416 x 190 x 408 mm (el grosor está medido).
+  fregadero 365 de ancho x 414 de fondo (medidos por Marco, con el borde), bidones de 20 L de 416 x 190 x 408 mm (el grosor está medido).
 - Cocinar con un anafe a cartucho dentro de la van produce monóxido: usarlo con la claraboya abierta y con detector de monóxido de carbono.
 - La cama no lleva cajones: cada ventana de los costados la cierra una puerta con bisagras de cazoleta en el borde de abajo que baja hasta el piso, como en las fotos de referencia (Standard Sliding Bed B120). Detrás queda el hueco de guardado del módulo.
 - La cama es como la del instructivo (paso 10): dos módulos, uno de 120 cm (cabecera) y otro de 60 cm (pie), unidos con dos

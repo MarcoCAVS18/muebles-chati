@@ -470,7 +470,7 @@ export default {
       bateria: { x: '150 Ah battery: length', y: '150 Ah battery: height', z: '150 Ah battery: width' },
       inversor: { x: 'Inverter: width', z: 'Inverter: length' },
       nevera: { x: 'Fridge: width', y: 'Fridge: height', z: 'Fridge: depth', sobresale: 'Fridge: height above the worktop (estimated)' },
-      fregadero: { x: 'Sink: width (estimated)', z: 'Sink: depth' },
+      fregadero: { x: 'Sink: width', z: 'Sink: depth' },
       bidon: {
         x: '20 L jerrycan: length (across the unit)',
         y: '20 L jerrycan: height',

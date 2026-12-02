@@ -207,7 +207,7 @@ export const ELEMENTOS = {
     busqueda: 'instalar nevera compresor 12v furgoneta camper',
   },
   fregadero: {
-    descripcion: 'Fregadero encastrado en la tapa, del lado derecho del mueble, lejos de lo eléctrico. Mide 400 mm de fondo.',
+    descripcion: 'Fregadero encastrado en la tapa, del lado derecho del mueble, lejos de lo eléctrico. Mide 365 mm de ancho y 414 mm de fondo.',
     ubicacion: 'Sección del agua (derecha) del mueble trasero, arriba. Abajo tiene el cajón y, más abajo, los bidones.',
     consejos: [
       'Calar la tapa con la plantilla del fregadero.',

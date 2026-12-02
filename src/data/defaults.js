@@ -59,7 +59,7 @@ export const CONFIG_INICIAL = {
   // divisor (el divisor tiene el espesor de la placa).
   trasero: {
     ancho: 1560, // MEDIDO por Marco: libre, con aislación y revestimiento (solo vale para el mueble; el resto de la van sigue con 1720)
-    profundidad: 500, // cocina y agua (el fregadero mide 400 mm de fondo)
+    profundidad: 500, // cocina y agua (el fregadero mide 414 mm de fondo)
     profundidadL: 500, // sección izquierda: llega hasta la cabecera de la cama. MEDIDO por Marco con la cama ya colocada: 50 cm (antes 57)
     alto: 850,
     zocalo: 10, // lo que levantan del piso las vigas del piso (47 x 10 acostadas): la base queda a 10 mm
@@ -143,7 +143,7 @@ export const CONFIG_INICIAL = {
     // calado de la tapa del mueble, por donde asoma la tapa de la heladera: entra justa y no baila. sobresale: lo que asoma la parte de
     // arriba (la tapa y el panel táctil) sobre la tapa del mueble; ESTIMADO, medirlo con la heladera real
     nevera: { x: 585, y: 350, z: 335, luz: 2, sobresale: 20 },
-    fregadero: { x: 340, y: 130, z: 400 }, // los 400 mm son el fondo; el ancho es ESTIMADO
+    fregadero: { x: 365, y: 130, z: 414 }, // MEDIDO por Marco: el fregadero entero mide 36,5 x 41,4 cm (ancho x fondo); el alto sigue ESTIMADO
     // Anafe portátil de 2 hornallas a cartucho (sin gas fijo). Va fijo y acostado en el nido de la cocina, bajo la tapa de secado.
     // ESTIMADO, a elegir: a la altura de su cara de arriba el nido mide 473 mm de fondo y 300 mm entre los montantes, así que el anafe
     // tiene que medir hasta 470 de largo y 295 de ancho (un Primus Kinjia mide unos 475 x 295 x 79 mm, dato sin confirmar: así no entra).

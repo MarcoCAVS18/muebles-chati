@@ -470,7 +470,7 @@ export default {
       bateria: { x: 'Batteri 150 Ah: längd', y: 'Batteri 150 Ah: höjd', z: 'Batteri 150 Ah: bredd' },
       inversor: { x: 'Växelriktare: bredd', z: 'Växelriktare: längd' },
       nevera: { x: 'Kylbox: bredd', y: 'Kylbox: höjd', z: 'Kylbox: djup', sobresale: 'Kylbox: höjd över bänkskivan (uppskattad)' },
-      fregadero: { x: 'Diskho: bredd (uppskattad)', z: 'Diskho: djup' },
+      fregadero: { x: 'Diskho: bredd', z: 'Diskho: djup' },
       bidon: {
         x: 'Vattendunk 20 L: längd (tvärs över möbeln)',
         y: 'Vattendunk 20 L: höjd',
