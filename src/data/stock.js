@@ -21,7 +21,8 @@ export const STOCK_VERSION = 3;
 //    (TRA-23) y una puerta de servicio (TRA-24, la de abajo del fregadero que era TRA-26). Las maderas de después se corren uno o dos lugares.
 // 10: el frente del agua (dos montantes, plancha fija y travesaño: TRA-21 a 23 y 25) pasa a ser una sola plancha con calado (TRA-21) y la puerta de servicio es TRA-22:
 //     las maderas de después se corren tres lugares.
-export const IDS_VERSION = 10;
+// 11: la plancha fija de abajo del cajón de la cocina (TRA-18) pasa a ser angosta y entra la puerta de la bahía de cables (TRA-21): las maderas de después suben un lugar.
+export const IDS_VERSION = 11;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -97,6 +98,10 @@ export function idMigrado(id, desde = 1) {
       else if (n === 24) n = 22;
       else if (n === 25) n = 21;
       else if (n >= 26) n -= 3;
+    }
+    // 10 a 11: entra la puerta de la bahía de cables (TRA-21), detrás del travesaño del anafe (TRA-20)
+    if (desde < 11) {
+      if (n >= 21) n += 1;
     }
     return con('TRA', n);
   }

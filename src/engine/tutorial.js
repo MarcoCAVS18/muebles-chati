@@ -429,16 +429,16 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         const c = por(/^Costado izquierdo$/)[0];
         const h = c && (c.huecos || []).find((q) => q.tipo === 'puerta');
         return h
-          ? `El costado izquierdo lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}) para la puerta lateral: calalo ahora, con el costado acostado, antes de armar. Es por donde se entra a la batería desde la puerta corrediza de la van.`
+          ? `El costado izquierdo lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}) para la puerta lateral: calalo ahora, con el costado acostado, antes de armar. Es por donde se entra a la batería, al inversor y al DC-DC desde la puerta corrediza de la van.`
           : 'El costado izquierdo lleva el calado de la puerta lateral: calalo antes de armar.';
       })(),
       (() => {
         const dv = por(/^Divisor eléctrico y cocina$/)[0];
         const hs = dv ? (dv.huecos || []).filter((q) => q.tipo === 'ventana') : [];
         const medida = (h) => `${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}), a ${r0(h.b0)} mm del frente y a ${r0(h.a0)} mm de su borde de abajo`;
-        return hs.length === 2
-          ? `El divisor 1 (${dv.id}) separa la batería, que queda sola y limpia, de la bahía de cables que va bajo el cajón de cubiertos: ahí van el inversor, el DC-DC, los disyuntores, la caja de fusibles y todos los cables. Lleva solo dos huecos para que los cables crucen. Ranura de los bornes: ${medida(hs[0])}; por ahí pasan los cables de la batería, que se conecta de costado (los dos bornes salen del lado del divisor), y el del termostato. Pasacables: ${medida(hs[1])}, entre el estante de la batería y el de la heladera; por ahí suben los cables al tablero y a la heladera. Calalos ahora, con el divisor acostado, antes de armar; el recorte es madera de 15 mm: guardalo.`
-          : 'El divisor 1 lleva una ranura para los cables de la batería y un pasacables entre los estantes: calalos antes de armar.';
+        return hs.length === 3
+          ? `El divisor 1 (${dv.id}) separa la sección de la batería, el inversor y el DC-DC de la bahía de los disyuntores, la caja de fusibles y el fusible ANL, que va bajo el cajón de cubiertos y se abre con la puerta del frente. Lleva solo tres huecos para que los cables crucen. Ranura de los bornes: ${medida(hs[0])}; por ahí pasan los cables de la batería, que se conecta de costado (los dos bornes salen del lado del divisor), y el del termostato. Pasacables bajo: ${medida(hs[1])}; por ahí cruzan los cables gruesos del DC-DC y del inversor a sus disyuntores. Pasacables entre estantes: ${medida(hs[2])}, entre el estante de la batería y el de la heladera; por ahí suben al tablero y a la heladera los cables de la caja de fusibles. Calalos ahora, con el divisor acostado, antes de armar; los recortes son madera de 15 mm: guardalos.`
+          : 'El divisor 1 lleva una ranura para los cables de la batería y dos pasacables: calalos antes de armar.';
       })(),
       (() => {
         const c = por(/^Costado derecho$/)[0];
@@ -508,7 +508,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: `Los frentes son planos y las puertas van a ras, metidas en el hueco con 2 mm de luz. El marco (montantes y travesaños de ${t} mm) cierra la cara de adelante del mueble.`,
     hacer: [
       'Armá cada marco sobre el banco: travesaño entre montantes, cola y dos tornillos 4x25 por unión, pretaladrando el canto del travesaño.',
-      `Frente de la cocina: dos montantes que suben hasta la tapa, una plancha fija abajo (de la base al cajón de cubiertos, ${r0(L.K.yPlancha - L.yBase)} mm de alto; cierra por el frente la parte del compartimento eléctrico que sigue por debajo del cajón) y un travesaño de 25 mm sobre el cajón. Arriba del travesaño no va nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado.`,
+      `Frente de la cocina: dos montantes que suben hasta la tapa; abajo, una plancha fija angosta a la izquierda y la puerta de la bahía de cables a su derecha (de la base al cajón de cubiertos, ${r0(L.K.yPlancha - L.yBase)} mm de alto; cierran por el frente la parte del compartimento eléctrico que sigue por debajo del cajón), el frente del cajón de cubiertos y un travesaño de 25 mm sobre el cajón. Arriba del travesaño no va nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado.`,
       'Llevalo a la caja, que está sobre el banco: cola en los cantos de la base y de los divisores, y 4x25 desde adentro del costado o del divisor hacia el montante.',
       'Medí cada hueco con una regla antes de cortar o colocar una puerta: tiene que dar el ancho de la puerta más 4 mm.',
       `La plancha del frente eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) es una sola pieza de montante a montante, de la base a la tapa: no lleva puertas ni cajones. Se saca para llegar al compresor: sujetala con tornillos a tacos de 15x15 pegados detrás de los montantes. Los huecos del panel, de los enchufes y de las dos rejillas se marcan con las piezas en la mano (medidas en la tabla de calados).`,
@@ -579,6 +579,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const tapa = por(/^Tapa \(un solo tablero\)/)[0];
   const puertaL = por(/^Puerta lateral/)[0];
   const puertaS = por(/^Puerta de servicio/)[0];
+  const puertaB = por(/^Puerta de la bahía/)[0];
   const aMedFrentes = aMedidaDe('frentes');
   if (aMedFrentes.length) {
     pasos.push({
@@ -601,17 +602,20 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
-    intro: 'Hay dos puertas con bisagras de cazoleta: la de servicio del agua (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
+    intro: 'Hay tres puertas con bisagras de cazoleta: la de servicio del agua (bisagra a la derecha), la de la bahía de cables bajo el cajón de cubiertos (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
       puertaS
         ? `Puerta de servicio (${puertaS.id}): da a las mangueras, a la bomba y a los tubos de PVC. Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaS.sy)} mm, a 60 mm de cada punta. El botón queda cerca del borde izquierdo. Sale del calado de la plancha del frente del agua, con 2 mm de luz por lado.`
         : 'Puerta de servicio: dos bisagras sobre el canto de la derecha.',
+      puertaB
+        ? `Puerta de la bahía de cables (${puertaB.id}, ${r0(puertaB.sx)} x ${r0(puertaB.sy)} mm): da a los tres disyuntores, la caja de fusibles y el fusible ANL, que quedan a la vista al abrirla. Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaB.sy)} mm, a 60 mm de cada punta; el botón queda cerca del borde izquierdo. Solo abre con la cama recogida: el borde libre queda a la derecha del portal de la cama, y con la cama extendida el frente queda tapado (para llegar a los equipos con la cama extendida, la puerta lateral de la van da a la batería, el inversor y el DC-DC pero no a los disyuntores). A su izquierda va la plancha fija angosta.`
+        : 'Puerta de la bahía de cables: dos bisagras sobre el canto de la derecha.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',
       'Botones push: taladrá del diámetro que diga la ficha del botón que compres (el modelo supone 28 mm) y fijalos con su pestillo. Medidas en la tabla.',
-      'Dos rejillas de 100 mm en la plancha fija de abajo del cajón de cubiertos, para el inversor y el DC-DC de la bahía de cables, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
+      'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
       'Para llevar la caja a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
     // Las planchas fijas, los frentes de cajón y las puertas llegan acá en el armado animado: ya están cortados a medida (paso anterior)

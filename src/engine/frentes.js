@@ -16,7 +16,8 @@ export function frenteZ(ctx, { grupo, zf, xa, xb, ya, yb, hx0, hx1, huecos, marc
   par(`${marco} - montante derecho`, hx1, xb, ya, yb);
   let y = ya;
   for (const h of [...huecos].sort((a, b) => a.y0 - b.y0)) {
-    par(h.marcoBajo || `${marco} - travesaño`, hx0, hx1, y, h.y0);
+    const [mx0, mx1] = h.marcoBajoX || [hx0, hx1]; // la plancha de abajo puede ser más angosta que el hueco (queda al lado de una puerta)
+    par(h.marcoBajo || `${marco} - travesaño`, mx0, mx1, y, h.y0);
     ctx.parte({
       grupo,
       nombre: h.nombre,

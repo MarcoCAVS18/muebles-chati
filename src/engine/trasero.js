@@ -82,9 +82,15 @@ export function trasero(ctx, G) {
   if (aireBornes < 55) {
     ctx.aviso(`La batería queda a ${Math.round(aireBornes)} mm del divisor 1: faltan ${Math.round(55 - aireBornes)} mm para los cables de los bornes laterales.`);
   }
-  // La bahía eléctrica (bajo el cajón de cubiertos) tiene que alojar todos los equipos de la línea de 12 V y de 230 V, sin pisarse
-  if (E.dcdc.z < E.cb1.z + E.cb1.sz) {
-    ctx.aviso('El DC-DC y el disyuntor 1 se pisan en la bahía eléctrica.');
+  // La bahía (bajo el cajón de cubiertos) tiene que alojar los tres disyuntores, la caja de fusibles y el ANL, con la puerta de frente
+  if (!E.puertaBahia) {
+    ctx.aviso('La bahía de los disyuntores no tiene puerta: con la cama recogida queda menos de 150 mm libres a la derecha de su portal.');
+  } else if (E.cb1.x + E.cb1.sx > E.puertaBahia.x1 - 2) {
+    ctx.aviso('Los disyuntores y la caja de fusibles no entran en el ancho de la puerta de la bahía.');
+  }
+  // El inversor y el DC-DC van adelante en la sección de la batería, sin pisarse ni pasar de la pared izquierda
+  if (E.inversor.x < sec.E.x0) {
+    ctx.aviso('El inversor y el DC-DC no entran juntos en el ancho de la sección eléctrica.');
   }
   // Los bidones salen de costado por la abertura de la puerta corrediza de la van: el de atrás tiene que quedar dentro de ella
   const finBidonAtras = Math.max(...W.bidones.map((b) => b.z + b.sz));
@@ -265,7 +271,7 @@ export function trasero(ctx, G) {
 
   // Frente de la sección eléctrica: una sola plancha de montante a montante, de la base a la tapa. No lleva puertas ni cajones: tapa los
   // equipos y la heladera, y lleva los huecos del panel de interruptores, de los enchufes y de las dos rejillas (se marcan con las piezas
-  // en la mano). A la batería se entra por la puerta lateral del costado izquierdo; la plancha se saca con tornillos para llegar al compresor.
+  // en la mano). A la batería, el inversor y el DC-DC se entra por la puerta lateral del costado izquierdo; la plancha se saca con tornillos para llegar al compresor.
   frenteZ(ctx, {
     grupo: G,
     zf: zFL,
@@ -290,9 +296,32 @@ export function trasero(ctx, G) {
     hx1: hueco.K.x1,
     marco: 'Frente cocina',
     sinTope: true,
-    huecos: [{ nombre: `Frente ${K.cajon.nombre.toLowerCase()}`, y0: K.cajon.y0, y1: K.cajon.y1, marcoBajo: 'Frente cocina - plancha fija bajo el cajón de cubiertos' }],
+    // Abajo del cajón: una plancha fija angosta a la izquierda y, a su derecha, la puerta de la bahía de los disyuntores (la puerta se crea después)
+    huecos: [{
+      nombre: `Frente ${K.cajon.nombre.toLowerCase()}`,
+      y0: K.cajon.y0,
+      y1: K.cajon.y1,
+      marcoBajo: 'Frente cocina - plancha fija bajo el cajón de cubiertos',
+      ...(E.puertaBahia ? { marcoBajoX: [hueco.K.x0, E.puertaBahia.x0] } : {}),
+    }],
   });
   P('Frente cocina - travesaño del anafe', hueco.K.x0, K.ySilla, zF, hueco.K.x1 - hueco.K.x0, K.yAnafe - K.ySilla, t);
+  // Puerta de la bahía de cables (disyuntores, caja de fusibles y fusible ANL): bisagra a la derecha, con 2 mm de luz. Su borde libre queda a la
+  // derecha del portal de la cama recogida, así abre sin tocarla; con la cama extendida el frente queda tapado
+  if (E.puertaBahia) {
+    const luzB = 2;
+    ctx.parte({
+      grupo: G,
+      nombre: 'Puerta de la bahía de cables (bisagra a la derecha)',
+      x: E.puertaBahia.x0 + luzB,
+      sx: E.puertaBahia.x1 - E.puertaBahia.x0 - 2 * luzB,
+      y: yBase + luzB,
+      sy: K.cajon.y0 - yBase - 2 * luzB,
+      z: zF,
+      sz: t,
+      color: '#ffe082',
+    });
+  }
   // Frente del agua: una sola plancha de divisor a costado, de la base a la tapa, con un calado para la puerta de servicio (mangueras, bomba y
   // tubos). Sin montantes ni travesaños: la puerta es la pieza que sale del calado, con 2 mm de luz por lado.
   {
@@ -417,7 +446,7 @@ export function trasero(ctx, G) {
   const delantera = (nombre, x, y, ancho, alto) => P(`${nombre} - delantera`, x, y, zIn, ancho, alto, tb, 'medio');
   delantera(K.cajon.nombre, K.xCajon, K.cajon.y0 + 5, K.anchoCajon, K.cajon.y1 - K.cajon.y0 - 25);
   // Puerta del costado izquierdo: es la pieza que sale del calado del costado, con 2 mm de luz. Se ve al abrir la puerta lateral
-  // de la van y deja a la vista la batería, sola en su sección. Abre hacia afuera, con la bisagra del lado del mamparo.
+  // de la van y deja a la vista la batería, el inversor y el DC-DC. Abre hacia afuera, con la bisagra del lado del mamparo.
   {
     const luz = 2;
     ctx.parte({
@@ -444,6 +473,8 @@ export function trasero(ctx, G) {
   bt(`Frente ${K.cajon.nombre.toLowerCase()}`, centro(hueco.K), (K.cajon.y0 + K.cajon.y1) / 2, zF);
   // La puerta de servicio tiene la bisagra a la derecha (del lado de la van): el botón va cerca del borde izquierdo
   bt('Puerta de servicio (bisagra a la derecha)', hueco.W.x0 + 2 + 45, (W.yPuertaFregadero + W.yPuertaFregaderoFin) / 2, zF);
+  // La puerta de la bahía de cables tiene la bisagra a la derecha: el botón va cerca del borde izquierdo
+  if (E.puertaBahia) bt('Puerta de la bahía de cables (bisagra a la derecha)', E.puertaBahia.x0 + 2 + 30, (yBase + K.cajon.y0) / 2, zF);
 
   // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-13) y queda a ras con ella. Cuelga de una bisagra continua en el
   // borde de atrás, sobre la cara de arriba, y se levanta por el frente con el dedo, por la agarradera: abierta queda parada (90°) contra la
@@ -518,7 +549,7 @@ export function trasero(ctx, G) {
   );
 
   // Herrajes
-  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta de los bidones (bisagra a la derecha), dos en la puerta bajo el fregadero y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta de servicio del agua (bisagra a la derecha), dos en la puerta de la bahía de cables (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
   ctx.herraje(G, 'Bisagra continua (de piano) de 300 mm', 1, 'Tapa de secado: en el borde de atrás y sobre la cara de arriba (a ras con la tapa, fresada 1 mm si querés que no sobresalga). Abierta pasa de 90°: que abra 180°');
   ctx.herraje(G, 'Compás o brazo limitador para tapa', 1, 'Traba la tapa de secado parada (90°): sin él se cierra sola sobre las ollas');
   ctx.herraje(G, 'Cinta con hebilla (o ganchos) para fijar el anafe', 2, 'Sujeta el anafe al estante del nido: se suelta para sacarlo a limpiar');
@@ -532,7 +563,7 @@ export function trasero(ctx, G) {
   ctx.herraje(G, 'Detector de monóxido de carbono', 1, 'Cocinar con un anafe a cartucho dentro de la van produce monóxido: se usa con ventilación y con el detector instalado');
   ctx.herraje(G, 'Extintor de polvo ABC de 1 kg', 1, 'Cerca de la puerta, lejos de la cocina');
   ctx.herraje(G, 'Rejilla de ventilación de la heladera', 2, 'Una abajo y una arriba, en la plancha del frente a la altura de la heladera, para el aire del compresor');
-  ctx.herraje(G, 'Rejilla de ventilación para el inversor y el DC-DC', 2, 'En la plancha fija de abajo del cajón de cubiertos, a la altura de la bahía de cables: se calientan con carga');
+  ctx.herraje(G, 'Rejilla de ventilación para el inversor y el DC-DC', 2, 'En la puerta lateral del compartimento eléctrico: se calientan con carga');
 
   // ---- Equipos que no son eléctricos ----
   const E_ = (e) => ctx.equipo({ grupo: G, ...e });

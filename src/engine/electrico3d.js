@@ -33,12 +33,12 @@ export function electrico3d(cfg) {
 
   const caja = (id, nombre, x, y, z, sx, sy, sz, extra) => ({ id, nombre, grupo: GRUPO_ELEC, x, y, z, sx, sy, sz, ...extra });
 
-  // --- Batería sola en la sección E (eléctrica), y el resto de los equipos en la bahía bajo el cajón de cubiertos ---
+  // --- Batería, inversor y DC-DC en la sección E (eléctrica); disyuntores, caja de fusibles y fusible ANL en la bahía bajo el cajón de cubiertos ---
   const b = E.bateria;
   const bateria = caja('bateria', 'Batería de litio 150 Ah', b.x, b.y, b.z, b.sx, b.sy, b.sz, {
     en: EN,
     color: '#1565c0',
-    nota: 'Sola y limpia en la sección eléctrica (izquierda), al piso y contra el fondo. Los bornes salen por el costado derecho, los dos juntos, hacia el divisor',
+    nota: 'En la sección eléctrica (izquierda), al piso y contra el fondo. Los bornes salen por el costado derecho, los dos juntos, hacia el divisor',
   });
   const xTP = E.borne.x; // borne positivo, en la cara de la derecha de la batería
   const yTP = E.borne.y;
@@ -48,28 +48,28 @@ export function electrico3d(cfg) {
   const inversor = caja('inversor', 'Inversor 12 V a 230 V', iv.x, iv.y, iv.z, iv.sx, iv.sy, iv.sz, {
     en: EN,
     color: '#455a64',
-    nota: 'Ya comprado. En la bahía eléctrica (bajo el cajón de cubiertos), adelante, tras la plancha del frente',
+    nota: 'Ya comprado. En la sección eléctrica, adelante y bajo el tablero, a la izquierda del DC-DC; se alcanza por la puerta lateral',
   });
   const an = E.anl;
   const fusiblePrincipal = caja('fusiblePrincipal', 'Fusible principal del inversor', an.x, an.y, an.z, an.sx, an.sy, an.sz, {
     en: EN,
     color: '#ffb300',
-    nota: 'En la bahía eléctrica, junto al disyuntor del inversor y cerca de donde llegan los cables de la batería',
+    nota: 'En la bahía de los disyuntores (bajo el cajón de cubiertos), detrás de la caja de fusibles y a la vista al abrir la puerta de la bahía',
   });
   const fs = E.fusibles;
   const fusibles = caja('fusibles', 'Caja de fusibles', fs.x, fs.y, fs.z, fs.sx, fs.sy, fs.sz, {
     en: EN,
     color: '#ef6c00',
-    nota: 'Reparte la energía de 12 V. En la bahía eléctrica, contra el divisor 2; sus cables suben por el pasacables del divisor 1',
+    nota: 'Reparte la energía de 12 V. En la bahía de los disyuntores, adelante y a la izquierda, a la vista al abrir la puerta; sus cables suben por el pasacables del divisor 1',
   });
   const dd = E.dcdc;
   const dcdc = caja('dcdc', 'Cargador DC-DC', dd.x, dd.y, dd.z, dd.sx, dd.sy, dd.sz, {
     en: EN,
     color: '#00897b',
-    nota: 'Carga la batería de 150 Ah desde la del auto. En la bahía eléctrica, al fondo a la derecha: el cable largo entra por el fondo del mueble y llega derecho a su cara de atrás',
+    nota: 'Carga la batería de 150 Ah desde la del auto. En la sección eléctrica, adelante y contra el divisor: el cable largo entra por el fondo del mueble, pasa por el pasillo que queda entre la batería y el divisor y llega derecho a su cara de atrás',
   });
 
-  // --- Disyuntores de 150 A de rearme manual (los tres iguales), en la bahía contra el divisor 1 ---
+  // --- Disyuntores de 150 A de rearme manual (los tres iguales), en una columna en la bahía, a la derecha de la caja de fusibles ---
   const c1 = E.cb1;
   const c2 = E.cb2;
   const c3 = E.cb3;
@@ -77,19 +77,19 @@ export function electrico3d(cfg) {
     en: EN,
     color: '#212121',
     estado: 'Disyuntor de 150 A con rearme manual (los tres son iguales)',
-    nota: 'En la bahía eléctrica, contra el divisor 1 y a la altura de los bornes de la batería, con la palanca hacia arriba. Corta a mano la línea del DC-DC a la batería',
+    nota: 'En la bahía de los disyuntores, el de más atrás de la columna, con la palanca hacia arriba. Corta a mano la línea del DC-DC a la batería',
   });
   const cortacircuitos2 = caja('cortacircuitos2', 'Disyuntor 150 A (batería a caja de fusibles)', c2.x, c2.y, c2.z, c2.sx, c2.sy, c2.sz, {
     en: EN,
     color: '#212121',
     estado: 'Disyuntor de 150 A con rearme manual (los tres son iguales)',
-    nota: 'En la bahía eléctrica, contra el divisor 1, el más cercano al frente. Corta a mano todo lo de 12 V que reparte la caja de fusibles',
+    nota: 'En la bahía de los disyuntores, el del medio de la columna. Corta a mano todo lo de 12 V que reparte la caja de fusibles',
   });
   const cortacircuitos3 = caja('cortacircuitos3', 'Disyuntor 150 A (batería a inversor)', c3.x, c3.y, c3.z, c3.sx, c3.sy, c3.sz, {
     en: EN,
     color: '#212121',
     estado: 'Disyuntor de 150 A con rearme manual (los tres son iguales)',
-    nota: 'En la bahía eléctrica, contra el divisor 1, entre los otros dos y al lado del fusible ANL. Corta a mano la línea del inversor',
+    nota: 'En la bahía de los disyuntores, el de más adelante de la columna (el que más se toca). Corta a mano la línea del inversor',
   });
 
   // --- Calefactor de la batería contra el frío: aislante, almohadilla y termostato con sonda ---
@@ -178,7 +178,7 @@ export function electrico3d(cfg) {
   // --- Cables (puntos en mm). tipo: dc | ac | senal | agua ---
   const zA = ve.bateriaZ - 10; // cota z del fusible ANL del auto
   const xTerm = bateriaAuto.x + 20; // borne positivo de la batería del auto
-  const xEnt = dcdc.x + dcdc.sx / 2; // por donde entra el cable largo al mueble: derecho a la cara de atrás del DC-DC
+  const xEnt = dcdc.x + dcdc.sx - 30; // por donde entra el cable largo al mueble: derecho, por el pasillo entre la batería y el divisor, a la cara de atrás del DC-DC
   const yEnt = 60; // altura de la entrada: pasa por el hueco de 100 mm bajo la curva del mamparo
   const zUnder = 2600; // recorrido bajo los asientos
   const yCan = yTecho - 12; // cota de los cables en el techo
@@ -203,11 +203,14 @@ export function electrico3d(cfg) {
   // Saca los puntos repetidos seguidos (si dos medidas coinciden, el cable no debe tener un tramo de largo cero)
   const sinRepetidos = (pts) => pts.filter((p, i) => i === 0 || p.some((v, k) => v !== pts[i - 1][k]));
   const xPan = panelSwitches.x;
+  const xMando = Math.min(xPan + 100, inversor.x + inversor.sx - 20); // el mando baja sobre el inversor
+  const xAc = inversor.x + inversor.sx - 25; // el cable de 230 V sube por la esquina de la derecha del inversor
   const yBat = b.y;
   // Cruces del divisor 1. Ranura de la batería: los tres cables del borne positivo (cada uno a su altura y su z) y el del termostato. Pasacables
   // entre los estantes: por ahí cruzan, cada uno por su carril, los cables de la caja de fusibles y del inversor que van al tablero y a la heladera
   const hr = E.huecosDivisor[0]; // ranura
-  const hp = E.huecosDivisor[1]; // pasacables
+  const hp = E.huecosDivisor[2]; // pasacables entre estantes
+  const { yDc, yInv, zDc, zInv } = E.cruces; // pasacables bajo: cables del DC-DC y del inversor
   const yRanura = (k) => yTP + 9 + k * 14; // k = 0 a 2: tres cables del borne positivo
   const zRanura = (k) => zTP + k * 10;
   const xDivBahia = sec.K.x0 + 4; // pegado al divisor 1, del lado de la bahía
@@ -263,7 +266,7 @@ export function electrico3d(cfg) {
         [xEnt, 95, zDentro],
         [xEnt, 95, dcdc.z + dcdc.sz + 2],
       ],
-      nota: 'Va por el piso bajo los asientos, cruza de lado a lado, entra al mueble por el hueco de 10 cm bajo la curva del mamparo (con pasacables en el fondo, justo detrás del DC-DC) y llega derecho a la parte de atrás del DC-DC.',
+      nota: 'Va por el piso bajo los asientos, cruza de lado a lado, entra al mueble por el hueco de 10 cm bajo la curva del mamparo (con pasacables en el fondo, a la altura del pasillo de 60 mm que queda entre la batería y el divisor 1) y llega derecho a la parte de atrás del DC-DC.',
     },
     {
       id: 'c_dcdc_cb1',
@@ -274,13 +277,13 @@ export function electrico3d(cfg) {
       video: 'dcdc',
       corriente: 'dcdc',
       puntos: [
-        [dcdc.x + 18, dcdc.y + dcdc.sy + 1, dcdc.z + 30],
-        [dcdc.x + 18, yAlto, dcdc.z + 30],
-        [dcdc.x + 18, yAlto, c1.z + 20],
-        [c1.x + 62, yAlto, c1.z + 20],
-        [c1.x + 62, c1.y + c1.sy + 1, c1.z + 20],
+        [dcdc.x + dcdc.sx - 20, dcdc.y + dcdc.sy + 1, zDc],
+        [dcdc.x + dcdc.sx - 20, yDc, zDc],
+        [c1.x + 18, yDc, zDc], // cruza el divisor por el pasacables bajo
+        [c1.x + 18, yDc, c1.z + 20],
+        [c1.x + 18, c1.y + c1.sy + 1, c1.z + 20],
       ],
-      nota: 'Salida del DC-DC al primer disyuntor, que está a pocos centímetros. Usar el mismo calibre que la entrada.',
+      nota: 'Salida del DC-DC al disyuntor 1, que está en la bahía: cruza el divisor 1 por el pasacables bajo y corre por encima de los otros dos disyuntores. Usar el mismo calibre que la entrada.',
     },
     {
       id: 'c_cb1_bat',
@@ -292,8 +295,9 @@ export function electrico3d(cfg) {
       corriente: 'dcdc',
       sinFusible: true,
       puntos: [
-        [c1.x + 18, c1.y + c1.sy + 1, zRanura(0)],
-        [c1.x + 18, yRanura(0), zRanura(0)],
+        [c1.x + 62, c1.y + c1.sy + 1, c1.z + 50],
+        [c1.x + 62, yRanura(0), c1.z + 50],
+        [c1.x + 62, yRanura(0), zRanura(0)],
         [xTP, yRanura(0), zRanura(0)], // cruza el divisor por la ranura
         [xTP, yTP + 1, zRanura(0)],
       ],
@@ -314,7 +318,7 @@ export function electrico3d(cfg) {
         [fusiblePrincipal.x + fusiblePrincipal.sx / 2, yRanura(1), fusiblePrincipal.z + 20],
         [fusiblePrincipal.x + fusiblePrincipal.sx / 2, fusiblePrincipal.y + fusiblePrincipal.sy + 1, fusiblePrincipal.z + 20],
       ]),
-      nota: 'Fusible lo más cerca posible del borne positivo: el cable cruza el divisor por la ranura y baja directo a la tapa del fusible.',
+      nota: 'El cable cruza el divisor por la ranura y baja directo a la tapa del fusible ANL. Queda a unos 40 cm del borne: el cable tiene que ser del calibre de la tabla.',
     },
     {
       id: 'c_fusp_cb3',
@@ -328,9 +332,10 @@ export function electrico3d(cfg) {
         [fusiblePrincipal.x + fusiblePrincipal.sx / 2, fusiblePrincipal.y + fusiblePrincipal.sy + 1, fusiblePrincipal.z + 10],
         [fusiblePrincipal.x + fusiblePrincipal.sx / 2, yMedio, fusiblePrincipal.z + 10],
         [c3.x + 62, yMedio, fusiblePrincipal.z + 10],
-        [c3.x + 62, c3.y + c3.sy + 1, fusiblePrincipal.z + 10],
+        [c3.x + 62, yMedio, c3.z + 50],
+        [c3.x + 62, c3.y + c3.sy + 1, c3.z + 50],
       ]),
-      nota: 'Cable corto y grueso: sale del fusible ANL, pasa al lado y baja a su borne de entrada.',
+      nota: 'Cable corto y grueso: sale del fusible ANL, pasa por encima de los otros disyuntores y baja a la entrada del disyuntor 3.',
     },
     {
       id: 'c_cb3_inv',
@@ -342,13 +347,11 @@ export function electrico3d(cfg) {
       corriente: 'inversor',
       sinFusible: true,
       puntos: sinRepetidos([
-        [c3.x + 18, c3.y + c3.sy + 1, c3.z + 50],
-        [c3.x + 18, 120, c3.z + 50],
-        [c3.x + 18, 120, inversor.z + inversor.sz + 14],
-        [inversor.x + 30, 120, inversor.z + inversor.sz + 14],
-        [inversor.x + 30, 120, inversor.z + inversor.sz + 1],
+        [c3.x + 18, c3.y + c3.sy + 1, zInv],
+        [c3.x + 18, yInv, zInv],
+        [inversor.x + inversor.sx - 1, yInv, zInv], // cruza el divisor por el pasacables bajo y pasa por encima del DC-DC
       ]),
-      nota: 'Del disyuntor a la parte de atrás del inversor, por encima de los demás cables. Es el consumo más fuerte del sistema. El fusible de esta línea es el ANL del tramo anterior.',
+      nota: 'Del disyuntor 3 al inversor: cruza el divisor 1 por el pasacables bajo, pasa por encima del DC-DC y llega a la cara de la derecha del inversor. Es el consumo más fuerte del sistema. El fusible de esta línea es el ANL del tramo anterior; el cable cruza el divisor dos veces (batería, ANL y disyuntor van del otro lado).',
     },
     {
       id: 'c_bat_cb2',
@@ -361,11 +364,11 @@ export function electrico3d(cfg) {
       puntos: sinRepetidos([
         [xTP, yTP + 1, zRanura(2)],
         [xTP, yRanura(2), zRanura(2)],
-        [c2.x + 62, yRanura(2), zRanura(2)], // cruza el divisor por la ranura
-        [c2.x + 62, yRanura(2), c2.z + 20],
-        [c2.x + 62, c2.y + c2.sy + 1, c2.z + 20],
+        [c2.x + 40, yRanura(2), zRanura(2)], // cruza el divisor por la ranura
+        [c2.x + 40, yRanura(2), c2.z + 20],
+        [c2.x + 40, c2.y + c2.sy + 1, c2.z + 20],
       ]),
-      nota: 'Alimenta todo lo de 12 V que no pasa por el inversor. Cruza el divisor por la ranura y va por encima de los otros dos disyuntores hasta el segundo.',
+      nota: 'Alimenta todo lo de 12 V que no pasa por el inversor. Cruza el divisor por la ranura y llega al segundo disyuntor por encima de los demás equipos.',
     },
     {
       id: 'c_cb2_caja',
@@ -379,11 +382,10 @@ export function electrico3d(cfg) {
       puntos: sinRepetidos([
         [c2.x + 18, c2.y + c2.sy + 1, c2.z + 50],
         [c2.x + 18, 100, c2.z + 50],
-        [c2.x + 18, 100, fusibles.z + 70],
-        [fusibles.x + fusibles.sx / 2, 100, fusibles.z + 70],
-        [fusibles.x + fusibles.sx / 2, fusibles.y + fusibles.sy + 1, fusibles.z + 70],
+        [fusibles.x + fusibles.sx / 2, 100, c2.z + 50],
+        [fusibles.x + fusibles.sx / 2, fusibles.y + fusibles.sy + 1, c2.z + 50],
       ]),
-      nota: 'Del disyuntor a la entrada de la caja de fusibles (12 salidas, cada una con su negativo individual). El fusible de esta línea es el del tramo anterior.',
+      nota: 'Del disyuntor a la entrada de la caja de fusibles (12 salidas, cada una con su negativo individual), que está al lado. El fusible de esta línea es el del tramo anterior.',
     },
     {
       id: 'c_caja_nevera',
@@ -595,18 +597,13 @@ export function electrico3d(cfg) {
       hasta: 'inversor',
       video: 'inversor',
       corriente: 'senal',
-      puntos: [
-        [xPan + 100, yHueco, zTr],
-        [xPan + 100, yGap + (2 - 1.5) * 2, zTr],
-        [xPan + 100, yGap + (2 - 1.5) * 2, zCarril(2)],
-        [xDivE, yGap + (2 - 1.5) * 2, zCarril(2)],
-        [xDivE, yCarril(2), zCarril(2)],
-        [xDivBahia, yCarril(2), zCarril(2)], // cruza el divisor por el pasacables
-        [inversor.x + 100, yCarril(2), zCarril(2)],
-        [inversor.x + 100, yCarril(2), inversor.z + 15],
-        [inversor.x + 100, inversor.y + inversor.sy - 1, inversor.z + 15],
-      ],
-      nota: 'Cable RJ45 del mando con pantalla LCD (viene con el inversor; confirmar el largo). El mando va en el tablero, junto al panel de interruptores, y enciende, apaga y muestra el estado del inversor sin tocarlo. Baja por un pasacables del estante, cruza el divisor 1 por su pasacables y llega al inversor por arriba. El interruptor 5 del panel queda libre.',
+      puntos: sinRepetidos([
+        [xMando, yHueco, zTr],
+        [xMando, yGap + (2 - 1.5) * 2, zTr],
+        [xMando, yGap + (2 - 1.5) * 2, inversor.z + 15],
+        [xMando, inversor.y + inversor.sy - 1, inversor.z + 15],
+      ]),
+      nota: 'Cable RJ45 del mando con pantalla LCD (viene con el inversor; confirmar el largo). El mando va en el tablero, junto al panel de interruptores, y enciende, apaga y muestra el estado del inversor sin tocarlo. Baja por el hueco entre estantes y por un pasacables del estante de la sección eléctrica, y llega al inversor por arriba. El interruptor 5 del panel queda libre.',
     },
     {
       id: 'c_inv_ench1',
@@ -616,19 +613,15 @@ export function electrico3d(cfg) {
       hasta: 'enchufe1',
       video: 'enchufe1',
       corriente: 'ac',
-      puntos: [
-        [inversor.x + 30, inversor.y + inversor.sy + 1, inversor.z + 40],
-        [inversor.x + 30, yCarril(3), inversor.z + 40],
-        [inversor.x + 30, yCarril(3), zCarril(3)],
-        [xDivBahia, yCarril(3), zCarril(3)],
-        [xDivE, yCarril(3), zCarril(3)], // cruza el divisor por el pasacables
-        [xDivE, yGap + (3 - 1.5) * 2, zCarril(3)],
-        [enchufe1.x + 25, yGap + (3 - 1.5) * 2, zCarril(3)],
+      puntos: sinRepetidos([
+        [xAc, inversor.y + inversor.sy + 1, inversor.z + 40],
+        [xAc, yGap + (3 - 1.5) * 2, inversor.z + 40],
+        [enchufe1.x + 25, yGap + (3 - 1.5) * 2, inversor.z + 40],
         [enchufe1.x + 25, yGap + (3 - 1.5) * 2, zFL + 15],
         [enchufe1.x + 25, enchufe1.y + 25, zFL + 15],
         [enchufe1.x + 25, enchufe1.y + 25, zTr],
-      ],
-      nota: 'Cable de 3 hilos (fase, neutro y tierra): sube bajo el cajón de cubiertos, cruza el divisor 1 por su pasacables, corre por el hueco entre estantes y sube por un pasacables del estante hasta el enchufe. Lo protege el diferencial RCBO de 16 A y 30 mA (tipo A) a la salida del inversor; el valor de la tabla es el mínimo calculado.',
+      ]),
+      nota: 'Cable de 3 hilos (fase, neutro y tierra): sube del inversor por un pasacables del estante de la sección eléctrica, corre por el hueco entre estantes y sube por otro pasacables del estante de la heladera hasta el enchufe. Lo protege el diferencial RCBO de 16 A y 30 mA (tipo A) a la salida del inversor; el valor de la tabla es el mínimo calculado.',
     },
     {
       id: 'c_ench1_ench2',

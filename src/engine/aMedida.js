@@ -52,7 +52,7 @@ const REGLAS = [
     momento: 'frentes',
     margen: [0, 0],
     medir: (p) =>
-      `Medí el hueco real entre los montantes (ancho) y de la base al frente del cajón de cubiertos (alto), en tres puntos, y quedate con la menor. Va del tamaño del hueco. El modelo da ${mv(p)}.`,
+      `Medí el hueco real entre el montante izquierdo y el borde de la puerta de la bahía (ancho) y de la base al frente del cajón de cubiertos (alto), en tres puntos, y quedate con la menor. Va del tamaño del hueco. El modelo da ${mv(p)}.`,
   },
   {
     re: /^Frente agua - plancha con calado/,
@@ -69,7 +69,7 @@ const REGLAS = [
       `Con el marco pegado y la caja del cajón ya colgada, medí el hueco real del frente en tres puntos y quedate con la menor. El frente va 2 mm más chico por cada lado. El modelo da ${mv(p)}.`,
   },
   {
-    re: /^(Puerta de servicio|Puerta lateral)/,
+    re: /^(Puerta de servicio|Puerta lateral|Puerta de la bahía)/,
     momento: 'frentes',
     margen: [0, 0],
     medir: (p) =>
