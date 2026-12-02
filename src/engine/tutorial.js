@@ -513,6 +513,13 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Medí cada hueco con una regla antes de cortar o colocar una puerta: tiene que dar el ancho de la puerta más 4 mm.',
       `La plancha del frente eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) es una sola pieza de montante a montante, de la base a la tapa: no lleva puertas ni cajones. Se saca para llegar al compresor: sujetala con tornillos a tacos de 15x15 pegados detrás de los montantes. Los huecos del panel, de los enchufes y de las dos rejillas se marcan con las piezas en la mano (medidas en la tabla de calados).`,
       `La plancha del frente eléctrico tapa los equipos desde adelante y queda atornillada: al compartimento se entra por la puerta lateral del costado izquierdo, no por debajo de la cama.`,
+      (() => {
+        const pa = marcoW[0];
+        const h = pa && (pa.huecos || []).find((q) => q.tipo === 'puerta');
+        return pa && h
+          ? `Frente del agua (${pa.id}): es una sola plancha de ${r0(pa.sx)} x ${r0(pa.sy)} mm, del divisor 2 al costado derecho y de la base a la tapa, sin montantes ni travesaños. Lleva un calado de ${r0(h.a1 - h.a0)} x ${r0(h.b1 - h.b0)} mm (esquinas R${h.r}), a ${r0(h.a0)} mm del lado izquierdo y a ${r0(h.b0)} mm del borde de abajo, para la puerta de servicio: la puerta es la pieza que sale de ahí. Se corta a medida con la caja armada y se pega y atornilla a los cantos del divisor 2, del costado y de la base.`
+          : 'Frente del agua: una sola plancha con el calado de la puerta de servicio.';
+      })(),
     ],
     piezas: [...filas(marcoE, cortes), ...filas(marcoK, cortes), ...filas(marcoW, cortes)],
     ojo: ['Los montantes miden solo 15 mm de ancho. Con ese ancho entra un tornillo, pero la unión depende de la cola: apretá bien con sargentos y dejá secar una noche.'],
@@ -598,7 +605,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
       puertaS
-        ? `Puerta de servicio (${puertaS.id}): da a las mangueras, a la bomba y a los tubos de PVC. Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaS.sy)} mm, a 60 mm de cada punta. El botón queda cerca del borde izquierdo. Abajo de ella va la plancha fija del frente.`
+        ? `Puerta de servicio (${puertaS.id}): da a las mangueras, a la bomba y a los tubos de PVC. Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaS.sy)} mm, a 60 mm de cada punta. El botón queda cerca del borde izquierdo. Sale del calado de la plancha del frente del agua, con 2 mm de luz por lado.`
         : 'Puerta de servicio: dos bisagras sobre el canto de la derecha.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`

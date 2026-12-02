@@ -55,11 +55,11 @@ const REGLAS = [
       `Medí el hueco real entre los montantes (ancho) y de la base al frente del cajón de cubiertos (alto), en tres puntos, y quedate con la menor. Va del tamaño del hueco. El modelo da ${mv(p)}.`,
   },
   {
-    re: /^Frente agua - plancha fija/,
+    re: /^Frente agua - plancha con calado/,
     momento: 'frentes',
     margen: [0, 0],
     medir: (p) =>
-      `Medí el hueco real entre los montantes (ancho) y de la base al borde de abajo de la puerta de servicio (alto), en tres puntos, y quedate con la menor. Va del tamaño del hueco. El modelo da ${mv(p)}.`,
+      `Con la caja armada, medí el hueco real entre el divisor 2 y el costado derecho (ancho) y de la base a la tapa (alto), en tres puntos, y quedate con la menor. Es una plancha fija: va del tamaño del hueco, con el calado de la puerta de servicio. El modelo da ${mv(p)}.`,
   },
   {
     re: /^Frente cajón/,
@@ -73,7 +73,7 @@ const REGLAS = [
     momento: 'frentes',
     margen: [0, 0],
     medir: (p) =>
-      `Con el marco pegado, medí el hueco real de la puerta en tres puntos y quedate con la menor. La puerta va 2 mm más chica por cada lado. El modelo da ${mv(p)}.`,
+      `Con el marco pegado (o la plancha del frente, en la de servicio), medí el hueco real de la puerta en tres puntos y quedate con la menor. La puerta va 2 mm más chica por cada lado. El modelo da ${mv(p)}.`,
   },
 ];
 

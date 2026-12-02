@@ -172,16 +172,16 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Mueble trasero: es una sola caja de pared a pared (1560 x 759 x 533 mm de fondo abajo y 388 arriba, el costado TRA-01 mide 744 de alto): una base (TRA-04) y un fondo (TRA-03) de costado a costado, los
   dos costados y los dos divisores (el divisor 1 es la pared derecha del compartimento eléctrico). Se arma entera afuera (estantes, marcos,
   cajones y puertas) y entra de costado por la puerta corrediza, sin lugar para girarla adentro: si al medir no pasa, se arma adentro de la
-  van. Después va la tapa, de un solo tablero de pared a pared (TRA-13, 1560 x 500 mm, llega hasta los asientos para apoyar la tabla de respaldo; sin escalón: la sección eléctrica tiene la misma
+  van. Después va la tapa, de un solo tablero de pared a pared (TRA-12, 1560 x 500 mm, llega hasta los asientos para apoyar la tabla de respaldo; sin escalón: la sección eléctrica tiene la misma
   profundidad que las otras; si se vuelve a poner una L más profunda, la base lleva el mismo escalón que la tapa), que lo une por arriba. La base queda 10 mm sobre el
   piso y apoya en 6 vigas de 47 x 10 mm acostadas (`listones.l47x10`; adelante, al medio y atrás, tres bajo el eléctrico y tres bajo la cocina y el agua). Los fondos, los pisos, los laterales, las traseras
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
   (el que cierra el eléctrico, el del anafe y el de los bidones, con la cara de arriba a la altura de siempre); solo el estante de la
   heladera, que carga peso, queda de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
 - Bidones del mueble trasero: ya no van en cajón (cargado se manejaba mal). Apoyan sobre un piso deslizante de 12 mm con laminado liso
-  (TRA-33), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-34 y 35). Salen de
-  costado por una tapa abatible (TRA-32, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
-  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Sobre los bidones no hay estante: el frente del agua es una plancha fija (TRA-23) desde la base hasta 3 mm sobre los bidones y, arriba, una puerta de servicio (TRA-24, bisagra a la
+  (TRA-28), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-29 y 30). Salen de
+  costado por una tapa abatible (TRA-27, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
+  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Sobre los bidones no hay estante: el frente del agua es una sola plancha (TRA-21, de divisor a costado y de la base a la tapa, sin montantes ni travesaños) con un calado, y la puerta de servicio (TRA-22, que sale de ese calado, empieza 3 mm sobre los bidones, bisagra a la
   derecha) para llegar a las mangueras, a la bomba y a los tubos. Bajo el fregadero ya no hay cajón ni estante: la bomba va colgada del costado derecho (sobre el calado de la tapa abatible y bajo el fondo de la cubeta, con el fregadero arrimado a esa misma pared) y los tubos
   de PVC corren libres sobre los bidones. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
   abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
@@ -191,10 +191,10 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 50 mm sobre
   la tapa del mueble (`equipos.nevera.sobresale`, medido: 5 cm sobre la placa de 15 mm calada). La tapa del mueble lleva un calado de 580 x 338 mm
   más 2 mm de luz por lado (`equipos.nevera.luz`), así que entra justa y no baila. El check verifica el calado, el asomo y el apoyo del estante.
-- Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-16, 590 x 734 x 15 mm), sin puertas ni
+- Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-15, 590 x 734 x 15 mm), sin puertas ni
   cajones. Reemplaza a los dos frentes fijos, al tablero y al travesaño de arriba, que eran piezas aparte. Lleva los huecos del panel, de los
   enchufes y de las dos rejillas (se marcan con las piezas en la mano) y se saca con tornillos para llegar al compresor.
-- Tabla de respaldo (TRA-47, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+- Tabla de respaldo (TRA-42, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
   agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
   no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
@@ -206,21 +206,21 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   (533 mm abajo y 388 arriba, `trasero.fondoMedido`), así que detrás queda un aire de unos 10 cm contra la separación y los asientos; la tapa sigue de 500 mm y cubre ese aire.
 - Nido del anafe (sección de la cocina): el anafe va fijo (con una cinta con hebilla) y acostado sobre un estante (TRA-11, cara de arriba a
   680 mm del piso de la van), con su cara de arriba a 760 mm y 75 mm de aire bajo la tapa. El frente del nido queda abierto al pasillo, sin
-  puerta ni tapa: arriba del travesaño de 25 mm (TRA-21) se ve el anafe por debajo de la tapa. Con el fondo medido, a esa altura hay
+  puerta ni tapa: arriba del travesaño de 25 mm (TRA-20) se ve el anafe por debajo de la tapa. Con el fondo medido, a esa altura hay
   unos 387 mm de fondo: el anafe (385 x 295 x 80 mm como máximo) entra con 2 mm de luz, y un Primus Kinjia de unos 475 mm ya no entra. Medir el real
   antes de cortar el estante. Entre los montantes hay 300 mm: el anafe mide 295.
-  La tapa de secado es una sola plancha (TRA-44, de 296 x 384 mm) que sale de una muesca de la tapa (TRA-13), abierta al frente, entre los
+  La tapa de secado es una sola plancha (TRA-39, de 296 x 384 mm) que sale de una muesca de la tapa (TRA-12), abierta al frente, entre los
   montantes. Cuelga de una bisagra continua en el borde de atrás, sobre la cara de arriba, y apoya a cada lado en un listón pegado bajo la
-  tapa (TRA-45 y 46). Cerrada es mesada para secar los platos; abierta queda parada a 90° contra la tabla de respaldo (TRA-47), con un
+  tapa (TRA-40 y 41). Cerrada es mesada para secar los platos; abierta queda parada a 90° contra la tabla de respaldo (TRA-42), con un
   compás, y llega a unos 1140 mm del piso: con el mueble a 74 cm pasa la pared (1265 mm, `van.alto`) con holgura, y el techo de la van es un arco: en el centro está
   más alto. Por eso hay un dato aparte, `van.altoCentro` (1400 mm por defecto, ESTIMADO: medir del piso al techo sobre el mueble), que
   usa solo la tapa abierta; las luces, los cables y el límite de las piezas siguen con la altura de pared. No lleva botón: se levanta con el
-  dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-20, 28 a 31 y 42; por ahí viajan los cartuchos) y una plancha fija
-  (TRA-19, de la base al cajón). Detrás de esa plancha ya no hay un volumen cerrado: es parte del compartimento eléctrico, que de abajo ocupa
+  dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-19, 23 a 26 y 37; por ahí viajan los cartuchos) y una plancha fija
+  (TRA-18, de la base al cajón). Detrás de esa plancha ya no hay un volumen cerrado: es parte del compartimento eléctrico, que de abajo ocupa
   la sección eléctrica y la de la cocina (dos tercios del mueble). El divisor 1 (TRA-07) separa la batería (sola, sin cables a la vista) de esa
   bahía de cables, donde van el inversor, el DC-DC, los tres disyuntores, la caja de fusibles, el fusible ANL y todos los cables; solo lleva una ranura
   para los cables de los bornes (la batería se conecta de costado, los dos bornes del lado del divisor) y un pasacables entre los estantes. La plancha fija
-  de abajo del cajón (TRA-19) se saca para llegar a la bahía (unos 330 x 385 mm de planta y 450 de fondo), y lleva las rejillas del inversor y el DC-DC. `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
+  de abajo del cajón (TRA-18) se saca para llegar a la bahía (unos 330 x 385 mm de planta y 450 de fondo), y lleva las rejillas del inversor y el DC-DC. `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
   el frente del nido quede abierto y que la tapa entre en la muesca con 2 mm de luz y abierta no corte la tabla de respaldo ni toque el techo.
   Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de abajo de la tapa de
   secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio. La olla de la hornalla de atrás queda pegada

@@ -293,18 +293,35 @@ export function trasero(ctx, G) {
     huecos: [{ nombre: `Frente ${K.cajon.nombre.toLowerCase()}`, y0: K.cajon.y0, y1: K.cajon.y1, marcoBajo: 'Frente cocina - plancha fija bajo el cajón de cubiertos' }],
   });
   P('Frente cocina - travesaño del anafe', hueco.K.x0, K.ySilla, zF, hueco.K.x1 - hueco.K.x0, K.yAnafe - K.ySilla, t);
-  frenteZ(ctx, {
-    ...f,
-    xa: d2,
-    xb: x1 - t,
-    hx0: hueco.W.x0,
-    hx1: hueco.W.x1,
-    marco: 'Frente agua',
-    huecos: [
-      // Una plancha fija de la base a la puerta, y arriba la puerta de servicio (mangueras, bomba y tubos)
-      { nombre: 'Puerta de servicio (bisagra a la derecha)', y0: W.yPuertaFregadero, y1: W.yPuertaFregaderoFin, color: '#b3e5fc', marcoBajo: 'Frente agua - plancha fija bajo la puerta de servicio' },
-    ],
-  });
+  // Frente del agua: una sola plancha de divisor a costado, de la base a la tapa, con un calado para la puerta de servicio (mangueras, bomba y
+  // tubos). Sin montantes ni travesaños: la puerta es la pieza que sale del calado, con 2 mm de luz por lado.
+  {
+    const luzP = 2;
+    const xaA = d2;
+    const xbA = x1 - t;
+    ctx.parte({
+      grupo: G,
+      nombre: 'Frente agua - plancha con calado para la puerta de servicio',
+      x: xaA,
+      sx: xbA - xaA,
+      y: yBase,
+      sy: yTapa - yBase,
+      z: zF,
+      sz: t,
+      huecos: [{ tipo: 'puerta', a0: hueco.W.x0 - xaA, a1: hueco.W.x1 - xaA, b0: W.yPuertaFregadero - yBase, b1: W.yPuertaFregaderoFin - yBase, r: 6 }],
+    });
+    ctx.parte({
+      grupo: G,
+      nombre: 'Puerta de servicio (bisagra a la derecha)',
+      x: hueco.W.x0 + luzP,
+      sx: hueco.W.x1 - hueco.W.x0 - 2 * luzP,
+      y: W.yPuertaFregadero + luzP,
+      sy: W.yPuertaFregaderoFin - W.yPuertaFregadero - 2 * luzP,
+      z: zF,
+      sz: t,
+      color: '#b3e5fc',
+    });
+  }
 
   // Cajones (se tiran hacia el pasillo)
   cajon(ctx, {

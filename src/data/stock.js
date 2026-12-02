@@ -19,7 +19,9 @@ export const STOCK_VERSION = 3;
 //    vigas del piso son TRA-36 a 41 y las maderas de después se corren cuatro lugares, o cinco las que van detrás de la delantera.
 // 9: se saca el estante sobre los bidones (TRA-12), la puerta de los bidones (TRA-24) y el travesaño de abajo (TRA-25): el frente del agua pasa a ser una plancha fija
 //    (TRA-23) y una puerta de servicio (TRA-24, la de abajo del fregadero que era TRA-26). Las maderas de después se corren uno o dos lugares.
-export const IDS_VERSION = 9;
+// 10: el frente del agua (dos montantes, plancha fija y travesaño: TRA-21 a 23 y 25) pasa a ser una sola plancha con calado (TRA-21) y la puerta de servicio es TRA-22:
+//     las maderas de después se corren tres lugares.
+export const IDS_VERSION = 10;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -87,6 +89,14 @@ export function idMigrado(id, desde = 1) {
       if (n === 12 || n === 24 || n === 25) return null;
       if (n >= 13 && n <= 23) n -= 1;
       else if (n >= 26) n -= 2;
+    }
+    // 9 a 10: el frente del agua (montantes TRA-21 y 22, plancha fija TRA-23 y travesaño TRA-25) pasa a ser una sola plancha con calado, TRA-21; la
+    // puerta de servicio (TRA-24) pasa a TRA-22 y las maderas de después suben tres lugares
+    if (desde < 10) {
+      if (n >= 21 && n <= 23) n = 21;
+      else if (n === 24) n = 22;
+      else if (n === 25) n = 21;
+      else if (n >= 26) n -= 3;
     }
     return con('TRA', n);
   }
