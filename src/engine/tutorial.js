@@ -433,6 +433,13 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
           : 'El costado izquierdo lleva el calado de la puerta lateral: calalo antes de armar.';
       })(),
       (() => {
+        const dv = por(/^Divisor eléctrico y cocina$/)[0];
+        const h = dv && (dv.huecos || []).find((q) => q.tipo === 'ventana');
+        return h
+          ? `El divisor 1 (${dv.id}) lleva una ventana de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}), a ${r0(h.b0)} mm del frente y a ${r0(h.a0)} mm de su borde de abajo: así el compartimento eléctrico sigue por debajo del cajón de cubiertos hasta el divisor 2 (dos tercios del mueble por abajo). Calala ahora, con el divisor acostado, antes de armar; el divisor queda de marco y sigue sosteniendo el estante de la heladera. El recorte de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm es madera de 15 mm: guardalo.`
+          : 'El divisor 1 lleva una ventana grande abajo para que el compartimento eléctrico siga por debajo del cajón de cubiertos: calala antes de armar.';
+      })(),
+      (() => {
         const c = por(/^Costado derecho$/)[0];
         const h = c && (c.huecos || []).find((q) => q.tipo === 'puerta');
         return h
@@ -500,7 +507,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: `Los frentes son planos y las puertas van a ras, metidas en el hueco con 2 mm de luz. El marco (montantes y travesaños de ${t} mm) cierra la cara de adelante del mueble.`,
     hacer: [
       'Armá cada marco sobre el banco: travesaño entre montantes, cola y dos tornillos 4x25 por unión, pretaladrando el canto del travesaño.',
-      `Frente de la cocina: dos montantes que suben hasta la tapa, una plancha fija abajo (de la base al cajón de cubiertos, ${r0(L.K.yPlancha - L.yBase)} mm de alto) y un travesaño de 25 mm sobre el cajón. Arriba del travesaño no va nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado.`,
+      `Frente de la cocina: dos montantes que suben hasta la tapa, una plancha fija abajo (de la base al cajón de cubiertos, ${r0(L.K.yPlancha - L.yBase)} mm de alto; cierra por el frente la parte del compartimento eléctrico que sigue por debajo del cajón) y un travesaño de 25 mm sobre el cajón. Arriba del travesaño no va nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado.`,
       'Llevalo a la caja, que está sobre el banco: cola en los cantos de la base y de los divisores, y 4x25 desde adentro del costado o del divisor hacia el montante.',
       'Medí cada hueco con una regla antes de cortar o colocar una puerta: tiene que dar el ancho de la puerta más 4 mm.',
       `La plancha del frente eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) es una sola pieza de montante a montante, de la base a la tapa: no lleva puertas ni cajones. Se saca para llegar al compresor: sujetala con tornillos a tacos de 15x15 pegados detrás de los montantes. Los huecos del panel, de los enchufes y de las dos rejillas se marcan con las piezas en la mano (medidas en la tabla de calados).`,

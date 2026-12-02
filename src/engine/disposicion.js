@@ -139,12 +139,24 @@ export function disposicionTrasero(cfg) {
   E.huecoCables = E.yEstanteNevera - (E.yEstante + t); // hueco entre los dos estantes: por ahí corren los cables del tablero
   // Puerta del costado izquierdo (se ve al abrir la puerta lateral de la van): deja a la vista la batería y los equipos
   E.puertaLateral = { y0: yPiso + 5, y1: E.yEstante - 5, z0: zInE + 20, z1: Math.floor(tr.fondoInclinado ? Math.min(zFondo, planoFondo(cfg).zFrente(E.yEstante - 5)) : zFondo) - 20 };
+  // Debajo del cajón de cubiertos el compartimento eléctrico sigue hacia la derecha: lo que era el volumen cerrado de la cocina (antes el
+  // guardado del anafe) pasa a ser parte de la sección eléctrica, que de abajo ocupa la eléctrica y la cocina (dos tercios del mueble). El
+  // divisor 1 lleva ahí una ventana grande y queda de marco: sus dos pilares y la viga de arriba siguen sosteniendo el estante de la
+  // heladera. Medidas de la ventana: y desde la base, z desde el frente interior (el borde de atrás sigue el fondo inclinado)
+  E.ventanaDivisor = {
+    y0: yPiso + 15,
+    y1: E.yEstante - 20,
+    z0: 40,
+    z1: Math.floor(tr.fondoInclinado ? planoFondo(cfg).zFrente(E.yEstante - 20) : zFondo) - zInE - 40,
+    r: 10,
+  };
+  E.bajoK = { x0: sec.K.x0, x1: sec.K.x1, y0: yPiso, y1: null }; // el techo de este hueco es el cajón de cubiertos: y1 se completa en la sección K
 
   // --- Sección K: cocina ---
   // Sin guardado ni puerta: el anafe va fijo (enganchado) en un nido abierto al pasillo, un poco por debajo del tope del mueble, acostado sobre
   // un estante. Lo cubre la tapa de secado: una plancha que sale de la tapa (TRA-13) y se abre hacia arriba, de modo que cerrada es mesada
   // para secar los platos y abiertas dejan cocinar. El frente del nido queda a la vista (sin tapa ni puerta), así que el anafe se ve por
-  // debajo de la tapa de secado. Debajo del nido queda un cajón de cubiertos y, más abajo, un volumen cerrado con una plancha fija.
+  // debajo de la tapa de secado. Debajo del nido queda un cajón de cubiertos y, más abajo, una plancha fija que cierra el frente del compartimento eléctrico, que sigue por ahí.
   const ana = eq.anafe;
   const cart = eq.cartucho;
   const incK = tr.fondoInclinado ? planoFondo(cfg) : null;
@@ -168,6 +180,7 @@ export function disposicionTrasero(cfg) {
   // parados), pero se acorta para quedar 10 mm sobre la plataforma de la cama: abierto, el cajón pasa por encima de ella
   K.yPlancha = Math.max(K.ySilla - 185, (cfg.cama?.plataforma ?? 0) + 10);
   K.cajon = { nombre: 'Cajón de cubiertos', y0: K.yPlancha, y1: K.ySilla };
+  E.bajoK.y1 = K.cajon.y0;
   K.fondoCajonCocina = 340; // corto: no llega al fondo
   // Los dos cartuchos viajan dentro del cajón de cubiertos (se conectan al anafe al cocinar): parados contra la trasera del cajón
   const yPisoCaj = K.cajon.y0 + 5 + tb; // cara de arriba del piso del cajón

@@ -216,7 +216,9 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   más alto. Por eso hay un dato aparte, `van.altoCentro` (1400 mm por defecto, ESTIMADO: medir del piso al techo sobre el mueble), que
   usa solo la tapa abierta; las luces, los cables y el límite de las piezas siguen con la altura de pared. No lleva botón: se levanta con el
   dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-20, 28 a 31 y 42; por ahí viajan los cartuchos) y una plancha fija
-  (TRA-19, de la base al cajón). `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
+  (TRA-19, de la base al cajón). Detrás de esa plancha ya no hay un volumen cerrado: es parte del compartimento eléctrico, que de abajo ocupa
+  la sección eléctrica y la de la cocina (dos tercios del mueble). El divisor 1 (TRA-07) lleva una ventana grande y queda de marco (sostiene el
+  estante de la heladera); el hueco de la cocina (unos 330 x 385 mm de planta y 450 de fondo) queda libre para equipos. `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
   el frente del nido quede abierto y que la tapa entre en la muesca con 2 mm de luz y abierta no corte la tabla de respaldo ni toque el techo.
   Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de abajo de la tapa de
   secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio. La olla de la hornalla de atrás queda pegada

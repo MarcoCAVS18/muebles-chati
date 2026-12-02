@@ -264,6 +264,27 @@ for (const id of ['fregadero', 'bidon1', 'bidon2', 'bomba', 'canilla']) {
 }
 const bat = eqE('bateria');
 exigir(bat.sx === 295 && bat.sy === 278 && bat.sz === 200, 'la batería debería medir 295 x 278 x 200 mm (ancho, alto, profundidad)');
+// El compartimento eléctrico sigue por debajo del cajón de cubiertos: el divisor 1 lleva una ventana y queda de marco
+{
+  const Lc = disposicionTrasero(CONFIG_INICIAL);
+  const vd = Lc.E.ventanaDivisor;
+  const div1 = data.partes.find((p) => p.nombre === 'Divisor eléctrico y cocina');
+  const hv = div1 && (div1.huecos || []).find((h) => h.tipo === 'ventana');
+  exigir(!!hv, 'el divisor eléctrico y cocina debería llevar una ventana');
+  if (hv) {
+    exigir(hv.a0 >= 10 && hv.b0 >= 30, 'la ventana del divisor debería dejar marco abajo y adelante (al menos 10 y 30 mm)');
+    exigir(div1.y + hv.a1 <= Lc.E.yEstante - 15, 'la ventana del divisor debería terminar al menos 15 mm abajo del estante del compartimento eléctrico');
+    // fondo que le queda al divisor a la altura del borde de arriba de la ventana (el borde de atrás es inclinado)
+    const fondoAhi = div1.silueta.uAr + (div1.silueta.uAb - div1.silueta.uAr) * (1 - hv.a1 / div1.sy);
+    exigir(hv.b1 <= fondoAhi - 30, `la ventana del divisor debería dejar 30 mm hasta el fondo inclinado a su altura (b1 ${hv.b1}, fondo ${fondoAhi.toFixed(0)})`);
+  }
+  exigir(Lc.E.bajoK && Lc.E.bajoK.x0 === Lc.sec.K.x0 && Lc.E.bajoK.x1 === Lc.sec.K.x1 && Lc.E.bajoK.y1 === Lc.K.cajon.y0, 'el hueco de abajo de la cocina debería ser parte del compartimento eléctrico y llegar hasta el cajón de cubiertos');
+  const equiposE = ['inversor', 'dcdc', 'bateria', 'cb1', 'cb2', 'cb3', 'fusibles', 'anl', 'termostato', 'aislante', 'calefactor'];
+  for (const k of equiposE) {
+    const q = Lc.E[k];
+    exigir(q && q.x + q.sx <= Lc.sec.E.x1, `${k} debería quedar dentro de la parte izquierda del compartimento eléctrico (sin pisar el marco del divisor)`);
+  }
+}
 exigir(bat.y + bat.sy < cfgI.cama.plataforma - 20, 'la batería debería quedar bajo el plano de la cama');
 function freg_dist(e) {
   const f = data.equipos.find((q) => q.id === 'fregadero');

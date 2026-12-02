@@ -183,11 +183,12 @@ export function trasero(ctx, G) {
 
   // Divisores entre secciones: el primero es el de la sección eléctrica
   const altoDiv = yTapa - yPiso;
+  const vd = E.ventanaDivisor; // ventana del divisor 1: la sección eléctrica sigue por debajo del cajón de cubiertos
   if (inc) {
-    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, ...bordeInclinado(E.zIn, yPiso, altoDiv) });
+    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, ...bordeInclinado(E.zIn, yPiso, altoDiv), huecos: [{ tipo: 'ventana', a0: vd.y0 - yPiso, a1: vd.y1 - yPiso, b0: vd.z0, b1: vd.z1, r: vd.r }] });
     ctx.parte({ grupo: G, nombre: 'Divisor cocina y agua', mat: 'estructura', x: d2, y: yPiso, z: zIn, sx: t, sy: altoDiv, ...bordeInclinado(zIn, yPiso, altoDiv) });
   } else {
-    P('Divisor eléctrico y cocina', d1, yPiso, E.zIn, t, altoDiv, largoIntE);
+    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, sz: largoIntE, huecos: [{ tipo: 'ventana', a0: vd.y0 - yPiso, a1: vd.y1 - yPiso, b0: vd.z0, b1: vd.z1, r: vd.r }] });
     P('Divisor cocina y agua', d2, yPiso, zIn, t, altoDiv, largoInt);
   }
 
