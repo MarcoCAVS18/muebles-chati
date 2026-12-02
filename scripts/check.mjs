@@ -300,8 +300,8 @@ const Kd = dispo.K;
   // Sin gas fijo: ni garrafa, ni regulador, ni llave de corte, ni detector de GLP, ni asiento redondo en la base
   exigir(!data.equipos.some((e) => /garrafa|regulador|valvulaGas|detectorGas/.test(e.id)), 'ya no debería haber equipos de gas fijo');
   exigir(!e3.mangueras.some((m) => m.tipo === 'gas'), 'ya no debería haber mangueras de gas');
-  const baseK = tra.find((p) => p.nombre === 'Base (cocina y agua)');
-  exigir(baseK && !(baseK.huecos || []).some((h) => h.tipo === 'asiento'), 'la base de la cocina ya no lleva el círculo del asiento');
+  const baseK = tra.find((p) => p.nombre === 'Base');
+  exigir(baseK && !(baseK.huecos || []).some((h) => h.tipo === 'asiento'), 'la base ya no lleva el círculo del asiento');
   exigir(!tra.some((p) => /garrafa/i.test(p.nombre)), 'ninguna pieza del mueble debería nombrar la garrafa');
   exigir(!tra.some((p) => /Cajón de la garrafa|cajón del gas/i.test(p.nombre)), 'ya no debería haber un cajón de la garrafa');
   // Ya no hay guardado ni puerta del anafe, ni los dos cajones de cocina
@@ -357,10 +357,10 @@ const Kd = dispo.K;
   exigir(!tra.some((p) => /^Puerta de la batería/.test(p.nombre)), 'la puerta de la batería por debajo de la cama ya no existe');
   exigir(tra.some((p) => /^Frente fijo del eléctrico/.test(p.nombre)), 'falta el frente fijo del eléctrico');
 }
-// Frente eléctrico: una sola plancha de montante a montante (TRA-17), sin puertas ni cajones y sin enlace a la ficha de un equipo
+// Frente eléctrico: una sola plancha de montante a montante (TRA-16), sin puertas ni cajones y sin enlace a la ficha de un equipo
 {
   const planchas = tra.filter((p) => /^Frente fijo del eléctrico/.test(p.nombre));
-  exigir(planchas.length === 1 && planchas[0].id === 'TRA-17' && !planchas[0].abre, 'el frente eléctrico debería ser una sola plancha (TRA-17)');
+  exigir(planchas.length === 1 && planchas[0].id === 'TRA-16' && !planchas[0].abre, 'el frente eléctrico debería ser una sola plancha (TRA-16)');
   exigir(!tra.some((p) => /^(Tablero del panel|Frente fijo de la heladera|Frente de la heladera)/.test(p.nombre)), 'ya no deberían quedar el tablero, el frente de la heladera ni su travesaño como piezas aparte');
   const LE = disposicionTrasero(cfgI);
   exigir(planchas[0] && Math.abs(planchas[0].y - LE.yBase) < 0.01 && Math.abs(planchas[0].y + planchas[0].sy - LE.yTapa) < 0.01, 'la plancha del frente eléctrico debería ir de la base a la tapa');
@@ -672,11 +672,13 @@ function L_E() {
   exigir(E.zNevera >= 0 && E.zNevera + nev.z <= disposicionTrasero(cfgI).zFondo, 'la heladera debería entrar en la sección eléctrica de 500 mm');
 }
 
-// ---- Mueble trasero: fondo en dos mitades, apoyos bajo las bases y delanteras de los cajones ----
+// ---- Mueble trasero: una sola base y un solo fondo, apoyos bajo la base y delanteras de los cajones ----
 {
   const L = disposicionTrasero(cfgI);
   const fondos = tra.filter((p) => /^Fondo /.test(p.nombre));
-  exigir(fondos.length === 2 && Math.abs(fondos.reduce((s, p) => s + p.sx, 0) - (L.x1 - 2 * L.t)) < 0.5, 'las dos mitades del fondo deberían sumar el ancho interior del mueble');
+  exigir(fondos.length === 1 && Math.abs(fondos[0].sx - (L.x1 - 2 * L.t)) < 0.5, 'el fondo debería ser una sola plancha de costado a costado');
+  const basesT = tra.filter((p) => /^Base/.test(p.nombre));
+  exigir(basesT.length === 1 && basesT[0].nombre === 'Base' && Math.abs(basesT[0].x - L.t) < 0.5 && Math.abs(basesT[0].sx - (L.x1 - 2 * L.t)) < 0.5, 'la base debería ser una sola plancha de costado a costado');
   exigir(cfgI.trasero.fondoInclinado || fondos.every((p) => Math.abs(p.z + p.sz - L.zB) < 0.5), 'el fondo debería apoyar contra el mamparo');
   const apoyos = tra.filter((p) => /^Apoyo bajo la base/.test(p.nombre));
   exigir(apoyos.length === 6 && apoyos.every((p) => p.y === 0 && Math.abs(p.sy - L.yBase) < 0.5), 'deberían ser 6 apoyos que llenan el hueco entre el piso y la base');
@@ -727,7 +729,7 @@ function L_E() {
   exigir(pasoF && idsT.indexOf('tra-8a') < idsT.indexOf('tra-8'), 'el tutorial debería cortar a medida los frentes y las puertas antes de colgarlos');
   exigir(pasoF.piezas.map((x) => x.id).sort().join() === amed.filter((p) => p.aMedida.momento === 'frentes').map((p) => p.id).sort().join(), 'el paso de cortar a medida debería nombrar todos los frentes, puertas y planchas fijas');
   const pasoV = tutT.pasos.find((p) => p.id === 'tra-10');
-  exigir(pasoV.tablas.some((tb) => /Qué medir con los módulos en la van/.test(tb.titulo) && tb.filas.length === amed.filter((p) => p.aMedida.momento === 'van').length), 'el paso de la tapa debería traer qué medir con los módulos en la van');
+  exigir(pasoV.tablas.some((tb) => /Qué medir con el mueble en la van/.test(tb.titulo) && tb.filas.length === amed.filter((p) => p.aMedida.momento === 'van').length), 'el paso de la tapa debería traer qué medir con el mueble en la van');
   exigir(!data.partes.some((p) => p.grupo !== 'Mueble trasero' && p.aMedida), 'por ahora solo el mueble trasero lleva piezas a medida');
   const ag = agujerosDe(data, e3t).filter((a) => a.grupo === 'Mueble trasero');
   exigir(ag.length >= 8, `el tutorial debería listar los agujeros de los cables y mangueras, hay ${ag.length}`);
@@ -738,8 +740,8 @@ function L_E() {
 {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
-    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-20': 'frente', 'TRA-50': 'frente', 'TRA-29': 'interior', 'TRA-30': 'interior', 'TRA-43': 'liston', 'TRA-14': 'horizontal',
-    'TRA-47': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
+    'TRA-01': 'lateral', 'TRA-16': 'frente', 'TRA-19': 'frente', 'TRA-48': 'frente', 'TRA-28': 'interior', 'TRA-29': 'interior', 'TRA-41': 'liston', 'TRA-13': 'horizontal',
+    'TRA-45': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
     'DER-02': 'lateral', 'DER-01': 'interior', 'DER-34': 'interior', 'DER-38': 'horizontal', 'DER-40': 'frente',
   };
   for (const [id, r] of Object.entries(esperado)) exigir(rol(id) === r, `${id} debería ser ${r} y es ${rol(id)}`);
@@ -815,13 +817,13 @@ function L_E() {
   exigir(llaveCajon('Frente cajón de cubiertos') === llaveCajon('Cajón de cubiertos - lateral'), 'el frente de un cajón y su caja deberían ser el mismo cajón');
   for (const m of cajones) exigir(Math.abs(m.v[0]) + Math.abs(m.v[2]) > 0 && m.v[1] === 0, 'un cajón debería deslizar en horizontal');
   // Las bisagras están del lado contrario al botón. La puerta de los bidones gira sobre su borde derecho (hueco 995..1545 del agua)
-  const bidonesP = ab.porParte['TRA-25'];
-  const pBid = data.partes.find((q) => q.id === 'TRA-25');
+  const bidonesP = ab.porParte['TRA-24'];
+  const pBid = data.partes.find((q) => q.id === 'TRA-24');
   exigir(pBid && /^Puerta de los bidones/.test(pBid.nombre) && bidonesP && Math.abs(bidonesP.pivote[0] - (pBid.x + pBid.sx)) < 1.5, 'la puerta de los bidones debería girar sobre su borde derecho');
   // La puerta lateral gira sobre el borde del lado del mamparo y se abre hacia el pasillo de la van
-  const lateralP = ab.porParte['TRA-50'];
-  const lat = data.partes.find((q) => q.id === 'TRA-50');
-  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-50 debería ser la puerta lateral del compartimento eléctrico');
+  const lateralP = ab.porParte['TRA-48'];
+  const lat = data.partes.find((q) => q.id === 'TRA-48');
+  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-48 debería ser la puerta lateral del compartimento eléctrico');
   exigir(lateralP && Math.abs(lateralP.pivote[1] - (lat.z + lat.sz)) < 3, 'la puerta lateral debería girar sobre su borde del lado del mamparo');
 }
 
@@ -917,8 +919,8 @@ function L_E() {
   }
   // Los dos fondos: parados, con el largo de la pendiente, y giran sobre su borde de abajo-atrás: arriba llegan a la altura de las tapas
   const fondosV = tv.filter((p) => /^Fondo /.test(p.nombre));
-  exigir(fondosV.length === 2 && fondosV.every((p) => p.inclinada && /inclinado/.test(p.nombre)), 'los dos fondos deberían ser inclinados');
-  exigir(Math.abs(fondosV.reduce((a, p) => a + p.sx, 0) - (Lv.x1 - 2 * Lv.t)) < 0.5, 'las dos mitades del fondo inclinado deberían sumar el ancho interior');
+  exigir(fondosV.length === 1 && fondosV.every((p) => p.inclinada && /inclinado/.test(p.nombre)), 'el fondo debería ser una sola plancha inclinada');
+  exigir(Math.abs(fondosV[0].sx - (Lv.x1 - 2 * Lv.t)) < 0.5, 'el fondo inclinado debería ocupar el ancho interior');
   for (const f of fondosV) {
     exigir(Math.abs(f.sz - Lv.tb) < 1e-6 && Math.abs(f.sy - plano.largoFondo) < 0.1, `el fondo ${f.id} debería medir ${plano.largoFondo.toFixed(1)} sobre la pendiente y ${Lv.tb} de espesor`);
     // Esquina de arriba-atrás después de girar: (dy, dz) = (largo, 0) respecto del pivote, girado -ang sobre x
@@ -930,7 +932,7 @@ function L_E() {
     exigir(pv.lista.placas.medio.some((q) => q.id === f.id && [q.L, q.A].some((v) => Math.abs(v - f.sy) < 0.1) && Math.abs(q.t - Lv.tb) < 0.1), `el despiece de ${f.id} debería traer su largo real sobre la pendiente`);
   }
   // Las piezas horizontales llegan hasta la cara de adelante del fondo (a ras, sin entrar ni dejar luz grande)
-  for (const p of tv.filter((q) => /^(Base \(|Estante)/.test(q.nombre))) {
+  for (const p of tv.filter((q) => /^(Base$|Estante)/.test(q.nombre))) {
     const zFin = p.z + p.sz;
     const lim = plano.zFrente(p.y + p.sy);
     exigir(zFin <= lim + 0.01 && zFin >= lim - 1.01, `${p.id} (${p.nombre}) debería terminar contra la cara de adelante del fondo (termina ${zFin}, el fondo está en ${lim.toFixed(1)})`);
@@ -964,7 +966,7 @@ function L_E() {
     }
   }
   // El cable largo atraviesa el fondo por el agujero de 20 mm (no por una muesca) y el pasacables queda en el espesor del fondo
-  const agV = agujerosDe(dv, e3v).filter((a) => /^Fondo eléctrico/.test(a.nombre));
+  const agV = agujerosDe(dv, e3v).filter((a) => /^Fondo /.test(a.nombre));
   exigir(agV.length === 1 && /Agujero de 20 mm/.test(agV[0].que) && /^a 603 mm del lado izquierdo/.test(agV[0].donde), `el cable largo debería atravesar el fondo inclinado por un agujero de 20 mm: ${JSON.stringify(agV)}`);
   const pasa = e3v.decos.find((d) => d.clave === 'pasacables');
   exigir(pasa && pasa.z >= plano.zFrente(pasa.y + pasa.sy / 2) - 8 && pasa.z + pasa.sz >= plano.zAtras(pasa.y + pasa.sy / 2) - 2, 'el pasacables debería quedar en el espesor del fondo inclinado');

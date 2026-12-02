@@ -145,7 +145,7 @@ export default {
     aMedidaTitulo: 'Se corta a medida, contra lo armado',
     aMedidaCuando: {
       frentes: 'Con los marcos pegados y las cajas armadas, antes de colgar puertas y frentes',
-      van: 'Con los dos módulos fijados en la van, antes de poner la tapa',
+      van: 'Con el mueble fijado en la van, antes de poner la tapa',
     },
     aMedidaBruto: 'En bruto cortá {{largo}} x {{ancho}} mm y recortá contra el mueble.',
     comoSeUne: 'Cómo se une',

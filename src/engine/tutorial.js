@@ -352,12 +352,11 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const cal = caladosDe(data, e3).filter((a) => a.grupo === G);
   const cajones = cajonesDe(data, G);
   const entraPiso = 50 - (t + L.yBase);
-  // Peso de cada módulo con toda su madera (sin la tapa): el eléctrico llega hasta la cara derecha del divisor 1
+  // Peso de la caja entera con toda su madera (sin la tapa ni la tabla de respaldo)
   const kgDe = (ps) => ps.reduce((a, q) => a + (q.salidaDe ? 0 : (q.sx * q.sy * q.sz) / 1e9) * (q.tipo === 'liston' ? cfg.listones[q.mat].densidad : cfg.materiales[q.mat].densidad), 0);
   const maderaMod = data.partes.filter((q) => q.grupo === G && !/^(Tapa|Tabla de respaldo)/.test(q.nombre));
-  const kgE = kgDe(maderaMod.filter((q) => q.x + q.sx / 2 <= L.d1 + t));
-  const kgK = kgDe(maderaMod.filter((q) => q.x + q.sx / 2 > L.d1 + t));
-  const estantes = por(/^Estante/).filter((q) => !/^Estante de la heladera/.test(q.nombre)); // el de la heladera es fijo: va en el módulo eléctrico
+  const kgTodo = kgDe(maderaMod);
+  const estantes = por(/^Estante/).filter((q) => !/^Estante de la heladera/.test(q.nombre)); // el de la heladera es fijo: va con la caja
   const pasos = [];
   const aMedidaDe = (momento) => data.partes.filter((q) => q.grupo === G && q.aMedida && q.aMedida.momento === momento);
   const aMedidaTodas = data.partes.filter((q) => q.grupo === G && q.aMedida);
@@ -382,7 +381,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       ...(inc
         ? [
             `Fondo inclinado (${fmt(inc.grados)}°): los costados y los divisores no son rectángulos. Cortalos como rectángulo del largo mayor y después recortá el borde de atrás en diagonal: ${ladosInc.map((q) => `${q.id} mide ${fmt(q.silueta.uAb)} mm abajo y ${fmt(q.silueta.uAr)} mm arriba`).join('; ')} (medidas desde el borde del frente). Marcá los dos puntos, uní con una regla larga y cortá con sierra circular guiada.`,
-            `Los dos fondos miden ${fmt(inc.largoFondo)} mm de largo: es el largo sobre la pendiente, no la altura del mueble.`,
+            `El fondo mide ${fmt(inc.largoFondo)} mm de largo: es el largo sobre la pendiente, no la altura del mueble.`,
           ]
         : []),
     ],
@@ -417,11 +416,13 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
 
   pasos.push({
     id: 'tra-3',
-    titulo: 'Módulo eléctrico (el de la izquierda)',
-    intro: `Es una caja de ${r0(L.d1 + t)} mm de ancho con el costado izquierdo, el divisor 1 como pared derecha, la base y el fondo. Se arma afuera, igual que el otro módulo, y se le ponen ahí mismo los estantes, el marco, el frente y la puerta (pasos siguientes). La cara derecha del divisor 1 es donde después se apoya el otro módulo.`,
+    titulo: 'La caja del mueble: base, costados, divisores y fondo',
+    intro: `Es una sola caja de ${r0(L.x1)} mm de ancho con una base y un fondo de costado a costado, los dos costados y los dos divisores. Se arma sobre el banco con la base como punto de partida y se le ponen ahí mismo los estantes, los marcos, el frente y las puertas (pasos siguientes).`,
     hacer: [
-      `Con la base boca abajo, pegá y atornillá los apoyos: adelante, al medio y atrás, a ras de los bordes (tornillos 3,5x30 desde arriba, uno cada 150 mm). La base queda ${L.yBase} mm sobre el piso y sin esto se pandea con la batería.`,
-      'Apoyá el costado izquierdo acostado. Marcá en su cara de adentro la línea de abajo de la base y la del zócalo.',
+      (() => {
+        const b = por(/^Base$/)[0];
+        return `La base es una sola plancha de ${b ? `${r0(b.sx)} x ${r0(b.sz)} mm` : 'costado a costado'}: apoyala sobre dos caballetes. ${b && b.silueta ? 'Lleva un escalón en el lado del frente (mirá el plano de la pieza): cortalo antes de armar. ' : ''}Con la base boca abajo, pegá y atornillá los seis apoyos: tres tiras en el tramo del compartimento eléctrico y tres en el de la cocina y el agua (adelante, al medio y atrás, a ras de los bordes; tornillos 3,5x30 desde arriba, uno cada 150 mm). La base queda ${L.yBase} mm sobre el piso y sin esto se pandea con la batería y los bidones.`;
+      })(),
       (() => {
         const c = por(/^Costado izquierdo$/)[0];
         const h = c && (c.huecos || []).find((q) => q.tipo === 'puerta');
@@ -429,37 +430,6 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
           ? `El costado izquierdo lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}) para la puerta lateral: calalo ahora, con el costado acostado, antes de armar. Es por donde se entra a la batería y los equipos desde la puerta corrediza de la van.`
           : 'El costado izquierdo lleva el calado de la puerta lateral: calalo antes de armar.';
       })(),
-      'Pegá y atornillá la base al costado (4x40 desde la cara de afuera del costado, a ras del borde de atrás y del frente).',
-      'Parate el divisor 1 sobre la base, a ras del borde derecho, y atornillalo desde abajo, entre los apoyos. Escuadralo con la escuadra grande.',
-      'Pegá el zócalo al frente de la base, entre el costado y el divisor.',
-      inc
-        ? `Pegá el fondo inclinado de ${tm} mm contra los cantos de atrás (base, divisor) con cola y los tornillos de la tabla de fijaciones, por la cara del fondo. Antes biselá esos cantos a ${fmt(inc.grados)}° (sierra circular inclinada, se sacan unos 3 mm) para que el fondo apoye en toda la cara; sin bisel apoya solo en la arista de arriba. Es lo que te deja la caja a escuadra: medí las dos diagonales.`
-        : `Pegá el fondo de ${tm} mm contra los cantos de atrás (base, divisor) con cola y tornillos 4x40 cada 150 mm. Es lo que te deja la caja a escuadra: medí las dos diagonales.`,
-      (() => {
-        const eh = por(/^Estante de la heladera/)[0];
-        return eh
-          ? `Con la caja a escuadra, deslizá por el frente el estante fijo de la heladera (${eh.id}, ${fmt(dimsDe(eh)[0])} x ${fmt(dimsDe(eh)[1])} mm) con la cara de abajo a ${r0(L.E.yEstanteNevera)} mm del piso de la van. No va sobre soportes: carga la heladera con lo que lleve adentro (unos 35 kg). Pegalo con cola y atornillalo desde afuera con los 4x40 de la tabla de uniones, por el costado izquierdo y por la cara derecha del divisor 1.`
-          : 'El estante de la heladera es fijo: va pegado y atornillado a los dos lados.';
-      })(),
-    ],
-    piezas: [...f(/^(Base|Zócalo frontal) \(eléctrico\)|^Apoyo bajo la base.*\(eléctrico\)/), ...f(/^Costado izquierdo$/), ...f(/^Divisor eléctrico y cocina/), ...f(/^Fondo eléctrico/), ...f(/^Estante de la heladera/)],
-    ojo: [
-      ...(inc
-        ? [
-            `El fondo va inclinado ${fmt(inc.grados)}°: sigue la separación metálica y los asientos. Abajo el mueble gana ${r0(inc.gananciaPiso)} mm de fondo y arriba pierde ${r0(inc.perdidaTecho)} mm, con ${r0(inc.aire)} mm de aire contra el metal y el asiento. Las medidas salen del perfil que mediste con la tanza: en el 3D se ve la chapa de la separación y la cara de los asientos (capa «Chapa de la separación»), para ver cómo queda el fondo contra ellas.`,
-          ]
-        : []),
-      `El fondo de ${tm} mm no toca el canto del costado izquierdo (el costado mide 15 mm y el fondo empieza a 15): la escuadra la da la base. Que no se mueva hasta fijarla a la van.`,
-      'No instales todavía equipos ni batería: entran después, ya con el módulo en la van, por la puerta lateral y por arriba (antes de la tapa).',
-    ],
-  });
-
-  pasos.push({
-    id: 'tra-4',
-    titulo: 'Módulo de la cocina y el agua',
-    intro: `Es una caja de ${r0(L.x1 - (L.d1 + t))} mm de ancho con el costado derecho, el divisor 2, la base y el fondo. No tiene pared izquierda: la pared es el divisor 1 del otro módulo.`,
-    hacer: [
-      'Pegá y atornillá los tres apoyos debajo de la base, igual que en el módulo eléctrico.',
       (() => {
         const c = por(/^Costado derecho$/)[0];
         const h = c && (c.huecos || []).find((q) => q.tipo === 'puerta');
@@ -467,23 +437,37 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
           ? `El costado derecho lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}), con el borde de abajo a ${r0(h.a0)} mm del piso de la van: es por donde salen los bidones, de costado, hacia la puerta corrediza. Calalo ahora, con el costado acostado, antes de armar; la pieza que sale del calado es la tapa abatible.`
           : 'El costado derecho lleva el calado de la tapa abatible de los bidones: calalo antes de armar.';
       })(),
-      'Apoyá el costado derecho acostado y fijale la base (4x40 desde afuera). Parate el divisor 2 sobre la base y atornillalo desde abajo, entre los apoyos.',
+      'Marcá en la cara de adentro de cada costado la línea de abajo de la base y la del zócalo. Pegá y atornillá la base a los dos costados (4x40 desde la cara de afuera de cada costado, a ras del borde de atrás y del frente): conviene que alguien te sostenga el costado parado mientras atornillás.',
+      'Parate el divisor 1 y el divisor 2 sobre la base y atornillalos desde abajo, entre los apoyos. Escuadralos con la escuadra grande y fijate que el divisor 1 quede a la distancia del plano: es la pared derecha del compartimento eléctrico.',
+      'Pegá los dos zócalos al frente de la base: el del eléctrico entre el costado izquierdo y el divisor 1, y el de la cocina y el agua entre el divisor 1 y el costado derecho.',
       inc
-        ? `Pegá el zócalo al frente y el fondo inclinado de ${tm} mm atrás, con cola y los tornillos de la tabla de fijaciones, por la cara del fondo. Biselá a ${fmt(inc.grados)}° los cantos de atrás de la base y del divisor 2.`
-        : `Pegá el zócalo al frente y el fondo de ${tm} mm atrás, con cola y tornillos 4x40.`,
-      'Como falta la pared izquierda, la caja tiende a abrirse en V: atravesale un listón provisorio arriba (atornillado en los dos extremos) hasta que esté apoyada contra el divisor 1 en la van. Probá en el taller los dos módulos juntos, cara derecha del divisor 1 contra la caja de la cocina: tienen que calzar sin luz.',
+        ? `Pegá el fondo inclinado de ${tm} mm contra los cantos de atrás (base y los dos divisores) con cola y los tornillos de la tabla de fijaciones, por la cara del fondo. Antes biselá esos cantos a ${fmt(inc.grados)}° (sierra circular inclinada, se sacan unos 3 mm) para que el fondo apoye en toda la cara; sin bisel apoya solo en la arista de arriba. Es lo que te deja la caja a escuadra: medí las dos diagonales de la caja entera y de cada compartimento.`
+        : `Pegá el fondo de ${tm} mm contra los cantos de atrás (base y los dos divisores) con cola y tornillos 4x40 cada 150 mm. Es lo que te deja la caja a escuadra: medí las dos diagonales de la caja entera y de cada compartimento.`,
+      (() => {
+        const eh = por(/^Estante de la heladera/)[0];
+        return eh
+          ? `Con la caja a escuadra, deslizá por el frente el estante fijo de la heladera (${eh.id}, ${fmt(dimsDe(eh)[0])} x ${fmt(dimsDe(eh)[1])} mm) con la cara de abajo a ${r0(L.E.yEstanteNevera)} mm del piso de la van. No va sobre soportes: carga la heladera con lo que lleve adentro (unos 35 kg). Pegalo con cola y atornillalo desde afuera con los 4x40 de la tabla de uniones, por el costado izquierdo y por la cara derecha del divisor 1.`
+          : 'El estante de la heladera es fijo: va pegado y atornillado a los dos lados.';
+      })(),
     ],
-    piezas: [...f(/^(Base|Zócalo frontal) \(cocina y agua\)|^Apoyo bajo la base.*\(cocina y agua\)/), ...f(/^Costado derecho$/), ...f(/^Divisor cocina y agua/), ...f(/^Fondo cocina y agua/)],
+    piezas: [...f(/^Base$/), ...f(/^Apoyo bajo la base/), ...f(/^Costado (izquierdo|derecho)$/), ...f(/^Divisor/), ...f(/^Zócalo frontal/), ...f(/^Fondo /), ...f(/^Estante de la heladera/)],
     ojo: [
+      ...(inc
+        ? [
+            `El fondo va inclinado ${fmt(inc.grados)}°: sigue la separación metálica y los asientos. Abajo el mueble gana ${r0(inc.gananciaPiso)} mm de fondo y arriba pierde ${r0(inc.perdidaTecho)} mm, con ${r0(inc.aire)} mm de aire contra el metal y el asiento. Las medidas salen del perfil que mediste con la tanza: en el 3D se ve la chapa de la separación y la cara de los asientos (capa «Chapa de la separación»), para ver cómo queda el fondo contra ellas.`,
+          ]
+        : []),
+      `El fondo de ${tm} mm no toca el canto de los costados (cada costado mide 15 mm y el fondo empieza a 15): la escuadra la da la base. Que no se mueva hasta fijarla a la van.`,
       'El costado derecho queda a la vista desde el pasillo: avellaná los tornillos y tapalos con masilla o tapones.',
-      'El calado deja una franja de 15 mm en el borde de adelante del costado: queda pegada y atornillada al montante del frente (los dos trabajan juntos). No la recortes de más.',
+      'El calado del costado derecho deja una franja de 15 mm en el borde de adelante: queda pegada y atornillada al montante del frente (los dos trabajan juntos). No la recortes de más.',
+      'No instales todavía equipos ni batería: entran después, ya con la caja en la van, por la puerta lateral y por arriba (antes de la tapa).',
     ],
   });
 
   pasos.push({
     id: 'tra-5',
     titulo: 'Estantes sobre soportes regulables',
-    intro: 'Estos tres estantes son de la placa de 12 mm (salen de los retazos: no cargan peso) y no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con cada módulo ya armado, todavía afuera; para llevarlos a la van se sacan. El estante de la heladera es aparte: es de 15 mm, fijo, y va en el módulo eléctrico.',
+    intro: 'Estos tres estantes son de la placa de 12 mm (salen de los retazos: no cargan peso) y no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con la caja ya armada, todavía afuera; para llevarla a la van se sacan. El estante de la heladera es aparte: es de 15 mm, fijo, y va en el compartimento eléctrico.',
     hacer: [
       'Marcá cada soporte con la plantilla: dos por costado, a 50 mm del frente del estante y a 50 mm del fondo.',
       'Taladrá con broca de 5 mm y tope a 8 mm de profundidad. El divisor mide 15 mm y le entran agujeros de los dos lados: nunca más de 8 mm por lado.',
@@ -515,7 +499,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     hacer: [
       'Armá cada marco sobre el banco: travesaño entre montantes, cola y dos tornillos 4x25 por unión, pretaladrando el canto del travesaño.',
       `Frente de la cocina: dos montantes que suben hasta la tapa, una plancha fija abajo (de la base al cajón de cubiertos, ${r0(L.K.yPlancha - L.yBase)} mm de alto) y un travesaño de 25 mm sobre el cajón. Arriba del travesaño no va nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado.`,
-      'Llevalo al módulo, que está sobre el banco: cola en los cantos de la base y de los divisores, y 4x25 desde adentro del costado o del divisor hacia el montante.',
+      'Llevalo a la caja, que está sobre el banco: cola en los cantos de la base y de los divisores, y 4x25 desde adentro del costado o del divisor hacia el montante.',
       'Medí cada hueco con una regla antes de cortar o colocar una puerta: tiene que dar el ancho de la puerta más 4 mm.',
       `La plancha del frente eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) es una sola pieza de montante a montante, de la base a la tapa: no lleva puertas ni cajones. Se saca para llegar al compresor: sujetala con tornillos a tacos de 15x15 pegados detrás de los montantes. Los huecos del panel, de los enchufes y de las dos rejillas se marcan con las piezas en la mano (medidas en la tabla de calados).`,
       `La plancha del frente eléctrico tapa los equipos desde adelante y queda atornillada: al compartimento se entra por la puerta lateral del costado izquierdo, no por debajo de la cama.`,
@@ -533,7 +517,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       `El piso va entre los laterales, al ras de abajo: cola y tornillos 4x40 desde afuera por los laterales al canto del piso. Pretaladrá bien centrado: el canto mide ${tm} mm.`,
       'Corredera en el cajón: a ras del canto de adelante del lateral y centrada en el alto del lateral (tabla). Cada lado deja 13 mm de luz: la caja mide el hueco menos 26 mm.',
       'Corredera en el mueble: a la misma altura del piso de la van que la del cajón, a ras del borde de adelante del mueble. Nivelá con un listón de apoyo antes de atornillar.',
-      'Colgá la caja y probala sin frente: tiene que correr y frenar sin rozar. Para llevar el módulo a la van sacá los cajones (las correderas se separan con su palanca): se vuelven a colgar adentro.',
+      'Colgá la caja y probala sin frente: tiene que correr y frenar sin rozar. Para llevar la caja a la van sacá los cajones (las correderas se separan con su palanca): se vuelven a colgar adentro.',
       `Frente: ponelo en el hueco con 2 mm de luz, calzá con recortes de 2 mm y atornillalo a la delantera desde adentro de la caja con cola y tornillos 4x20 (la delantera mide ${tm} mm: uno más largo asomaría por la cara del frente).`,
     ],
     piezas: cajones.flatMap((c) => filas(c.piezas, cortes)),
@@ -555,7 +539,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: 'Los bidones no van en cajón: apoyan sobre un piso liso, uno detrás del otro, y salen de costado por la tapa abatible del costado derecho, que da a la puerta corrediza de la van. Esa tapa solo se abre con la puerta de la van abierta. Por delante queda una puerta común, para llegar a las mangueras y a la canilla.',
     hacer: [
       pisoBid[0]
-        ? `Piso deslizante (${pisoBid[0].id}): una placa de ${tm} mm de ${r0(pisoBid[0].sx)} x ${r0(pisoBid[0].sz)} mm. Pegale el laminado liso (melamina o HPL) con el lado liso arriba y sellá los cantos. Apoyala sobre la base del módulo de agua, contra el frente y contra el costado derecho, sin atornillarla por arriba: dos tornillos desde abajo.`
+        ? `Piso deslizante (${pisoBid[0].id}): una placa de ${tm} mm de ${r0(pisoBid[0].sx)} x ${r0(pisoBid[0].sz)} mm. Pegale el laminado liso (melamina o HPL) con el lado liso arriba y sellá los cantos. Apoyala sobre la base, en la sección del agua, contra el frente y contra el costado derecho, sin atornillarla por arriba: dos tornillos desde abajo.`
         : 'Piso deslizante: una placa de 12 mm con laminado liso arriba, apoyada sobre la base.',
       `Topes (${topesBid.map((p) => p.id).join(' y ')}): una placa de ${tm} mm por bidón, pegada al piso del lado del divisor, a ${bidG ? r0(bidG.x - tm) : '?'} mm del costado izquierdo del mueble. Marcá su posición con el bidón real: el tope tiene que tocarlo, no apretarlo.`,
       bidL && bidG
@@ -611,7 +595,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',
       'Botones push: taladrá del diámetro que diga la ficha del botón que compres (el modelo supone 28 mm) y fijalos con su pestillo. Medidas en la tabla.',
       'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
-      'Para llevar el módulo a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
+      'Para llevar la caja a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
     // Las planchas fijas, los frentes de cajón y las puertas llegan acá en el armado animado: ya están cortados a medida (paso anterior)
     piezas: filas(aMedFrentes, cortes),
@@ -621,26 +605,26 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ],
   });
 
+  const puertaCorr = cfg.van.puertaLateral;
+  const costadoUno = por(/^Costado izquierdo$/)[0];
   pasos.push({
     id: 'tra-9',
-    titulo: 'Llevarlos a la van, fijarlos y unirlos',
-    intro: `El mueble mide ${r0(L.x1)} mm de ancho y no pasa entero por las puertas: por eso son dos módulos. Se arman completos afuera (caja, estantes, marco, cajones y puertas), se meten por separado y se unen adentro. Con toda su madera pesan unos ${r0(kgE)} kg el eléctrico y ${r0(kgK)} kg el de cocina y agua; sin cajones, puertas ni estantes bastante menos.`,
+    titulo: 'Llevarlo a la van y fijarlo',
+    intro: `El mueble mide ${r0(L.x1)} mm de ancho, ${r0(cfg.trasero.alto)} de alto y ${r0(costadoUno ? costadoUno.sz : cfg.trasero.profundidad)} de fondo, y armado pesa unos ${r0(kgTodo)} kg (sin cajones, puertas ni estantes, bastante menos). De ancho no pasa por las puertas de atrás: la única vía es de costado por la puerta corrediza${puertaCorr ? ` (${r0(puertaCorr.largo)} mm de abertura)` : ''}, y entra justo, sin lugar para girarlo adentro de la van. Si al medir no pasa, la caja se arma adentro: base, costados, divisores y fondo, uno por uno y en el orden del paso anterior.`,
     hacer: [
-      'Antes de subir cada módulo sacá los cajones, las puertas y los estantes (van sueltos): así pesa menos y no se golpea nada. Todo se vuelve a colgar adentro.',
-      'Antes de subir nada: marcá en el piso de la van dónde están los 4 listones del piso (medí desde la pared izquierda) y pasalos a la base de cada módulo. Los tornillos al piso tienen que caer sobre un listón.',
+      'Antes de subirlo sacá los cajones, las puertas y los estantes (van sueltos): así pesa menos y no se golpea nada. Todo se vuelve a colgar adentro.',
+      'Antes de subir nada: marcá en el piso de la van dónde están los 4 listones del piso (medí desde la pared izquierda) y pasalos a la base. Los tornillos al piso tienen que caer sobre un listón.',
       `Tornillo al piso: 5x50 entra ${entraPiso} mm en el listón (${50} mm menos ${t} mm de base y ${L.yBase} mm de apoyo). Antes de usarlo medí la altura del listón: el tornillo no puede pasar de su altura menos 5 mm. Si el listón es más bajo, usá 5x40.`,
-      'Primero el módulo eléctrico: contra el mamparo y la pared izquierda. Nivelalo con cuñas de contrachapado, sellá con butilo cada agujero del piso y atornillá.',
+      'Entralo de costado por la puerta corrediza, derecho y sin girarlo, entre dos o tres personas: con el costado izquierdo adelante, hasta que toque la pared izquierda y el mamparo. Nivelalo con cuñas de contrachapado, sellá con butilo cada agujero del piso y atornillá.',
       inc
-        ? 'Fijá el costado izquierdo a la pared y el fondo al mamparo con escuadras L, solo en la parte alta, donde el fondo roza con el mamparo. Abajo el fondo queda con aire frente al metal: no lo fuerces contra él. Dejá sin tapar el pasacables del eléctrico en el fondo.'
-        : 'Fijá el costado izquierdo a la pared y el fondo al mamparo con escuadras L (arriba y abajo). Dejá sin tapar el pasacables del eléctrico en el fondo.',
-      'Después el módulo de cocina y agua: deslizalo hasta que toque la cara derecha del divisor 1. Pasá cola en los cantos que se tocan (base, zócalo, fondo) y atornillalo al piso igual que el otro.',
-      'Unión: tres tornillos 4x25 desde el compartimento eléctrico, a través del divisor 1, al montante izquierdo de la cocina (arriba, al medio y abajo). Son 4x25 porque un 4x40 atraviesa el montante de 15 mm. Trabajás por la puerta lateral y por arriba, con los estantes del eléctrico sacados.',
+        ? 'Fijá los costados a las paredes y el fondo al mamparo con escuadras L, solo en la parte alta, donde el fondo roza con el mamparo. Abajo el fondo queda con aire frente al metal: no lo fuerces contra él. Dejá sin tapar el pasacables del eléctrico en el fondo.'
+        : 'Fijá los costados a las paredes y el fondo al mamparo con escuadras L (arriba y abajo). Dejá sin tapar el pasacables del eléctrico en el fondo.',
       'Volvé a colgar cajones, puertas y estantes y probá todo de nuevo: tienen que correr y cerrar igual que en el taller.',
     ],
     piezas: [],
     tablas: [],
     ojo: [
-      'La unión entre módulos es lo más flojo del diseño. Lo que lo sostiene es que ambos están atornillados al piso, a las paredes y al mamparo, y que después los une por arriba la tapa, que es un solo tablero.',
+      `Con la caja de pared a pared no hay luz para maniobrar: si el ancho real entre las paredes de la van, a la altura de la base y de la tapa, es menor que ${r0(L.x1)} mm, o si el marco de la puerta corrediza se mete, no entra. Medilo antes de cortar todo.`,
       `Las escuadras al mamparo del modelo traen tornillo autoperforante de 19 mm: con un fondo de ${tm} mm apenas llega a la chapa. Usá 4,8x32.`,
       'No sé todavía qué altura tiene el listón del piso, ni si el ancho de 1560 vale para toda la van. Hasta medirlo, no atornilles al piso.',
     ],
@@ -650,12 +634,12 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     id: 'tra-10',
     titulo: 'Tapa, tapa de secado, tabla de respaldo y calados de los aparatos',
     intro: tapa
-      ? `La tapa es un solo tablero de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm que va de pared a pared y se atornilla desde arriba a los costados, divisores y marcos de los dos módulos, ya unidos adentro de la van. Por eso se pone al final y los une por arriba. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.`
+      ? `La tapa es un solo tablero de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm que va de pared a pared y se atornilla desde arriba a los costados, divisores y marcos, con el mueble ya en la van. Por eso se pone al final y lo une por arriba. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.`
       : 'La tapa se atornilla desde arriba a los costados, divisores y marcos. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.',
     hacer: [
       ...(aMedidaDe('van').length
         ? [
-            'Primero medí y cortá a medida lo de la tabla «Qué medir con los módulos en la van»: la tapa va en bruto (20 mm más de largo y 10 mm más de fondo que el modelo) y se recorta apoyada en el mueble; la tapa de secado sale de su muesca y la tabla de respaldo se corta con la medida real.',
+            'Primero medí y cortá a medida lo de la tabla «Qué medir con el mueble en la van»: la tapa va en bruto (20 mm más de largo y 10 mm más de fondo que el modelo) y se recorta apoyada en el mueble; la tapa de secado sale de su muesca y la tabla de respaldo se corta con la medida real.',
           ]
         : []),
       tapa && tapa.silueta && tapa.silueta.tipo === 'escalonL'
@@ -690,7 +674,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     piezas: [...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado \(/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
     tablas: [
       ...(aMedidaDe('van').length
-        ? [{ titulo: 'Qué medir con los módulos en la van', cabecera: ['Pieza', 'Qué medir'], filas: aMedidaDe('van').map((q) => [`${q.id} ${q.nombre}`, q.aMedida.medir]) }]
+        ? [{ titulo: 'Qué medir con el mueble en la van', cabecera: ['Pieza', 'Qué medir'], filas: aMedidaDe('van').map((q) => [`${q.id} ${q.nombre}`, q.aMedida.medir]) }]
         : []),
       {
         titulo: 'Calados (esperá al aparato real)',
@@ -726,7 +710,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     titulo: 'Revisión final',
     intro: 'Antes de cargar equipos pesados, repasá que todo esté bien.',
     hacer: [
-      'Escuadras: medí las dos diagonales de cada módulo y de cada puerta. Tienen que dar lo mismo con 1 mm de error.',
+      'Escuadras: medí las dos diagonales de la caja y de cada puerta. Tienen que dar lo mismo con 1 mm de error.',
       'Todos los tornillos al piso, a las paredes y al mamparo apretados y con butilo.',
       'Cajones: abren y cierran sin rozar, frenan en el tope y los botones traban.',
       'Puertas: cierran a ras, con 2 mm de luz pareja. Los botones traban y sueltan.',
@@ -741,8 +725,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     titulo: 'Mueble trasero',
     resumen: [
       `Detrás de los asientos, de pared a pared: ${r0(L.x1)} mm de ancho y ${r0(cfg.trasero.alto)} mm de alto, con tres secciones (eléctrica, cocina y agua).`,
-      'Se arma entero afuera, en dos módulos completos (cajas, estantes, marcos, cajones y puertas): el eléctrico (izquierda) y el de cocina y agua (derecha). Se llevan a la van, se unen adentro y recién ahí va la tapa, de un solo tablero.',
-      'La cama se une después al frente del módulo eléctrico.',
+      'Se arma entero afuera, en una sola caja con sus estantes, marcos, cajones y puertas. Se lleva a la van (de costado por la puerta corrediza) y recién ahí va la tapa, de un solo tablero.',
+      'La cama se une después al frente del compartimento eléctrico.',
     ],
     lista: listaDe(data, G),
     pasos,

@@ -13,7 +13,9 @@ export const STOCK_VERSION = 3;
 // 5: el guardado del anafe y los dos cajones de cocina se reemplazan por el nido abierto del anafe: un solo cajón de cubiertos, una plancha fija
 //    y un travesaño en el frente, más las dos alas de la tapa de secado y sus dos listones (TRA-51 a 54, antes de la tabla de respaldo).
 // 6: las dos alas de la tapa de secado pasan a ser una sola plancha (TRA-51): los dos listones son TRA-52 y 53 y la tabla de respaldo, TRA-54.
-export const IDS_VERSION = 6;
+// 7: las dos bases (TRA-04 y 05) pasan a ser una sola base (TRA-04) y los dos fondos (TRA-03 y 41) una sola plancha (TRA-03): las maderas
+//    entre la base y el fondo viejo se corren un lugar y las de después, dos.
+export const IDS_VERSION = 7;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -59,6 +61,14 @@ export function idMigrado(id, desde = 1) {
     if (desde < 6) {
       if (n === 52) n = 51;
       else if (n >= 53 && n <= 55) n -= 1;
+    }
+    // 6 a 7: una sola base (la de la cocina, TRA-05, se junta con la del eléctrico, TRA-04) y un solo fondo (el de la cocina, TRA-41, se junta
+    // con el del eléctrico, TRA-03); las maderas de entre medio se corren un lugar y las de después del fondo viejo, dos
+    if (desde < 7) {
+      if (n === 5) n = 4;
+      else if (n === 41) n = 3;
+      else if (n >= 6 && n <= 40) n -= 1;
+      else if (n >= 42) n -= 2;
     }
     return con('TRA', n);
   }

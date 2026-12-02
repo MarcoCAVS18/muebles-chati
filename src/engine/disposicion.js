@@ -139,7 +139,7 @@ export function disposicionTrasero(cfg) {
 
   // --- Sección K: cocina ---
   // Sin guardado ni puerta: el anafe va fijo (enganchado) en un nido abierto al pasillo, un poco por debajo del tope del mueble, acostado sobre
-  // un estante. Lo cubre la tapa de secado: una plancha que sale de la tapa (TRA-14) y se abre hacia arriba, de modo que cerrada es mesada
+  // un estante. Lo cubre la tapa de secado: una plancha que sale de la tapa (TRA-13) y se abre hacia arriba, de modo que cerrada es mesada
   // para secar los platos y abiertas dejan cocinar. El frente del nido queda a la vista (sin tapa ni puerta), así que el anafe se ve por
   // debajo de la tapa de secado. Debajo del nido queda un cajón de cubiertos y, más abajo, un volumen cerrado con una plancha fija.
   const ana = eq.anafe;

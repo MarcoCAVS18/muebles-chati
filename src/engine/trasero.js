@@ -133,11 +133,47 @@ export function trasero(ctx, G) {
     ...(inc ? bordeInclinado(zF, 0, tr.alto - t) : { sz: prof - tb }),
     huecos: [caladoBidones],
   });
-  // El fondo va en dos mitades, una por módulo (el mueble se arma en dos módulos que se unen adentro de la van)
-  if (inc) fondoInc('Fondo eléctrico (inclinado)', t, d1);
-  else P('Fondo eléctrico (contra el mamparo)', t, yBase, zB - tb, d1, tr.alto - t - yBase, tb, 'medio');
-  P('Base (eléctrico)', t, yBase, L.E.zIn, d1 + t - t, t, largoHasta(L.E.zIn, yBase + t, largoIntE));
-  P('Base (cocina y agua)', d1 + t, yBase, zIn, x1 - t - (d1 + t), t, largoHasta(zIn, yBase + t, largoInt));
+  // El fondo es una sola plancha de costado a costado (con el fondo inclinado queda parada y girada sobre su borde de abajo)
+  if (inc) fondoInc('Fondo (inclinado)', t, x1 - 2 * t);
+  else P('Fondo (contra el mamparo)', t, yBase, zB - tb, x1 - 2 * t, tr.alto - t - yBase, tb, 'medio');
+  // La base también es una sola plancha de costado a costado. Si la sección eléctrica sale más al frente que el resto (escalón), la
+  // plancha lleva ese escalón en el lado del frente, igual que la tapa
+  const escBase = zIn - L.E.zIn;
+  const largoBase = largoHasta(L.E.zIn, yBase + t, largoIntE);
+  ctx.parte({
+    grupo: G,
+    nombre: 'Base',
+    mat: 'estructura',
+    x: t,
+    y: yBase,
+    z: L.E.zIn,
+    sx: x1 - 2 * t,
+    sy: t,
+    sz: largoBase,
+    ...(escBase > 0.5
+      ? {
+          silueta: {
+            plano: 'xz',
+            tipo: 'escalonL',
+            w: x1 - 2 * t,
+            h: largoBase,
+            uEscalon: d1,
+            escalon: escBase,
+            esquinas: 0,
+            radio: 0,
+            cmds: [
+              { t: 'M', u: 0, v: 0 },
+              { t: 'L', u: d1, v: 0 },
+              { t: 'L', u: d1, v: -escBase },
+              { t: 'L', u: x1 - 2 * t, v: -escBase },
+              { t: 'L', u: x1 - 2 * t, v: -largoBase },
+              { t: 'L', u: 0, v: -largoBase },
+              { t: 'L', u: 0, v: 0 },
+            ],
+          },
+        }
+      : {}),
+  });
   P('Zócalo frontal (eléctrico)', t, 0, zFL, d1 + t - t, yBase, t);
   P('Zócalo frontal (cocina y agua)', d1 + t, 0, zF, x1 - t - (d1 + t), yBase, t);
 
@@ -163,7 +199,7 @@ export function trasero(ctx, G) {
 
   // Tapa: un solo tablero de pared a pared, atornillado desde arriba a los costados, divisores y marcos. Sobre la sección eléctrica
   // llega hasta la sección eléctrica (hoy 500 mm de fondo, igual que la cocina y el agua; si se vuelve a poner una L más profunda queda un escalón en el lado del frente).
-  // Va después de unir los dos módulos adentro de la van, así que no se arma con ninguno de los dos.
+  // Va al final, con el mueble ya en su lugar en la van: se corta a medida contra lo armado.
   const escalon = zF - zFL; // lo que la L sobresale del resto del mueble
   const fri0 = cfg.equipos.nevera;
   const uEscalon = d1 + t; // desde ahí hacia la derecha el tablero es más corto
@@ -334,10 +370,6 @@ export function trasero(ctx, G) {
     fino: true,
   });
 
-  // Lo que sigue se agrega al final para no mover los ids de las demás piezas.
-  // Segunda mitad del fondo (cocina y agua), contra el mamparo
-  if (inc) fondoInc('Fondo cocina y agua (inclinado)', d1 + t, x1 - t - (d1 + t));
-  else P('Fondo cocina y agua (contra el mamparo)', d1 + t, yBase, zB - tb, x1 - t - (d1 + t), tr.alto - t - yBase, tb, 'medio');
   // Apoyos bajo las bases: la base queda a yBase del piso, y sin apoyo se pandea con la carga de los bidones y la batería.
   // Son tiras de canto (de recorte de la hoja de 15 mm) en el sentido del ancho: adelante, al medio y atrás. Cruzan los
   // listones del piso, que van a lo largo de la van, y ahí se atornillan.
@@ -379,9 +411,6 @@ export function trasero(ctx, G) {
     ctx.boton({ grupo: G, nombre: 'Puerta lateral del compartimento eléctrico', eje: 'x-', x: 0, y: (pl.y0 + pl.y1) / 2, z: pl.z0 + luz + 45 });
   }
 
-  // Los dos módulos se arman afuera y se unen adentro de la van, contra la cara derecha del divisor 1.
-  // El módulo de la cocina y el agua no tiene pared izquierda: la pared es el divisor del módulo eléctrico.
-
   // Botones push en cada frente. Las puertas llevan el botón cerca del borde libre (la bisagra queda del lado contrario),
   // los cajones lo llevan al centro.
   const bt = (nombre, x, y, z) => ctx.boton({ grupo: G, nombre, eje: 'z-', x, y, z });
@@ -391,7 +420,7 @@ export function trasero(ctx, G) {
   bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
   bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
 
-  // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-14) y queda a ras con ella. Cuelga de una bisagra continua en el
+  // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-13) y queda a ras con ella. Cuelga de una bisagra continua en el
   // borde de atrás, sobre la cara de arriba, y se levanta por el frente con el dedo, por la agarradera: abierta queda parada (90°) contra la
   // tabla de respaldo y deja cocinar; cerrada es mesada para secar los platos. Se apoya en un listón por debajo de la tapa a cada lado (sin
   // ellos la bisagra cargaría sola con los platos). Va antes de la tabla de respaldo, que sigue siendo la última pieza.
@@ -436,16 +465,15 @@ export function trasero(ctx, G) {
   if (inc) {
     ctx.unir(G, 'pared', x1, 'Fondo inclinado al mamparo de los asientos (escuadras en la parte alta, donde roza)');
     // El fondo inclinado no entra en el cálculo automático de uniones (su posición real es girada): se cuentan acá. Va pegado y
-    // atornillado a los cantos de atrás de las bases y los divisores; los estantes no se pegan (apoyan en soportes)
+    // atornillado a los cantos de atrás de la base y los divisores; los estantes no se pegan (apoyan en soportes)
     const cos = Math.cos(inc.ang);
     const cantos = [
-      ['base del eléctrico', d1],
-      ['base de la cocina y el agua', x1 - t - (d1 + t)],
+      ['base', x1 - 2 * t],
       ['divisor 1', altoDiv / cos],
       ['divisor 2', altoDiv / cos],
     ];
     const largoCantos = cantos.reduce((a, [, l]) => a + l, 0);
-    ctx.unir(G, 'cola', largoCantos, 'Fondo inclinado pegado a los cantos de atrás de las dos bases y los dos divisores');
+    ctx.unir(G, 'cola', largoCantos, 'Fondo inclinado pegado a los cantos de atrás de la base y los dos divisores');
     ctx.unir(G, 'directo', largoCantos, 'Tornillos por la cara del fondo inclinado, uno cada 100 mm, a las bases y los divisores', {
       herraje: 'Tornillo aglomerado 3,5x20 mm',
       cantidad: Math.ceil(largoCantos / 100),

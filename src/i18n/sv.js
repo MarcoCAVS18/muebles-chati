@@ -145,7 +145,7 @@ export default {
     aMedidaTitulo: 'Sågas på mått mot det monterade',
     aMedidaCuando: {
       frentes: 'När ramarna är limmade och lådorna monterade, innan dörrar och fronter hängs',
-      van: 'När båda modulerna sitter fast i bilen, innan skivan läggs på',
+      van: 'När skåpet sitter fast i bilen, innan skivan läggs på',
     },
     aMedidaBruto: 'Såga den i överstorlek, {{largo}} x {{ancho}} mm, och kapa den mot möbeln.',
     comoSeUne: 'Hur den fogas',

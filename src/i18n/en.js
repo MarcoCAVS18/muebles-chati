@@ -145,7 +145,7 @@ export default {
     aMedidaTitulo: 'Cut to fit, against the assembled piece',
     aMedidaCuando: {
       frentes: 'With the frames glued and the boxes assembled, before hanging doors and fronts',
-      van: 'With both modules fixed in the van, before the top goes on',
+      van: 'With the cabinet fixed in the van, before the top goes on',
     },
     aMedidaBruto: 'Cut it oversize at {{largo}} x {{ancho}} mm and trim it against the furniture.',
     comoSeUne: 'How it is joined',

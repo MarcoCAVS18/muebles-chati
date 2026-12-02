@@ -2,7 +2,7 @@
 // se corta primero, con las medidas del modelo; estas piezas dependen de cómo quedó la estructura en la realidad, así que se miden y se cortan
 // después. Cada una lleva { momento, margen: [largo, ancho] en mm de sobra para recortar, medir: qué medir y cómo }.
 //   momento 'frentes': con los marcos pegados y las cajas armadas, antes de colgar puertas y frentes
-//   momento 'van':     con los dos módulos fijados en la van, antes de poner la tapa
+//   momento 'van':     con el mueble fijado en la van, antes de poner la tapa
 // El plano de placas guarda lugar para la pieza en bruto (medida del modelo más el margen).
 const r0 = (n) => Math.round(n);
 // Ancho y alto de una plancha vertical (de frente o de costado) y largo y fondo de una horizontal, en el orden en que se miden
@@ -15,7 +15,7 @@ const mh = (p) => `${r0(p.sx)} mm de largo x ${r0(p.sz)} mm de fondo`;
 
 export const MOMENTOS = {
   frentes: 'Con los marcos pegados y las cajas armadas, antes de colgar puertas y frentes',
-  van: 'Con los dos módulos fijados en la van, antes de poner la tapa',
+  van: 'Con el mueble fijado en la van, antes de poner la tapa',
 };
 
 const REGLAS = [
@@ -24,7 +24,7 @@ const REGLAS = [
     momento: 'van',
     margen: [20, 10],
     medir: (p) =>
-      `Cortala con los dos módulos ya fijados en la van. Medí de pared a pared y del frente al mamparo (en las dos puntas, por si no es paralelo) y dónde caen la muesca, el fregadero y la heladera. El modelo da ${mh(p)}: cortala en bruto con 20 mm más de largo y 10 mm más de fondo, apoyala, marcá el borde contra las paredes con un lápiz y recortá. Recién después calá la muesca y los aparatos.`,
+      `Cortala con el mueble ya fijado en la van. Medí de pared a pared y del frente al mamparo (en las dos puntas, por si no es paralelo) y dónde caen la muesca, el fregadero y la heladera. El modelo da ${mh(p)}: cortala en bruto con 20 mm más de largo y 10 mm más de fondo, apoyala, marcá el borde contra las paredes con un lápiz y recortá. Recién después calá la muesca y los aparatos.`,
   },
   {
     re: /^Tapa de secado \(/,
