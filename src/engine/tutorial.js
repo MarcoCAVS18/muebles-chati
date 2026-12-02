@@ -4,10 +4,12 @@
 import { GRUPOS } from './construir.js';
 import { resumenFijaciones } from './fijaciones.js';
 import { describirUnion } from './uniones.js';
+import { medidasDe } from './medidas.js';
 
 const r0 = (n) => Math.round(n);
 const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
-const dimsDe = (p) => [p.sx, p.sy, p.sz].sort((a, b) => b - a);
+let cfgDelTutorial = null; // la configuración con la que se arma el tutorial (para saber el espesor de cada placa)
+const dimsDe = (p) => medidasDe(p, cfgDelTutorial);
 
 const solapa = (a, b) =>
   a.x + a.sx > b.x + 0.5 && b.x + b.sx > a.x + 0.5 && a.y + a.sy > b.y + 0.5 && b.y + b.sy > a.y + 0.5 && a.z + a.sz > b.z + 0.5 && b.z + b.sz > a.z + 0.5;
@@ -421,7 +423,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     hacer: [
       (() => {
         const b = por(/^Base$/)[0];
-        return `La base es una sola plancha de ${b ? `${r0(b.sx)} x ${r0(b.sz)} mm` : 'costado a costado'}: apoyala sobre dos caballetes. ${b && b.silueta ? 'Lleva un escalón en el lado del frente (mirá el plano de la pieza): cortalo antes de armar. ' : ''}Con la base boca abajo, pegá y atornillá los seis apoyos: tres tiras en el tramo del compartimento eléctrico y tres en el de la cocina y el agua (adelante, al medio y atrás, a ras de los bordes; tornillos 3,5x30 desde arriba, uno cada 150 mm). La base queda ${L.yBase} mm sobre el piso y sin esto se pandea con la batería y los bidones.`;
+        return `La base es una sola plancha de ${b ? `${r0(b.sx)} x ${r0(b.sz)} mm` : 'costado a costado'}: apoyala sobre dos caballetes. ${b && b.silueta ? 'Lleva un escalón en el lado del frente (mirá el plano de la pieza): cortalo antes de armar. ' : ''}Con la base boca abajo, pegá y atornillá las seis vigas de 47 x 10 mm, acostadas: tres en el tramo del compartimento eléctrico y tres en el de la cocina y el agua (adelante, al medio y atrás, a ras de los bordes; tornillos 3,5x20 desde la cara de arriba de la base, uno cada 150 mm). La base queda ${L.yBase} mm sobre el piso y sin las vigas se pandea con la batería y los bidones.`;
       })(),
       (() => {
         const c = por(/^Costado izquierdo$/)[0];
@@ -483,7 +485,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       },
     ],
     ojo: [
-      'La altura es desde el piso de la van, no desde la base del mueble (la base queda a 35 mm del piso con su apoyo): afuera, medila desde abajo del apoyo de la base.',
+      `La altura es desde el piso de la van, no desde la base del mueble (la cara de arriba de la base queda a ${L.yBase + t} mm del piso, sobre las vigas): afuera, medila desde abajo de las vigas.`,
       'Con 12 mm la cara de arriba de cada estante queda donde estaría con 15 y la de abajo sube 3 mm. Aguantan unos 20 kg repartidos (cuenta rápida: flecha de 1 mm); si en alguno vas a guardar algo más pesado, hacelo de 15 mm.',
       'El estante del anafe carga el anafe (unos 3 kg) y la olla que apoyes encima: está bien de 12 mm, pero ese poné los 4 soportes y probalo con la olla llena antes de confiar.',
     ],
@@ -1277,6 +1279,7 @@ function tornillosPorPaso(pasos, data, grupo) {
 }
 
 export function armarTutorial(data, plan, cfg, e3) {
+  cfgDelTutorial = cfg;
   const cortes = indiceCortes(plan, cfg);
   const muebles = [trasero(data, plan, cfg, e3, cortes), cama(data, plan, cfg, e3, cortes), derecho(data, plan, cfg, e3, cortes)];
   for (const m of muebles) tornillosPorPaso(m.pasos, data, m.grupo);

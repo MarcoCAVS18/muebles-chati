@@ -91,6 +91,7 @@ export default {
     fondo: 'Plywood {{mm}} mm',
     l30x30: 'List 30x30 mm',
     l45x45: 'List 45x45 mm',
+    l47x10: 'Regel 47x10 mm',
   },
   roles: {
     frente: 'Fronter och dörrar',

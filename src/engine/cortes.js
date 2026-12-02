@@ -2,6 +2,7 @@
 import { optimizarPlacas, optimizarListones } from './packer.js';
 import { resumenFijaciones } from './fijaciones.js';
 import { NOMBRE_BOTON } from './contexto.js';
+import { medidasDe } from './medidas.js';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -21,7 +22,7 @@ export function listaDeCortes(partes, cfg) {
         largo: r1(dims[0]),
       });
     } else {
-      const dims = [p.sx, p.sy, p.sz].sort((a, b) => b - a);
+      const dims = medidasDe(p, cfg);
       const t = dims[2];
       const esperado = cfg.materiales[p.mat].t;
       if (Math.abs(t - esperado) > 0.6) {

@@ -48,6 +48,8 @@ export const CONFIG_INICIAL = {
   listones: {
     l45x45: { nombre: 'Listón 45x45 mm', a: 45, b: 45, largo: 2400, densidad: 500 },
     l30x30: { nombre: 'Listón 30x30 mm', a: 30, b: 30, largo: 2400, densidad: 500 },
+    // Vigas del piso del mueble trasero (los apoyos bajo la base): van acostadas, 47 de ancho y 10 de alto. El largo de la barra es una suposición
+    l47x10: { nombre: 'Viga 47x10 mm', a: 47, b: 10, largo: 2400, densidad: 500 },
   },
 
   corte: { kerf: 3, recorte: 5, rotar: false },
@@ -60,7 +62,7 @@ export const CONFIG_INICIAL = {
     profundidad: 500, // cocina y agua (el fregadero mide 400 mm de fondo)
     profundidadL: 500, // sección izquierda: llega hasta la cabecera de la cama. MEDIDO por Marco con la cama ya colocada: 50 cm (antes 57)
     alto: 850,
-    zocalo: 20,
+    zocalo: 10, // lo que levantan del piso las vigas del piso (47 x 10 acostadas): la base queda a 10 mm
     // Interiores de 620 (eléctrica con la heladera arriba), 330 (cocina) y 550 (agua con los bidones girados): suman 1500
     divisor1: 635, // fin de la sección eléctrica
     divisor2: 980, // fin de la cocina

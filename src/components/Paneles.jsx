@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { nombreGrupo, nombreMaterial } from '../i18n/util.js';
 import { traductor } from '../i18n/electrico.js';
 import { pasosDeCorte } from '../engine/packer.js';
+import { medidasDe } from '../engine/medidas.js';
 import { useDobleToque, TACTIL } from '../util/pantalla.js';
 
 const n0 = (v) => Math.round(v);
@@ -27,7 +28,7 @@ export function Despiece({ data, cfg, seleccion, setSeleccion, enfocar }) {
   const exportar = () => {
     const filas = [[t('paneles.id'), t('paneles.mueble'), t('paneles.pieza'), t('paneles.material'), t('paneles.largo'), t('paneles.ancho'), t('paneles.espesor')]];
     for (const p of data.partes) {
-      const d = [p.sx, p.sy, p.sz].sort((a, b) => b - a);
+      const d = medidasDe(p, cfg);
       filas.push([p.id, nombreGrupo(t, p.grupo), p.nombre, nombreMaterial(t, cfg, p.mat), n0(d[0]), n0(d[1]), n0(d[2])]);
     }
     descargar('despiece.csv', csv(filas));
@@ -49,7 +50,7 @@ export function Despiece({ data, cfg, seleccion, setSeleccion, enfocar }) {
         </thead>
         <tbody>
           {data.partes.map((p) => {
-            const d = [p.sx, p.sy, p.sz].sort((a, b) => b - a);
+            const d = medidasDe(p, cfg);
             const mat = nombreMaterial(t, cfg, p.mat);
             return (
               <tr key={p.id} id={`fila-${p.id}`} className={seleccion === p.id ? 'sel' : ''} onClick={(e) => (esDoble(p.id, e.timeStamp) ? enfocar(p.id) : setSeleccion(p.id))}>

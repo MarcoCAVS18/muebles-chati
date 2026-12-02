@@ -173,8 +173,8 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   dos costados y los dos divisores (el divisor 1 es la pared derecha del compartimento eléctrico). Se arma entera afuera (estantes, marcos,
   cajones y puertas) y entra de costado por la puerta corrediza, sin lugar para girarla adentro: si al medir no pasa, se arma adentro de la
   van. Después va la tapa, de un solo tablero de pared a pared (TRA-13, 1560 x 500 mm, sin escalón: la sección eléctrica tiene la misma
-  profundidad que las otras; si se vuelve a poner una L más profunda, la base lleva el mismo escalón que la tapa), que lo une por arriba. La base queda 20 mm sobre el
-  piso y apoya en 6 tiras de canto (adelante, al medio y atrás, tres bajo el eléctrico y tres bajo la cocina y el agua). Los fondos, los pisos, los laterales, las traseras
+  profundidad que las otras; si se vuelve a poner una L más profunda, la base lleva el mismo escalón que la tapa), que lo une por arriba. La base queda 10 mm sobre el
+  piso y apoya en 6 vigas de 47 x 10 mm acostadas (`listones.l47x10`; adelante, al medio y atrás, tres bajo el eléctrico y tres bajo la cocina y el agua). Los fondos, los pisos, los laterales, las traseras
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
   (el que cierra el eléctrico, el del anafe y el de los bidones, con la cara de arriba a la altura de siempre); solo el estante de la
   heladera, que carga peso, queda de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.

@@ -91,6 +91,7 @@ export default {
     fondo: 'Plywood {{mm}} mm',
     l30x30: 'Batten 30x30 mm',
     l45x45: 'Batten 45x45 mm',
+    l47x10: 'Beam 47x10 mm',
   },
   roles: {
     frente: 'Fronts and doors',

@@ -1,6 +1,8 @@
 // Modo pieza: contorno de cada madera, descripción de sus cortes, posición de la cámara y líneas de cota.
 // Todo en milímetros y en las coordenadas de la van (x ancho, y alto, z largo). El 3D lo pasa a metros y espeja x.
 
+import { medidasDe } from './medidas.js';
+
 const PI = Math.PI;
 const E = [
   [1, 0, 0],
@@ -206,7 +208,7 @@ export function gruposDeHuecos(c) {
 
 // ---------- Descripción de los cortes ----------
 export function describirPieza(p, cfg) {
-  const d = [p.sx, p.sy, p.sz].sort((a, b) => b - a);
+  const d = medidasDe(p, cfg);
   const mat = p.tipo === 'liston' ? cfg.listones[p.mat] : cfg.materiales[p.mat];
   const c = contorno(p);
   const lineas = [];

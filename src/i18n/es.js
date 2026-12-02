@@ -91,6 +91,7 @@ export default {
     fondo: 'Contrachapado {{mm}} mm',
     l30x30: 'Listón 30x30 mm',
     l45x45: 'Listón 45x45 mm',
+    l47x10: 'Viga 47x10 mm',
   },
   roles: {
     frente: 'Frentes y puertas',

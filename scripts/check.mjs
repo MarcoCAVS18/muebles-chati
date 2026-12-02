@@ -682,6 +682,7 @@ function L_E() {
   exigir(cfgI.trasero.fondoInclinado || fondos.every((p) => Math.abs(p.z + p.sz - L.zB) < 0.5), 'el fondo debería apoyar contra el mamparo');
   const apoyos = tra.filter((p) => /^Apoyo bajo la base/.test(p.nombre));
   exigir(apoyos.length === 6 && apoyos.every((p) => p.y === 0 && Math.abs(p.sy - L.yBase) < 0.5), 'deberían ser 6 apoyos que llenan el hueco entre el piso y la base');
+  exigir(apoyos.every((p) => p.mat === 'l47x10' && Math.abs(p.sz - 47) < 0.01 && Math.abs(p.sy - 10) < 0.01), 'las vigas del piso son de 47 x 10 mm, acostadas');
   const delanteras = tra.filter((p) => / - delantera$/.test(p.nombre));
   exigir(delanteras.length === 2, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
   for (const d of delanteras) {
@@ -754,7 +755,7 @@ function L_E() {
   exigir(ESTADOS.tenemos.color !== ESTADOS.falta.color, 'los dos colores de la madera deberían ser distintos');
   exigir(!Object.values(ROLES).some((r) => r.color === ESTADOS.tenemos.color || r.color === ESTADOS.falta.color), 'los colores de tenemos y falta no deberían repetir los de los roles');
   const set = new Set(TENEMOS_INICIAL);
-  exigir(data.partes.filter((p) => p.tipo === 'liston' && !/^(Riel del pie|Riel de la cabecera|Listón de piso|Viga del medio|Poste)/.test(p.nombre)).every((p) => set.has(p.id)), 'todos los listones están cortados: deberían figurar como que ya los tenemos');
+  exigir(data.partes.filter((p) => p.tipo === 'liston' && !/^(Riel del pie|Riel de la cabecera|Listón de piso|Viga del medio|Poste|Apoyo bajo la base)/.test(p.nombre)).every((p) => set.has(p.id)), 'todos los listones están cortados: deberían figurar como que ya los tenemos');
   exigir(data.partes.filter((p) => p.grupo === 'Cama' && /^CAM-(0\d|[12]\d|3[0-2])$/.test(p.id)).every((p) => estadoDe(p, set) === 'tenemos'), 'las maderas de la lista deberían figurar como que ya las tenemos');
   exigir(data.partes.filter((p) => p.grupo !== 'Cama').every((p) => estadoDe(p, set) === 'falta'), 'las maderas de los otros muebles deberían figurar como que faltan');
   exigir(estadoDe(data.partes.find((p) => p.id === 'CAM-33'), set) === 'falta', 'CAM-33 (la madera de 5 mm sobre el pasarruedas) debería figurar como que falta');

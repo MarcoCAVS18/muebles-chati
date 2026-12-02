@@ -370,21 +370,34 @@ export function trasero(ctx, G) {
     fino: true,
   });
 
-  // Apoyos bajo las bases: la base queda a yBase del piso, y sin apoyo se pandea con la carga de los bidones y la batería.
-  // Son tiras de canto (de recorte de la hoja de 15 mm) en el sentido del ancho: adelante, al medio y atrás. Cruzan los
+  // Apoyos bajo la base: la base queda a yBase del piso, y sin apoyo se pandea con la carga de los bidones y la batería.
+  // Son vigas acostadas (47 de ancho y 10 de alto) en el sentido del ancho del mueble: adelante, al medio y atrás. Cruzan los
   // listones del piso, que van a lo largo de la van, y ahí se atornillan.
+  const viga = cfg.listones.l47x10;
+  if (Math.abs(yBase - viga.b) > 0.5) {
+    ctx.aviso(`Las vigas del piso miden ${viga.b} mm de grosor y el zócalo está en ${yBase} mm: la base no apoya justo en ellas.`);
+  }
   const apoyos = (sufijo, x, sx, zIni) => {
-    const zAtras = zFinHasta(yBase) - t;
+    const zAtras = zFinHasta(yBase) - viga.a;
     for (const [lugar, z] of [
       ['adelante', zIni],
       ['al medio', (zIni + zAtras) / 2],
       ['atrás', zAtras],
     ]) {
-      P(`Apoyo bajo la base, ${lugar} (${sufijo})`, x, 0, z, sx, yBase, t);
+      ctx.parte({ grupo: G, nombre: `Apoyo bajo la base, ${lugar} (${sufijo})`, tipo: 'liston', mat: 'l47x10', x, y: 0, z, sx, sy: yBase, sz: viga.a });
     }
   };
   apoyos('eléctrico', t, d1, E.zIn);
   apoyos('cocina y agua', d1 + t, x1 - t - (d1 + t), zIn);
+  {
+    // Cola en toda la cara de las vigas y un tornillo cada 150 mm desde arriba de la base (6 vigas).
+    const largoVigas = 3 * (d1 + (x1 - t - (d1 + t)));
+    ctx.unir(G, 'cola', largoVigas, 'Vigas del piso pegadas bajo la base');
+    ctx.unir(G, 'directo', largoVigas, 'Tornillos desde la cara de arriba de la base a cada viga, uno cada 150 mm', {
+      herraje: 'Tornillo aglomerado 3,5x20 mm',
+      cantidad: 3 * (Math.ceil(d1 / 150) + Math.ceil((x1 - t - (d1 + t)) / 150)),
+    });
+  }
   // Panel delantero de cada cajón (12 mm): la caja arranca detrás de él (zIn + 12) justamente para que entre este panel.
   // Va delante de los laterales, ancho completo; el frente (que cierra a ras del marco) se atornilla a él desde adentro.
   const delantera = (nombre, x, y, ancho, alto) => P(`${nombre} - delantera`, x, y, zIn, ancho, alto, tb, 'medio');
