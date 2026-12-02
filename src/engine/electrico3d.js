@@ -632,7 +632,6 @@ export function electrico3d(cfg) {
   const bl = W.bidones[0]; // bidón de agua limpia, atrás y cerca de la bomba
   const cuello = [bl.x + bl.sx - 30, bl.y + bl.sy, bl.z + bl.sz / 2]; // boca del bidón, del lado de la pared derecha
   const xBombaC = W.xBomba + W.bomba.sx / 2; // centro de la bomba
-  const xCanillaC = W.xCanilla + 15; // centro de la canilla
   const zB = zb;
   const mangueras = [
     {
@@ -660,13 +659,12 @@ export function electrico3d(cfg) {
       puntos: [
         [xBombaC, W.bomba.y + W.bomba.sy + 1, zF + 380],
         [xBombaC, 600, zF + 380],
-        [W.xCanilla - 12, 600, zF + 380],
-        [W.xCanilla - 12, yTapa - 5, zF + 380],
-        [xCanillaC, yTapa - 5, zF + 380],
-        [xCanillaC, yTapa - 5, W.zCanilla + 15],
-        [xCanillaC, cfg.trasero.alto + 1, W.zCanilla + 15],
+        [W.xFregadero + cfg.equipos.fregadero.x + 12, 600, zF + 380],
+        [W.xFregadero + cfg.equipos.fregadero.x + 12, yTapa - 30, zF + 380],
+        [W.xFregadero + cfg.equipos.fregadero.x + 12, yTapa - 30, W.zCanilla + 15],
+        [W.xFregadero + cfg.equipos.fregadero.x + 1, yTapa - 30, W.zCanilla + 15], // se conecta a la canilla integrada por debajo del borde del fregadero
       ],
-      nota: 'Sube por al lado del fregadero y atraviesa la tapa por un agujero junto a la canilla.',
+      nota: 'Sube por al lado del fregadero (por el lado de la bomba) y se conecta por debajo del borde a la canilla integrada del fregadero.',
     },
   ];
 

@@ -576,13 +576,13 @@ export function trasero(ctx, G) {
     id: 'canilla',
     nombre: 'Canilla',
     x: W.xCanilla,
-    y: tr.alto,
-    z: W.zCanilla, // contra la tabla de respaldo (15 mm delante de ella), sin pasar el fondo del mueble
+    y: tr.alto + 3, // arriba del borde del fregadero (que asoma 3 mm sobre la tapa)
+    z: W.zCanilla,
     sx: 30,
     sy: 100,
     sz: 30,
     color: '#cfd8dc',
-    nota: 'Sobre la tapa, al lado del fregadero',
+    nota: 'Integrada al fregadero: va sobre su borde, atrás a la derecha (no lleva lugar aparte en la tapa)',
   });
 
   // Heladera (izquierda, arriba del eléctrico): de tapa arriba. Su alto completo (tapa y panel táctil incluidos) es el de la medida; asoma

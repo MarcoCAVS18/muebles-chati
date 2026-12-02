@@ -235,15 +235,12 @@ export function disposicionTrasero(cfg) {
   // Bajo el fregadero ya no hay cajón (se sacó): queda el espacio para los tubos de PVC y la bomba, con una puerta de servicio en el frente
   W.yPuertaFregadero = W.yEstante + t + 3; // arriba del estante de los bidones, donde quedan la bomba y los tubos
   W.yPuertaFregaderoFin = yTapa - 40; // deja un travesaño de 40 mm bajo la tapa
-  // El fregadero y la canilla se acomodan desde el borde izquierdo de la sección de agua
+  // El fregadero se acomoda desde el borde izquierdo de la sección de agua
   W.xFregadero = sec.W.x0 + 25;
-  W.xCanilla = W.xFregadero + eq.fregadero.x + 30;
-  // La canilla (30 mm de fondo) va contra la tabla de respaldo, pero no más atrás que el fondo del mueble: así la manguera no tiene que
-  // cruzar la madera del fondo, que arriba queda más adelante que la tapa
-  const zCanillaTabla = (tr.respaldoAlto ?? 0) > 0 ? zB - (tr.respaldoAire ?? 10) - t - 15 - 30 : zB - 45;
-  const zTopeFondo = Math.floor(tr.fondoInclinado ? planoFondo(cfg).zFrente(yTapa) : zFondo);
-  W.zCanilla = Math.min(zCanillaTabla, zTopeFondo - 15 - 30);
-  // La bomba va sobre el estante de los bidones, a la derecha del fregadero (bajo la canilla), de costado: 90 mm de ancho y 164 de largo.
+  // El fregadero trae la canilla integrada: va sobre su borde, atrás a la derecha, y no ocupa lugar aparte en la tapa. Mide 30 x 30 mm de planta.
+  W.xCanilla = W.xFregadero + eq.fregadero.x - 70;
+  W.zCanilla = zF + 20 + eq.fregadero.z - 50; // el fregadero empieza a z = zF + 20
+  // La bomba va sobre el estante de los bidones, a la derecha del fregadero, de costado: 90 mm de ancho y 164 de largo.
   // Bajo el fregadero no entra: entre el estante y el fondo de la cubeta quedan unos 70 mm y la bomba mide 80 de alto
   W.xBomba = sec.W.x1 - 10 - 90;
   W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 100, sx: 90, sy: 80, sz: 164 };

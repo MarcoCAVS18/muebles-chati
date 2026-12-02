@@ -218,8 +218,8 @@ export const ELEMENTOS = {
     busqueda: 'instalar fregadero y grifo camper',
   },
   canilla: {
-    descripcion: 'Canilla del fregadero, alimentada por la bomba de agua.',
-    ubicacion: 'Sobre la tapa, al lado del fregadero.',
+    descripcion: 'Canilla integrada al fregadero (viene con él), alimentada por la bomba de agua.',
+    ubicacion: 'Sobre el borde del fregadero, atrás a la derecha: no lleva lugar aparte en la tapa.',
     consejos: ['Manguera de grado alimenticio con abrazaderas.'],
     busqueda: 'instalar grifo fregadero camper',
   },

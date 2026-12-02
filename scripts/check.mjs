@@ -206,7 +206,7 @@ for (const e of interiores) {
 }
 // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (no detrás de la heladera), pegada a la tapa y sin tocar los asientos
 if (!(cfgI.trasero.respaldoAlto > 0)) {
-  // Con alto 0 no hay tabla ni vinilo, y la canilla vuelve al fondo de la tapa
+  // Con alto 0 no hay tabla ni vinilo
   exigir(!tra.some((q) => /^Tabla de respaldo/.test(q.nombre)) && !data.decos.some((d) => /^Vinilo de mosaico/.test(d.nombre)), 'con respaldoAlto en 0 no debería haber tabla de respaldo ni vinilo');
 } else {
   const rs = tra.find((q) => /^Tabla de respaldo/.test(q.nombre));
@@ -236,9 +236,11 @@ if (!(cfgI.trasero.respaldoAlto > 0)) {
     }
     exigir(cfgI.van.largo + sup - (rs.z + rs.sz) >= aireR - 1e-6, `la tabla de respaldo toca los asientos a ${y} mm de altura`);
   }
-  // La canilla no choca con la tabla
+  // La canilla integrada va sobre el borde del fregadero (dentro de su planta) y no choca con la tabla
   const cn = data.equipos.find((q) => q.id === 'canilla');
+  const fg = data.equipos.find((q) => q.id === 'fregadero');
   exigir(cn.z + cn.sz <= rs.z, 'la canilla debería quedar delante de la tabla de respaldo');
+  exigir(cn.x >= fg.x && cn.x + cn.sx <= fg.x + fg.sx && cn.z >= fg.z && cn.z + cn.sz <= fg.z + fg.sz, 'la canilla integrada debería quedar sobre el borde del fregadero, dentro de su planta');
   // El vinilo cubre toda la cara de adelante
   const vin = data.decos.find((d) => /^Vinilo de mosaico/.test(d.nombre));
   exigir(vin && vin.x === rs.x && vin.sx === rs.sx && vin.sy === rs.sy && vin.z < rs.z, 'el vinilo debería cubrir la cara de adelante de la tabla de respaldo');
