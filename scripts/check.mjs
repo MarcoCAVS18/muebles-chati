@@ -262,10 +262,16 @@ const eqE = (id) => e3.equipos.find((q) => q.id === id) || data.equipos.find((q)
 const centroX = (id) => eqE(id).x + eqE(id).sx / 2;
 const xDiv1 = cfgI.trasero.divisor1;
 const xDiv2 = cfgI.trasero.divisor2;
-for (const id of ['bateria', 'inversor', 'dcdc', 'fusibles', 'fusiblePrincipal']) {
-  const e = eqE(id);
-  exigir(e && e.x + e.sx <= xDiv1, `${id} debería estar en la sección eléctrica (izquierda)`);
-  exigir(e && freg_dist(e) >= 400, `${id} debería quedar lejos del fregadero`);
+{
+  // La batería queda sola en la sección de la izquierda; el inversor, el DC-DC, la caja de fusibles y el fusible ANL van en la bahía de abajo del cajón (sección de la cocina), cerrada por el divisor de la derecha
+  const b0 = eqE('bateria');
+  exigir(b0 && b0.x + b0.sx <= xDiv1, 'la batería debería estar sola en la sección eléctrica (izquierda)');
+  exigir(b0 && freg_dist(b0) >= 400, 'la batería debería quedar lejos del fregadero');
+  for (const id of ['inversor', 'dcdc', 'fusibles', 'fusiblePrincipal']) {
+    const e = eqE(id);
+    exigir(e && e.x >= xDiv1 && e.x + e.sx <= xDiv2, `${id} debería estar en la bahía de cables (abajo de la cocina), entre los dos divisores`);
+    exigir(e && freg_dist(e) >= 40, `${id} debería quedar separado del fregadero por el divisor del agua`);
+  }
 }
 exigir(centroX('nevera') < xDiv1, 'la heladera debería estar en la sección eléctrica (arriba de la batería)');
 for (const id of ['anafe', 'cartucho', 'cartucho2']) {
@@ -276,26 +282,44 @@ for (const id of ['fregadero', 'bidon1', 'bidon2', 'bomba', 'canilla']) {
 }
 const bat = eqE('bateria');
 exigir(bat.sx === 295 && bat.sy === 278 && bat.sz === 200, 'la batería debería medir 295 x 278 x 200 mm (ancho, alto, profundidad)');
-// El compartimento eléctrico sigue por debajo del cajón de cubiertos: el divisor 1 lleva una ventana y queda de marco
+// La bahía de cables va por debajo del cajón de cubiertos: el divisor 1 la separa de la batería y solo lleva dos huecos chicos (ranura y pasacables)
 {
   const Lc = disposicionTrasero(CONFIG_INICIAL);
-  const vd = Lc.E.ventanaDivisor;
   const div1 = data.partes.find((p) => p.nombre === 'Divisor eléctrico y cocina');
-  const hv = div1 && (div1.huecos || []).find((h) => h.tipo === 'ventana');
-  exigir(!!hv, 'el divisor eléctrico y cocina debería llevar una ventana');
-  if (hv) {
-    exigir(hv.a0 >= 10 && hv.b0 >= 30, 'la ventana del divisor debería dejar marco abajo y adelante (al menos 10 y 30 mm)');
-    exigir(div1.y + hv.a1 <= Lc.E.yEstante - 15, 'la ventana del divisor debería terminar al menos 15 mm abajo del estante del compartimento eléctrico');
-    // fondo que le queda al divisor a la altura del borde de arriba de la ventana (el borde de atrás es inclinado)
-    const fondoAhi = div1.silueta.uAr + (div1.silueta.uAb - div1.silueta.uAr) * (1 - hv.a1 / div1.sy);
-    exigir(hv.b1 <= fondoAhi - 30, `la ventana del divisor debería dejar 30 mm hasta el fondo inclinado a su altura (b1 ${hv.b1}, fondo ${fondoAhi.toFixed(0)})`);
+  const hvs = div1 ? (div1.huecos || []).filter((h) => h.tipo === 'ventana') : [];
+  exigir(hvs.length === 2, 'el divisor eléctrico y cocina debería llevar solo dos huecos: la ranura de los cables de la batería y el pasacables entre estantes');
+  if (hvs.length === 2) {
+    const [hr, hp] = hvs;
+    const bt = Lc.E.bateria;
+    // Ranura: deja pasar los cables de los dos bornes (que salen de costado, hacia el divisor) con margen abajo y adelante
+    exigir(hr.a0 >= 10 && hr.b0 >= 30, 'la ranura del divisor debería dejar marco abajo y adelante (al menos 10 y 30 mm)');
+    exigir(div1.y + hr.a0 <= Lc.E.borne.y && div1.y + hr.a1 >= Lc.E.borne.y, 'la ranura del divisor debería quedar a la altura de los bornes');
+    exigir(div1.z + hr.b0 <= Lc.E.borne.z && div1.z + hr.b1 >= Lc.E.borneNegativo.z, 'la ranura del divisor debería abarcar los dos bornes (positivo y negativo)');
+    const fondoAhi = div1.silueta.uAr + (div1.silueta.uAb - div1.silueta.uAr) * (1 - hr.a1 / div1.sy);
+    exigir(hr.b1 <= fondoAhi - 30, `la ranura del divisor debería dejar 30 mm hasta el fondo inclinado a su altura (b1 ${hr.b1}, fondo ${fondoAhi.toFixed(0)})`);
+    // Pasacables: entre el estante de la batería y el de la heladera, adelante, por donde suben los cables del tablero
+    exigir(div1.y + hp.a0 >= Lc.E.yEstante + 15 && div1.y + hp.a1 <= Lc.E.yEstanteNevera, 'el pasacables del divisor debería quedar entre los dos estantes del compartimento eléctrico');
+    exigir(hp.b0 >= 10 && hp.b1 <= 120, 'el pasacables del divisor debería quedar adelante, cerca del tablero');
+    exigir(hr.a1 < hp.a0, 'la ranura y el pasacables del divisor no deberían tocarse');
   }
   exigir(Lc.E.bajoK && Lc.E.bajoK.x0 === Lc.sec.K.x0 && Lc.E.bajoK.x1 === Lc.sec.K.x1 && Lc.E.bajoK.y1 === Lc.K.cajon.y0, 'el hueco de abajo de la cocina debería ser parte del compartimento eléctrico y llegar hasta el cajón de cubiertos');
-  const equiposE = ['inversor', 'dcdc', 'bateria', 'cb1', 'cb2', 'cb3', 'fusibles', 'anl', 'termostato', 'aislante', 'calefactor'];
-  for (const k of equiposE) {
+  // La batería queda sola a la izquierda, con los bornes de costado (los dos del lado que mira al divisor) y aire para los terminales
+  for (const k of ['bateria', 'aislante', 'calefactor']) {
     const q = Lc.E[k];
-    exigir(q && q.x + q.sx <= Lc.sec.E.x1, `${k} debería quedar dentro de la parte izquierda del compartimento eléctrico (sin pisar el marco del divisor)`);
+    exigir(q && q.x >= Lc.sec.E.x0 && q.x + q.sx <= Lc.sec.E.x1, `${k} debería quedar dentro de la parte izquierda del compartimento eléctrico`);
   }
+  const bt = Lc.E.bateria;
+  exigir(Lc.sec.E.x1 - (bt.x + bt.sx) >= 55, 'la batería debería dejar al menos 55 mm de aire entre su cara de bornes y el divisor');
+  for (const [k, p] of [['positivo', Lc.E.borne], ['negativo', Lc.E.borneNegativo]]) {
+    exigir(Math.abs(p.x - (bt.x + bt.sx)) < 1 && p.y > bt.y && p.y < bt.y + bt.sy && p.z > bt.z && p.z < bt.z + bt.sz, `el borne ${k} debería estar en la cara de costado de la batería que mira al divisor`);
+  }
+  // Todo lo demás (equipos y cables) va en la bahía bajo el cajón: dentro del ancho de la cocina y por debajo de su techo
+  for (const k of ['inversor', 'dcdc', 'cb1', 'cb2', 'cb3', 'fusibles', 'anl']) {
+    const q = Lc.E[k];
+    exigir(q && q.x >= Lc.E.bajoK.x0 && q.x + q.sx <= Lc.E.bajoK.x1 && q.y >= Lc.E.bajoK.y0 && q.y + q.sy <= Lc.E.bajoK.y1 - 10, `${k} debería quedar dentro de la bahía de cables, bajo el cajón de cubiertos`);
+  }
+  const ter = Lc.E.termostato;
+  exigir(Math.abs(ter.x + ter.sx - Lc.sec.E.x1) < 0.5 && ter.y + ter.sy <= div1.y + hvs[0].a0 + 0.5, 'el termostato debería ir fijo sobre el divisor, justo bajo la ranura');
 }
 exigir(bat.y + bat.sy < cfgI.cama.plataforma - 20, 'la batería debería quedar bajo el plano de la cama');
 function freg_dist(e) {
@@ -656,7 +680,7 @@ exigir(describirPieza(sinContorno, CONFIG_INICIAL).lineas[0].tipo === 'recto', '
   const fusp = eqE('fusiblePrincipal');
   exigir(cb1 && cb2 && cb3 && !solapan(cb1, cb2) && !solapan(cb2, cb3) && !solapan(cb1, cb3), 'faltan los tres disyuntores de 150 A o se pisan');
   exigir(!solapan(cb3, termo) && !solapan(cb2, termo) && !solapan(cb3, fusp), 'el disyuntor 3 no debería pisar el termostato ni el fusible ANL');
-  exigir(cb1.y < 60 && cb2.y < 60 && cb3.y < 60 && cb1.x + cb1.sx <= xDiv1 && cb2.x + cb2.sx <= xDiv1 && cb3.x + cb3.sx <= xDiv1, 'los disyuntores deberían ir al piso de la sección eléctrica');
+  exigir(cb1.y < 60 && cb2.y < 60 && cb3.y < 60 && cb1.x >= xDiv1 && cb2.x >= xDiv1 && cb3.x >= xDiv1 && cb1.x + cb1.sx <= xDiv2 && cb2.x + cb2.sx <= xDiv2 && cb3.x + cb3.sx <= xDiv2, 'los disyuntores deberían ir al piso de la bahía de cables');
   const unen = (id, a, b) => {
     const c = e3.cables.find((q) => q.id === id);
     return c && c.desde === a && c.hasta === b;
@@ -679,24 +703,24 @@ exigir(describirPieza(sinContorno, CONFIG_INICIAL).lineas[0].tipo === 'recto', '
   exigir(Math.abs(cal.y - (ais.y + ais.sy)) < 0.5 && Math.abs(bat.y - (cal.y + cal.sy)) < 0.5, 'la batería debería apoyar sobre la almohadilla y esta sobre el aislante');
   exigir(cal.x >= bat.x && cal.x + cal.sx <= bat.x + bat.sx && cal.z >= bat.z && cal.z + cal.sz <= bat.z + bat.sz, 'la almohadilla debería quedar bajo la batería');
   exigir(ais.x <= bat.x && ais.x + ais.sx >= bat.x + bat.sx && ais.z <= bat.z && ais.z + ais.sz >= bat.z + bat.sz, 'el aislante debería cubrir toda la cara de abajo de la batería');
-  exigir(ais.y < 60 && ter.y < 60, 'el aislante y el termostato deberían ir al piso');
+  exigir(ais.y < 60, 'el aislante debería ir al piso');
   const sonda = e3.cables.find((c) => c.id === 'c_termo_sonda');
   exigir(sonda && sonda.tipo === 'senal' && sonda.hasta === 'bateria', 'la sonda del termostato debería llegar a la batería');
   const pSonda = sonda.puntos[sonda.puntos.length - 1];
-  exigir(Math.abs(pSonda[2] - bat.z) <= 2 && pSonda[0] > bat.x && pSonda[0] < bat.x + bat.sx, 'la sonda debería tocar la cara de la batería que mira al frente');
+  exigir(Math.abs(pSonda[0] - (bat.x + bat.sx)) <= 2 && pSonda[1] > bat.y && pSonda[1] < bat.y + bat.sy && pSonda[2] > bat.z && pSonda[2] < bat.z + bat.sz, 'la sonda debería tocar la cara de costado de la batería que mira al divisor');
   exigir(unen('c_caja_calef', 'fusibles', 'termostato') && unen('c_termo_calef', 'termostato', 'calefactor'), 'el calefactor debería salir de la caja de fusibles por el termostato');
   exigir(compras.some((r) => /Fusible 5 A/.test(r.item)), 'falta el fusible de 5 A del calefactor en la lista de compras');
   exigir(compras.some((r) => /Disyuntor 150 A \(batería a inversor/.test(r.item)) && compras.some((r) => /Almohadilla calefactora/.test(r.item) && /Falta comprar/.test(r.nota)), 'los tres disyuntores de 150 A deberían figurar en la lista y la almohadilla como pendiente de compra');
   exigir(tramoDe('c_caja_calef').fusible === 5 && tramoDe('c_termo_calef').sinFusible, 'el calefactor debería llevar un solo fusible de 5 A');
   exigir(ele.filas.some((f) => f.id === 'calefBateria') && ele.caminos.some((c) => /calefactor/.test(c.nombre)), 'faltan el consumo y el camino del calefactor');
   // Los bornes de la batería tienen que quedar bajo el estante con lugar para el cable
-  exigir(L_E().yEstante - (bat.y + bat.sy) >= 55, 'la batería quedó demasiado cerca del estante para los cables de los bornes');
+  exigir(L_E().yEstante - (bat.y + bat.sy) >= 55, 'la batería debería dejar aire entre su tapa y el estante');
 }
 function L_E() {
   return disposicionTrasero(cfgI).E;
 }
 
-// ---- Sección eléctrica de 500 mm: los equipos entran sin pisarse, la batería respeta los 70 mm hasta el fondo y la heladera entra ----
+// ---- Sección eléctrica de 500 mm: los equipos entran sin pisarse, la batería queda a 20 mm del fondo y la heladera entra ----
 {
   const E = disposicionTrasero(cfgI).E;
   const ids = ['fusibles', 'dcdc', 'inversor', 'cb1', 'cb2', 'cb3', 'termostato', 'aislante', 'calefactor', 'bateria', 'anl'];
@@ -704,10 +728,10 @@ function L_E() {
   for (let i = 0; i < ids.length; i++) {
     for (let j = i + 1; j < ids.length; j++) exigir(!pisa(E[ids[i]], E[ids[j]]), `en la sección eléctrica se pisan ${ids[i]} y ${ids[j]}`);
   }
-  // Con el fondo inclinado la batería se pega al fondo de la altura de su tapa, dejando 70 mm para pasar el cable largo
+  // Con el fondo inclinado la batería se pega al fondo de la altura de su tapa, dejando 20 mm de aire (el cable largo ya no pasa por ahí: va en la bahía)
   const bt = E.bateria;
   const fondoBat = planoFondo(cfgI).zFrente(bt.y + bt.sy);
-  exigir(cfgI.trasero.fondoInclinado && fondoBat - (bt.z + bt.sz) >= 70 - 0.5, `la batería debería quedar a 70 mm del fondo inclinado: ${Math.round(fondoBat - (bt.z + bt.sz))}`);
+  exigir(cfgI.trasero.fondoInclinado && fondoBat - (bt.z + bt.sz) >= 20 - 0.5, `la batería debería quedar a 20 mm del fondo inclinado: ${Math.round(fondoBat - (bt.z + bt.sz))}`);
   // La heladera girada (585 mm a lo ancho, 335 de fondo) entra en el ancho interior de la sección y antes del fondo
   const nev = cfgI.equipos.nevera;
   exigir(E.zNevera >= 0 && E.zNevera + nev.z <= disposicionTrasero(cfgI).zFondo, 'la heladera debería entrar en la sección eléctrica de 500 mm');
@@ -1016,7 +1040,7 @@ function L_E() {
   }
   // El cable largo atraviesa el fondo por el agujero de 20 mm (no por una muesca) y el pasacables queda en el espesor del fondo
   const agV = agujerosDe(dv, e3v).filter((a) => /^Fondo /.test(a.nombre));
-  exigir(agV.length === 1 && /Agujero de 20 mm/.test(agV[0].que) && /^a 603 mm del lado izquierdo/.test(agV[0].donde), `el cable largo debería atravesar el fondo inclinado por un agujero de 20 mm: ${JSON.stringify(agV)}`);
+  exigir(agV.length === 1 && /Agujero de 20 mm/.test(agV[0].que) && /^a 863 mm del lado izquierdo/.test(agV[0].donde), `el cable largo debería atravesar el fondo inclinado por un agujero de 20 mm: ${JSON.stringify(agV)}`);
   const pasa = e3v.decos.find((d) => d.clave === 'pasacables');
   exigir(pasa && pasa.z >= plano.zFrente(pasa.y + pasa.sy / 2) - 8 && pasa.z + pasa.sz >= plano.zAtras(pasa.y + pasa.sy / 2) - 2, 'el pasacables debería quedar en el espesor del fondo inclinado');
   // El resto del mueble no cambia: mismas piezas de los frentes, tapas y cajones

@@ -429,15 +429,16 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         const c = por(/^Costado izquierdo$/)[0];
         const h = c && (c.huecos || []).find((q) => q.tipo === 'puerta');
         return h
-          ? `El costado izquierdo lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}) para la puerta lateral: calalo ahora, con el costado acostado, antes de armar. Es por donde se entra a la batería y los equipos desde la puerta corrediza de la van.`
+          ? `El costado izquierdo lleva un calado de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}) para la puerta lateral: calalo ahora, con el costado acostado, antes de armar. Es por donde se entra a la batería desde la puerta corrediza de la van.`
           : 'El costado izquierdo lleva el calado de la puerta lateral: calalo antes de armar.';
       })(),
       (() => {
         const dv = por(/^Divisor eléctrico y cocina$/)[0];
-        const h = dv && (dv.huecos || []).find((q) => q.tipo === 'ventana');
-        return h
-          ? `El divisor 1 (${dv.id}) lleva una ventana de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}), a ${r0(h.b0)} mm del frente y a ${r0(h.a0)} mm de su borde de abajo: así el compartimento eléctrico sigue por debajo del cajón de cubiertos hasta el divisor 2 (dos tercios del mueble por abajo). Calala ahora, con el divisor acostado, antes de armar; el divisor queda de marco y sigue sosteniendo el estante de la heladera. El recorte de ${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm es madera de 15 mm: guardalo.`
-          : 'El divisor 1 lleva una ventana grande abajo para que el compartimento eléctrico siga por debajo del cajón de cubiertos: calala antes de armar.';
+        const hs = dv ? (dv.huecos || []).filter((q) => q.tipo === 'ventana') : [];
+        const medida = (h) => `${r0(h.b1 - h.b0)} x ${r0(h.a1 - h.a0)} mm (largo x alto, esquinas R${h.r}), a ${r0(h.b0)} mm del frente y a ${r0(h.a0)} mm de su borde de abajo`;
+        return hs.length === 2
+          ? `El divisor 1 (${dv.id}) separa la batería, que queda sola y limpia, de la bahía de cables que va bajo el cajón de cubiertos: ahí van el inversor, el DC-DC, los disyuntores, la caja de fusibles y todos los cables. Lleva solo dos huecos para que los cables crucen. Ranura de los bornes: ${medida(hs[0])}; por ahí pasan los cables de la batería, que se conecta de costado (los dos bornes salen del lado del divisor), y el del termostato. Pasacables: ${medida(hs[1])}, entre el estante de la batería y el de la heladera; por ahí suben los cables al tablero y a la heladera. Calalos ahora, con el divisor acostado, antes de armar; el recorte es madera de 15 mm: guardalo.`
+          : 'El divisor 1 lleva una ranura para los cables de la batería y un pasacables entre los estantes: calalos antes de armar.';
       })(),
       (() => {
         const c = por(/^Costado derecho$/)[0];
@@ -603,7 +604,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',
       'Botones push: taladrá del diámetro que diga la ficha del botón que compres (el modelo supone 28 mm) y fijalos con su pestillo. Medidas en la tabla.',
-      'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
+      'Dos rejillas de 100 mm en la plancha fija de abajo del cajón de cubiertos, para el inversor y el DC-DC de la bahía de cables, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
       'Para llevar la caja a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
     // Las planchas fijas, los frentes de cajón y las puertas llegan acá en el armado animado: ya están cortados a medida (paso anterior)

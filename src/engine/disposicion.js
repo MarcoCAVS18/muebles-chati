@@ -60,9 +60,12 @@ export function disposicionTrasero(cfg) {
   const fus = eq.fusibles;
   const anl = eq.anl;
 
-  // --- Sección E: eléctrico ---
-  // Todo al piso. Fila del frente (se alcanza por la puerta): fusibles, DC-DC e inversor.
-  // Fila del fondo: la batería (con los bornes arriba) y el fusible principal a su lado.
+  // --- Sección E: la batería sola, y la bahía eléctrica bajo el cajón de cubiertos ---
+  // La batería va sola y limpia en la sección de la izquierda (se ve por la puerta del costado izquierdo). Sus bornes salen por la cara angosta
+  // de la derecha, los dos juntos, y de ahí sus cables pasan por una ranura del divisor 1 a la bahía eléctrica: el hueco que queda bajo el cajón
+  // de cubiertos. En esa bahía van el inversor, el DC-DC, la caja de fusibles, los tres disyuntores y el fusible ANL, con todos sus cables;
+  // los que suben a la heladera, al tablero, al techo y a la bomba salen por un segundo hueco del divisor, entre los dos estantes de la sección
+  // eléctrica. Así el resto del mueble queda sin cables sueltos.
   const zInE = zFL + t; // primera cara interior de la sección E
   const yE = yPiso + 3; // altura de lo que va apoyado en el piso
   const E = {
@@ -81,27 +84,17 @@ export function disposicionTrasero(cfg) {
   E.yEstanteNevera = E.yNevera - t; // estante que la sostiene
   E.zNevera = zInE + 5;
   E.xNevera = t + (d1 - t - fri.x) / 2;
-  // Inversor y DC-DC contra el borde derecho; los fusibles a su izquierda.
-  // Si la sección es profunda el inversor va de largo sobre z (como los demás equipos). Si es angosta, el inversor,
-  // el paso del cable largo y la batería no entran uno detrás de otro: el inversor va atravesado, con el largo sobre x.
-  const fondoE = (tr.fondoInclinado ? planoFondo(cfg).zFrente(yE + inv.y) : zFondo) - zInE; // fondo útil a la altura de lo más alto de la fila
-  E.inversorAtravesado = 15 + inv.z + 70 + bat.z + 60 > fondoE;
-  const ivSx = E.inversorAtravesado ? inv.z : inv.x;
-  const ivSz = E.inversorAtravesado ? inv.x : inv.z;
-  E.inversor = { x: sec.E.x1 - 15 - ivSx, y: yE, z: zInE + 15, sx: ivSx, sy: inv.y, sz: ivSz };
-  // Con poco fondo (unos 40 cm) la fila del frente se parte: el inversor adelante y el DC-DC justo detrás, los dos contra el divisor.
-  // La caja de fusibles va adelante a la izquierda, junto a los dos primeros disyuntores (más abajo)
-  E.dcdc = { x: sec.E.x1 - 15 - dc.x, y: yE, z: E.inversor.z + ivSz + 15, sx: dc.x, sy: dc.y, sz: dc.z };
-  // Batería contra el fondo, con 70 mm de pasada para los cables. Apoya sobre la almohadilla calefactora y esta
-  // sobre una plancha aislante: así el frío del piso no le llega y el calor no se pierde hacia abajo.
+  const pfE = tr.fondoInclinado ? planoFondo(cfg) : null;
+  const zFondoA = (yTop) => (pfE ? pfE.zFrente(yTop) : zFondo); // cara de adelante del fondo a la altura yTop
+  // Batería contra el fondo (20 mm de aire, medidos a la altura de su cara de arriba) y a 60 mm del divisor, que es lo que piden los cables
+  // de los bornes laterales. Apoya sobre la almohadilla calefactora y esta sobre una plancha aislante: así el frío del piso no le llega y el
+  // calor no se pierde hacia abajo.
   const aisl = eq.aislante;
   const cal = eq.calefactor;
-  const xBat = sec.E.x0 + 15;
+  E.aireBornes = 60;
+  const xBat = sec.E.x1 - E.aireBornes - bat.x;
   const yBat = yE + aisl.y + cal.y;
-  // Con el fondo inclinado, a la altura de la batería el fondo queda más atrás que el vertical (abajo se gana mucho fondo): la
-  // batería deja sus 70 mm de pasada contra el fondo inclinado medido en su cara de arriba. Con el fondo plano, contra el plano
-  const zFondoBat = tr.fondoInclinado ? planoFondo(cfg).zFrente(yBat + bat.y) : zFondo;
-  const zBat = zFondoBat - 70 - bat.z;
+  const zBat = zFondoA(yBat + bat.y) - 20 - bat.z;
   E.bateria = { x: xBat, y: yBat, z: zBat, sx: bat.x, sy: bat.y, sz: bat.z };
   E.yTopeBateria = yBat + bat.y;
   // La plancha aislante es más grande que la batería (sobresale en el frente y los costados)
@@ -114,43 +107,52 @@ export function disposicionTrasero(cfg) {
     sz: aisl.z,
   };
   E.calefactor = { x: xBat + (bat.x - cal.x) / 2, y: yE + aisl.y, z: zBat + (bat.z - cal.z) / 2, sx: cal.x, sy: cal.y, sz: cal.z };
-  // Tres disyuntores de 150 A de rearme manual, al piso con la palanca hacia arriba. Con el mueble poco profundo van delante de la
-  // batería, en la fila del frente y a su izquierda: el primero (línea del DC-DC a la batería) y el segundo (línea a la caja de fusibles),
-  // y el tercero (línea del inversor, después de su fusible ANL) al lado del fusible, detrás del inversor.
-  const cb = eq.cortacircuitos;
-  const zFila = zInE + 15;
-  E.cb1 = { x: xBat + 10, y: yE, z: zFila, sx: cb.x, sy: cb.y, sz: cb.z };
-  E.cb2 = { x: E.cb1.x + cb.x + 10, y: yE, z: zFila, sx: cb.x, sy: cb.y, sz: cb.z };
-  // La caja de fusibles sigue a los disyuntores, en la misma fila (se alcanza por la puerta del frente)
-  E.fusibles = { x: E.cb2.x + cb.x + 10, y: yE, z: zFila, sx: fus.z, sy: fus.y, sz: fus.x };
-  // El termostato va en el piso, delante de la batería y del aislante, a la izquierda; la sonda se apoya en la cara de la batería
-  // que mira al frente, lejos de la almohadilla
+  // Bornes en la cara de la derecha, arriba: positivo adelante y negativo atrás, a 60 mm uno del otro
+  E.borne = { x: xBat + bat.x, y: yBat + bat.y - 80, z: zBat + 70 };
+  E.borneNegativo = { x: xBat + bat.x, y: yBat + bat.y - 80, z: zBat + 130 };
+  // Termostato: pegado a la cara del divisor que mira a la batería, justo bajo la ranura, así su cable de 12 V entra directo desde la bahía
   const ter = eq.termostato;
-  E.termostato = { x: E.cb1.x, y: yE, z: E.aislante.z - 12 - ter.z, sx: ter.x, sy: ter.y, sz: ter.z };
-  // El fusible principal va a la derecha de la batería, pegado al borne positivo
-  E.anl = { x: E.bateria.x + bat.x + 12, y: yE, z: E.bateria.z + 20, sx: anl.x, sy: anl.y, sz: anl.z };
-  // El tercer disyuntor queda delante del fusible ANL, en la fila del DC-DC (a su izquierda)
-  E.cb3 = { x: E.anl.x, y: yE, z: E.dcdc.z, sx: cb.x, sy: cb.y, sz: cb.z };
-  // Borne positivo en el extremo derecho de la batería, en la cara de arriba
-  E.borne = { x: E.bateria.x + bat.x - 55, y: E.yTopeBateria, z: E.bateria.z + 40 };
-  // Los equipos se alcanzan por la puerta del costado izquierdo, no por abajo de la cama: el estante que cierra el compartimento
-  // sube lo que haga falta para dejar lugar a los cables de los bornes (55 mm como mínimo)
+  E.termostato = { x: sec.E.x1 - ter.z, y: E.borne.y - 45 - ter.y, z: zBat + 20, sx: ter.z, sy: ter.y, sz: ter.x };
+
+  // --- Bahía eléctrica (bajo el cajón de cubiertos, entre los divisores 1 y 2) ---
+  const xB0 = sec.K.x0 + 10; // 10 mm de aire contra cada divisor
+  const xB1 = sec.K.x1 - 10;
+  // Inversor adelante, ocupando casi todo el ancho de la bahía
+  E.inversor = { x: xB1 - inv.x, y: yE, z: zInE + 15, sx: inv.x, sy: inv.y, sz: inv.z };
+  // DC-DC al fondo, a la derecha: el cable largo entra por el fondo del mueble y llega derecho a su cara de atrás (40 mm de aire para el terminal)
+  E.dcdc = { x: xB1 - dc.x, y: yE, z: zFondoA(yE + dc.y) - 40 - dc.z, sx: dc.x, sy: dc.y, sz: dc.z };
+  // Tres disyuntores de 150 A de rearme manual, al piso con la palanca hacia arriba, en una columna contra el divisor 1 (de ese lado llegan los
+  // cables de la batería): el del DC-DC atrás, a la altura del borne positivo; el del inversor en el medio y el de la caja de fusibles adelante
+  const cb = eq.cortacircuitos;
+  const sepCb = 10;
+  E.cb1 = { x: xB0, y: yE, z: E.borne.z - 20, sx: cb.x, sy: cb.y, sz: cb.z };
+  E.cb3 = { x: xB0, y: yE, z: E.cb1.z - cb.z - sepCb, sx: cb.x, sy: cb.y, sz: cb.z };
+  E.cb2 = { x: xB0, y: yE, z: E.cb3.z - cb.z - sepCb, sx: cb.x, sy: cb.y, sz: cb.z };
+  // El fusible principal (ANL) queda al lado del disyuntor del inversor, el siguiente en la línea
+  E.anl = { x: xB0 + cb.x + sepCb, y: yE, z: E.cb3.z + 15, sx: anl.x, sy: anl.y, sz: anl.z };
+  // La caja de fusibles, contra el divisor 2 (a la altura de los disyuntores): se alcanza desde adelante y reparte hacia arriba
+  E.fusibles = { x: xB1 - fus.z, y: yE, z: E.cb2.z, sx: fus.z, sy: fus.y, sz: fus.x };
+  // Tablero sobre la cama, en el frente de la sección E, del lado del divisor: así los cables que bajan a la bahía y suben por la franja
+  // de la heladera hacen poco recorrido
+  const enc = eq.enchufe;
+  const pan = eq.panelSwitches;
+  E.xEnchufe2 = sec.E.x1 - 25 - enc.x;
+  E.xEnchufe1 = E.xEnchufe2 - 8 - enc.x;
+  E.xPanel = E.xEnchufe1 - 17 - pan.x;
+  // Los equipos se alcanzan por la puerta del costado izquierdo, no por abajo de la cama: el estante que cierra el compartimento sube lo
+  // que haga falta para dejar aire sobre la batería (60 mm como mínimo)
   E.yEstante = Math.max(E.yEstante, Math.ceil((E.yTopeBateria + 60) / 5) * 5);
   E.huecoCables = E.yEstanteNevera - (E.yEstante + t); // hueco entre los dos estantes: por ahí corren los cables del tablero
-  // Puerta del costado izquierdo (se ve al abrir la puerta lateral de la van): deja a la vista la batería y los equipos
+  // Puerta del costado izquierdo (se ve al abrir la puerta lateral de la van): deja a la vista la batería
   E.puertaLateral = { y0: yPiso + 5, y1: E.yEstante - 5, z0: zInE + 20, z1: Math.floor(tr.fondoInclinado ? Math.min(zFondo, planoFondo(cfg).zFrente(E.yEstante - 5)) : zFondo) - 20 };
-  // Debajo del cajón de cubiertos el compartimento eléctrico sigue hacia la derecha: lo que era el volumen cerrado de la cocina (antes el
-  // guardado del anafe) pasa a ser parte de la sección eléctrica, que de abajo ocupa la eléctrica y la cocina (dos tercios del mueble). El
-  // divisor 1 lleva ahí una ventana grande y queda de marco: sus dos pilares y la viga de arriba siguen sosteniendo el estante de la
-  // heladera. Medidas de la ventana: y desde la base, z desde el frente interior (el borde de atrás sigue el fondo inclinado)
-  E.ventanaDivisor = {
-    y0: yPiso + 15,
-    y1: E.yEstante - 20,
-    z0: 40,
-    z1: Math.floor(tr.fondoInclinado ? planoFondo(cfg).zFrente(E.yEstante - 20) : zFondo) - zInE - 40,
-    r: 10,
-  };
-  E.bajoK = { x0: sec.K.x0, x1: sec.K.x1, y0: yPiso, y1: null }; // el techo de este hueco es el cajón de cubiertos: y1 se completa en la sección K
+  // Huecos del divisor 1 entre la sección de la batería y la bahía. Medidas: y desde el piso de la van, z desde el frente interior
+  // (la pieza empieza en yPiso y en zInE). 1) ranura de la batería: por ahí pasan sus cables y el del termostato; 2) pasacables entre los dos
+  // estantes: por ahí cruzan al tablero y a la heladera los cables de la caja de fusibles y del inversor
+  E.huecosDivisor = [
+    { nombre: 'Ranura de los cables de la batería', y0: E.borne.y - 45, y1: E.borne.y + 50, z0: E.borne.z - zInE - 40, z1: E.borneNegativo.z - zInE + 40, r: 10 },
+    { nombre: 'Pasacables entre los estantes', y0: E.yEstante + t + 3, y1: E.yEstante + t + 33, z0: 20, z1: 90, r: 10 },
+  ];
+  E.bajoK = { x0: sec.K.x0, x1: sec.K.x1, y0: yPiso, y1: null }; // el techo de la bahía es el cajón de cubiertos: y1 se completa en la sección K
 
   // --- Sección K: cocina ---
   // Sin guardado ni puerta: el anafe va fijo (enganchado) en un nido abierto al pasillo, un poco por debajo del tope del mueble, acostado sobre

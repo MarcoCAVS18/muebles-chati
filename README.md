@@ -168,7 +168,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   corte ahí, que todavía no se dibuja. Las dos placas y los dos módulos llenan los 180 cm, hasta el frente de la L. Al compartimento
   eléctrico se entra por una puerta en el costado izquierdo (la que se ve al abrir la puerta corrediza de la van), no por debajo de la cama.
   Todo lo eléctrico queda al piso, debajo del plano de la cama; el panel y los enchufes van sobre la cama, en el tablero de arriba, y los
-  cajones de cocina de la L van sobre el tablero. El estante de los equipos queda a 395 mm para dejar 55 mm o más sobre los bornes.
+  cajones de cocina de la L van sobre el tablero. El estante sobre la batería queda a 395 mm para dejar 55 mm o más sobre ella.
 - Mueble trasero: es una sola caja de pared a pared (1560 x 759 x 533 mm de fondo abajo y 388 arriba, el costado TRA-01 mide 744 de alto): una base (TRA-04) y un fondo (TRA-03) de costado a costado, los
   dos costados y los dos divisores (el divisor 1 es la pared derecha del compartimento eléctrico). Se arma entera afuera (estantes, marcos,
   cajones y puertas) y entra de costado por la puerta corrediza, sin lugar para girarla adentro: si al medir no pasa, se arma adentro de la
@@ -217,8 +217,10 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   usa solo la tapa abierta; las luces, los cables y el límite de las piezas siguen con la altura de pared. No lleva botón: se levanta con el
   dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-20, 28 a 31 y 42; por ahí viajan los cartuchos) y una plancha fija
   (TRA-19, de la base al cajón). Detrás de esa plancha ya no hay un volumen cerrado: es parte del compartimento eléctrico, que de abajo ocupa
-  la sección eléctrica y la de la cocina (dos tercios del mueble). El divisor 1 (TRA-07) lleva una ventana grande y queda de marco (sostiene el
-  estante de la heladera); el hueco de la cocina (unos 330 x 385 mm de planta y 450 de fondo) queda libre para equipos. `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
+  la sección eléctrica y la de la cocina (dos tercios del mueble). El divisor 1 (TRA-07) separa la batería (sola, sin cables a la vista) de esa
+  bahía de cables, donde van el inversor, el DC-DC, los tres disyuntores, la caja de fusibles, el fusible ANL y todos los cables; solo lleva una ranura
+  para los cables de los bornes (la batería se conecta de costado, los dos bornes del lado del divisor) y un pasacables entre los estantes. La plancha fija
+  de abajo del cajón (TRA-19) se saca para llegar a la bahía (unos 330 x 385 mm de planta y 450 de fondo), y lleva las rejillas del inversor y el DC-DC. `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
   el frente del nido quede abierto y que la tapa entre en la muesca con 2 mm de luz y abierta no corte la tabla de respaldo ni toque el techo.
   Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de abajo de la tapa de
   secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio. La olla de la hornalla de atrás queda pegada
@@ -247,10 +249,10 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   Un guardado con la cama de 170 cm y la L de 670 mm pasa solo a 180 cm y 570 mm (y, con la cama colocada, a 500 mm), y uno con la plataforma a 395 mm pasa a 400 mm.
 - Equipos eléctricos con las medidas que tomó Marco (ancho x alto x profundidad, en cm): batería 29,5 x 28 x 20, inversor
   25,5 x 19 x 9,5, DC-DC 18,5 x 12,3 x 6,7, caja de fusibles 9 x 14, panel de interruptores 16,5 x 4, enchufes 5 x 5 y bomba de
-  agua 16,4 x 9. Inversor y DC-DC van de frente a la puerta lateral (la profundidad es la que entra hacia el fondo) y la
-  batería contra el fondo con los bornes arriba. Todo lo demás de la lista de equipos sigue ESTIMADO (alto de la caja de
-  fusibles y profundidad de interruptores y enchufes también). Con 500 mm entran uno detrás de otro los equipos del frente,
-  el paso del cable largo y la batería (que se pega al fondo inclinado, unos 80 mm más atrás que con el fondo recto); si la sección se achica tanto que no entren, el inversor se pone atravesado solo.
+  agua 16,4 x 9. La batería queda sola contra el fondo de su sección, con los dos bornes de costado (hacia el divisor, a 60 mm), y el
+  inversor, el DC-DC, los disyuntores, la caja de fusibles y el fusible ANL van en la bahía de cables bajo el cajón de cubiertos, con el DC-DC contra el fondo
+  inclinado. Todo lo demás de la lista de equipos sigue ESTIMADO (alto de la caja de fusibles y profundidad de interruptores y enchufes también).
+  El termostato va fijo sobre el divisor, bajo la ranura. Con 500 mm de fondo el inversor, los tres disyuntores y la caja de fusibles entran en fila contra el frente y el divisor.
   Los dos cajones de cocina de la L usan correderas de 500 mm.
 - Cama extensible: las varillas van a la misma altura que la placa fija. Los costados del pasillo (CAM-04 y CAM-05) son fijos y llegan a 350 mm;
   los portales (CAM-31 y CAM-32) acompañan a los listones de las correderas y salen con la extensión: van atornillados al lomo móvil y a las

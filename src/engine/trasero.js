@@ -77,10 +77,14 @@ export function trasero(ctx, G) {
   if (inc && inc.aireMinimo < 0) {
     ctx.aviso(`El fondo del costado (533/388 mm medidos) pisa la separación o los asientos por ${Math.round(-inc.aireMinimo)} mm.`);
   }
-  // Los bornes de la batería necesitan lugar para el cable entre ella y el estante que cierra el compartimento
-  const aireBornes = E.yEstante - (E.bateria.y + E.bateria.sy);
+  // Los bornes de la batería salen por su costado derecho y necesitan lugar para el cable entre ella y el divisor
+  const aireBornes = sec.E.x1 - (E.bateria.x + E.bateria.sx);
   if (aireBornes < 55) {
-    ctx.aviso(`La batería queda a ${Math.round(aireBornes)} mm del estante del compartimento eléctrico: faltan ${Math.round(55 - aireBornes)} mm para los cables de los bornes.`);
+    ctx.aviso(`La batería queda a ${Math.round(aireBornes)} mm del divisor 1: faltan ${Math.round(55 - aireBornes)} mm para los cables de los bornes laterales.`);
+  }
+  // La bahía eléctrica (bajo el cajón de cubiertos) tiene que alojar todos los equipos de la línea de 12 V y de 230 V, sin pisarse
+  if (E.dcdc.z < E.cb1.z + E.cb1.sz) {
+    ctx.aviso('El DC-DC y el disyuntor 1 se pisan en la bahía eléctrica.');
   }
   // Los bidones salen de costado por la abertura de la puerta corrediza de la van: el de atrás tiene que quedar dentro de ella
   const finBidonAtras = Math.max(...W.bidones.map((b) => b.z + b.sz));
@@ -183,12 +187,13 @@ export function trasero(ctx, G) {
 
   // Divisores entre secciones: el primero es el de la sección eléctrica
   const altoDiv = yTapa - yPiso;
-  const vd = E.ventanaDivisor; // ventana del divisor 1: la sección eléctrica sigue por debajo del cajón de cubiertos
+  // Huecos del divisor 1: la ranura de los cables de la batería y el pasacables entre los dos estantes de la sección eléctrica
+  const huecosD1 = E.huecosDivisor.map((h) => ({ tipo: 'ventana', a0: h.y0 - yPiso, a1: h.y1 - yPiso, b0: h.z0, b1: h.z1, r: h.r }));
   if (inc) {
-    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, ...bordeInclinado(E.zIn, yPiso, altoDiv), huecos: [{ tipo: 'ventana', a0: vd.y0 - yPiso, a1: vd.y1 - yPiso, b0: vd.z0, b1: vd.z1, r: vd.r }] });
+    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, ...bordeInclinado(E.zIn, yPiso, altoDiv), huecos: huecosD1 });
     ctx.parte({ grupo: G, nombre: 'Divisor cocina y agua', mat: 'estructura', x: d2, y: yPiso, z: zIn, sx: t, sy: altoDiv, ...bordeInclinado(zIn, yPiso, altoDiv) });
   } else {
-    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, sz: largoIntE, huecos: [{ tipo: 'ventana', a0: vd.y0 - yPiso, a1: vd.y1 - yPiso, b0: vd.z0, b1: vd.z1, r: vd.r }] });
+    ctx.parte({ grupo: G, nombre: 'Divisor eléctrico y cocina', mat: 'estructura', x: d1, y: yPiso, z: E.zIn, sx: t, sy: altoDiv, sz: largoIntE, huecos: huecosD1 });
     P('Divisor cocina y agua', d2, yPiso, zIn, t, altoDiv, largoInt);
   }
 
@@ -260,7 +265,7 @@ export function trasero(ctx, G) {
 
   // Frente de la sección eléctrica: una sola plancha de montante a montante, de la base a la tapa. No lleva puertas ni cajones: tapa los
   // equipos y la heladera, y lleva los huecos del panel de interruptores, de los enchufes y de las dos rejillas (se marcan con las piezas
-  // en la mano). A los equipos se entra por la puerta lateral del costado izquierdo; la plancha se saca con tornillos para llegar al compresor.
+  // en la mano). A la batería se entra por la puerta lateral del costado izquierdo; la plancha se saca con tornillos para llegar al compresor.
   frenteZ(ctx, {
     grupo: G,
     zf: zFL,
@@ -395,7 +400,7 @@ export function trasero(ctx, G) {
   const delantera = (nombre, x, y, ancho, alto) => P(`${nombre} - delantera`, x, y, zIn, ancho, alto, tb, 'medio');
   delantera(K.cajon.nombre, K.xCajon, K.cajon.y0 + 5, K.anchoCajon, K.cajon.y1 - K.cajon.y0 - 25);
   // Puerta del costado izquierdo: es la pieza que sale del calado del costado, con 2 mm de luz. Se ve al abrir la puerta lateral
-  // de la van y deja a la vista la batería y todos los equipos. Abre hacia afuera, con la bisagra del lado del mamparo.
+  // de la van y deja a la vista la batería, sola en su sección. Abre hacia afuera, con la bisagra del lado del mamparo.
   {
     const luz = 2;
     ctx.parte({
@@ -510,7 +515,7 @@ export function trasero(ctx, G) {
   ctx.herraje(G, 'Detector de monóxido de carbono', 1, 'Cocinar con un anafe a cartucho dentro de la van produce monóxido: se usa con ventilación y con el detector instalado');
   ctx.herraje(G, 'Extintor de polvo ABC de 1 kg', 1, 'Cerca de la puerta, lejos de la cocina');
   ctx.herraje(G, 'Rejilla de ventilación de la heladera', 2, 'Una abajo y una arriba, en la plancha del frente a la altura de la heladera, para el aire del compresor');
-  ctx.herraje(G, 'Rejilla de ventilación para el inversor y el DC-DC', 2, 'En la puerta lateral del compartimento eléctrico: se calientan con carga');
+  ctx.herraje(G, 'Rejilla de ventilación para el inversor y el DC-DC', 2, 'En la plancha fija de abajo del cajón de cubiertos, a la altura de la bahía de cables: se calientan con carga');
 
   // ---- Equipos que no son eléctricos ----
   const E_ = (e) => ctx.equipo({ grupo: G, ...e });

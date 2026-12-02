@@ -16,15 +16,15 @@ export const ELEMENTOS = {
   },
   dcdc: {
     descripcion: 'Cargador DC-DC. Toma energía de la batería del auto con el motor en marcha y carga la batería de 150 Ah con el perfil correcto para litio.',
-    ubicacion: 'Sección eléctrica del mueble trasero (la de la izquierda), al piso, entre la caja de fusibles y el inversor, detrás de la puerta de los equipos.',
-    consejos: ['Tiene que ser apto para alternador inteligente (el Jumpy lo es).', 'Ponerlo cerca de la batería de 150 Ah para que el cable de salida sea corto (aquí quedan a unos 40 cm).', 'Dejar aire alrededor: se calienta cuando carga fuerte.'],
+    ubicacion: 'En la bahía de cables (el hueco bajo el cajón de cubiertos), al piso y contra el fondo. Se llega sacando la plancha fija de abajo del cajón.',
+    consejos: ['Tiene que ser apto para alternador inteligente (el Jumpy lo es).', 'Ponerlo cerca de la batería de 150 Ah para que el cable de salida sea corto (aquí cruza por la ranura del divisor).', 'Dejar aire alrededor: se calienta cuando carga fuerte.'],
     busqueda: 'instalar cargador DC-DC camper alternador inteligente',
   },
   bateria: {
     descripcion: 'Batería de litio (LiFePO4) ECO-WORTHY de 12,8 V y 150 Ah, con BMS de 120 A, Bluetooth y corte de carga con frío. Alimenta la heladera, las luces, la bomba y el inversor.',
-    ubicacion: 'Sección eléctrica (izquierda) del mueble trasero, al piso, contra el fondo y bajo el plano de la cama. Queda lejos del fregadero y de la cocina.',
+    ubicacion: 'Sección eléctrica (izquierda) del mueble trasero, sola y limpia, al piso, contra el fondo y bajo el plano de la cama. Los dos bornes salen de costado, de la cara que mira al divisor; sus cables cruzan por la ranura del divisor a la bahía de cables. Queda lejos del fregadero y de la cocina.',
     consejos: [
-      'Fijarla con un marco o correas: no puede moverse al frenar. Los bornes quedan arriba, con unos 6 cm libres hasta el estante.',
+      'Fijarla con un marco o correas: no puede moverse al frenar. Los dos bornes quedan en el costado que mira al divisor, con unos 6 cm libres hasta él para el cable.',
       'Apoya sobre la almohadilla calefactora y la plancha aislante: con frío (menos de 0 grados) no se debe cargar.',
       'El BMS es de 120 A: alcanza para el inversor (unos 98 A a plena carga), pero con otros consumos a la vez queda poco margen. La corriente se mira con la aplicación Bluetooth de la batería (no hay shunt).',
       'El fusible principal va lo más cerca posible del borne positivo.',
@@ -33,7 +33,7 @@ export const ELEMENTOS = {
   },
   cortacircuitos1: {
     descripcion: 'Disyuntor de 150 A de rearme manual (montaje en superficie). Corta a mano la línea que carga la batería desde el DC-DC y salta si hay un cortocircuito.',
-    ubicacion: 'Al piso de la sección eléctrica, delante de la batería (a la izquierda, junto al disyuntor 2), con la palanca hacia arriba.',
+    ubicacion: 'Al piso de la bahía de cables, pegado al divisor de la batería y frente a la ranura, con la palanca hacia arriba.',
     consejos: [
       'Va en el cable positivo entre el DC-DC y la batería, lo más cerca posible del borne de la batería.',
       'Es corte manual y último recurso: un disyuntor de 150 A no protege a un cable más fino que lo que aguanta ese valor, así que el fusible de la línea se mantiene. Tampoco protege a la batería: su BMS es de 120 A.',
@@ -44,7 +44,7 @@ export const ELEMENTOS = {
   },
   cortacircuitos2: {
     descripcion: 'Segundo disyuntor de 150 A de rearme manual. Corta a mano todo lo de 12 V que reparte la caja de fusibles (heladera, luces, bomba y calefactor).',
-    ubicacion: 'Al piso de la sección eléctrica, delante de la batería, al lado del disyuntor 1.',
+    ubicacion: 'Al piso de la bahía de cables, pegado al divisor de la batería, más cerca del frente que el disyuntor 3.',
     consejos: [
       'Va en el positivo entre la batería y la caja de fusibles. El inversor tiene su propio fusible ANL y su propio disyuntor (el 3) y no pasa por acá.',
       'Con este disyuntor abierto se apaga toda la instalación de 12 V menos el inversor, que se corta con el disyuntor 3.',
@@ -54,7 +54,7 @@ export const ELEMENTOS = {
   },
   cortacircuitos3: {
     descripcion: 'Tercer disyuntor de 150 A de rearme manual. Corta a mano la línea del inversor, después de su fusible ANL de 125 A.',
-    ubicacion: 'Al piso de la sección eléctrica, delante de la batería, a la derecha del termostato y debajo del fusible ANL.',
+    ubicacion: 'Al piso de la bahía de cables, pegado al divisor de la batería, entre los disyuntores 1 y 2 y con el fusible ANL al lado.',
     consejos: [
       'Va en el positivo entre el fusible ANL y el inversor, en ese orden: primero el fusible, pegado a la batería, y después el disyuntor.',
       'Es corte manual: el que protege el cable es el fusible ANL de 125 A. Con este disyuntor abierto el inversor queda sin energía.',
@@ -74,7 +74,7 @@ export const ELEMENTOS = {
   },
   termostato: {
     descripcion: 'Termostato de 12 V con sonda. Enciende la almohadilla cuando la batería baja de unos 4 grados y la apaga a unos 10.',
-    ubicacion: 'Al piso, delante de la batería. La sonda sube pegada al costado de la batería que mira al frente.',
+    ubicacion: 'Fijo sobre el divisor, del lado de la batería y justo bajo la ranura. La sonda sale pegada al costado de la batería que mira al divisor.',
     consejos: [
       'Poner la sonda sobre la pared de la batería, lejos de la almohadilla, con cinta térmica o de aluminio: así mide la batería y no el calefactor.',
       'Con 4 y 10 grados queda margen antes de llegar a 0.',
@@ -95,13 +95,13 @@ export const ELEMENTOS = {
   },
   fusiblePrincipal: {
     descripcion: 'Fusible ANL de 125 A del inversor. Protege el cable más grueso de la instalación.',
-    ubicacion: 'Al piso de la sección eléctrica, pegado al extremo de la batería donde está el borne positivo y detrás del inversor.',
-    consejos: ['Es un fusible ANL de 125 A: queda por encima de lo que pide el inversor a plena carga (unos 98 A) y dentro de lo que aguanta el cable de 35 mm2.', 'Usar un portafusible ANL con tapa, pegado al borne positivo de la batería.'],
+    ubicacion: 'Al piso de la bahía de cables, cerca de la ranura del divisor (por donde llega el cable positivo de la batería).',
+    consejos: ['Es un fusible ANL de 125 A: queda por encima de lo que pide el inversor a plena carga (unos 98 A) y dentro de lo que aguanta el cable de 35 mm2.', 'Usar un portafusible ANL con tapa, lo más cerca posible del borne positivo de la batería (aquí, del otro lado del divisor).'],
     busqueda: 'fusible principal inversor camper instalación',
   },
   fusibles: {
     descripcion: 'Caja de fusibles de 12 salidas que reparte los 12 V a los equipos. Cada línea lleva su fusible y se puede conectar su negativo individual.',
-    ubicacion: 'Sección eléctrica del mueble trasero, al piso y junto a la puerta de los equipos.',
+    ubicacion: 'En la bahía de cables, al piso y contra el divisor de la cocina; todos los cables de 12 V salen de ahí.',
     consejos: [
       'Rotular cada fusible con lo que protege.',
       'Sobran salidas: dejar lugar libre para sumar líneas más adelante.',
@@ -112,7 +112,7 @@ export const ELEMENTOS = {
   },
   inversor: {
     descripcion: 'Inversor Starkbaer de 1000 W de onda pura que convierte 12 V de la batería en 230 V para los enchufes. Ya comprado. Trae un mando a distancia con pantalla LCD (cable RJ45).',
-    ubicacion: 'Sección eléctrica del mueble trasero, al piso, detrás de la puerta de los equipos y contra el divisor de la cocina.',
+    ubicacion: 'En la bahía de cables, al piso y de frente, detrás de la plancha fija de abajo del cajón de cubiertos.',
     consejos: ['Cables de entrada cortos y gruesos, con fusible principal.', 'Dejar ventilación: se calienta con carga.', 'El mando con pantalla se conecta por cable RJ45 directo al inversor, no pasa por el panel de interruptores. Va en el tablero, junto al panel (lugar a confirmar).', 'A la salida de 230 V va el diferencial de 16 A / 30 mA antes de los enchufes.'],
     busqueda: 'instalar inversor 12v 220v camper con mando a distancia',
   },
