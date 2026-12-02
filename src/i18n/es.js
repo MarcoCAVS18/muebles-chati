@@ -354,6 +354,11 @@ export default {
     tornillos: '{{texto}} ({{cara}} con {{canto}}), se atornilla desde {{lado}}.',
     masUniones_one: 'Y {{count}} unión más.',
     masUniones_other: 'Y {{count}} uniones más.',
+    aMedida: 'A medida',
+    aMedidaTexto: {
+      frentes: 'Esta madera se cortó midiendo el hueco real, con lo ya armado.',
+      van: 'Esta madera se cortó con el mueble ya fijado en la van.',
+    },
     finPaso: 'Paso terminado.',
     finMueble: 'Mueble armado.',
     jugar: 'Reproducir',

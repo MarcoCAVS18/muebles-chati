@@ -41,6 +41,7 @@ export default function BarraArmado({ rep, data }) {
     }
   }
 
+  const aMedida = ev.tipo === 'pieza' && partes.get(ev.id) ? partes.get(ev.id).aMedida : null;
   const [a, b] = est.rango;
   const iPaso = seq.pasos.findIndex((p) => p.id === est.pasoId);
   const siguiente = est.fin && est.pasoId && seq.pasos[iPaso + 1] ? seq.pasos[iPaso + 1].id : null;
@@ -49,7 +50,11 @@ export default function BarraArmado({ rep, data }) {
       <div className="arm-texto">
         <span className="arm-chip">{t('armadoAnim.paso', { n: numeroPaso, total: seq.totalPasos })}</span>
         <span className="arm-chip claro">{t('armadoAnim.pieza', { n: piezasHechas, total: seq.piezas })}</span>
-        <p>{est.fin ? t(est.pasoId ? 'armadoAnim.finPaso' : 'armadoAnim.finMueble') : texto.charAt(0).toUpperCase() + texto.slice(1)}</p>
+        {aMedida && !est.fin && <span className="arm-chip medida">{t('armadoAnim.aMedida')}</span>}
+        <p>
+          {est.fin ? t(est.pasoId ? 'armadoAnim.finPaso' : 'armadoAnim.finMueble') : texto.charAt(0).toUpperCase() + texto.slice(1)}
+          {aMedida && !est.fin ? ` ${t(`armadoAnim.aMedidaTexto.${aMedida.momento}`)}` : ''}
+        </p>
       </div>
 
       <input

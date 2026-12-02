@@ -58,6 +58,28 @@ for (const m of tutorial.muebles) {
     if (orden.indexOf('cam-10') > orden.indexOf('cam-8')) mal(`${m.grupo}: llevar a la van (cam-10) debería ir antes de las placas (cam-8): ${orden}`);
   }
 
+  // Mueble trasero: lo que se corta a medida llega cuando ya está lo que se mide (los frentes con los marcos y las cajas, la tapa al final)
+  if (m.grupo === 'Mueble trasero') {
+    const orden = seq.eventos.filter((e) => e.tipo === 'pieza').map((e) => e.id);
+    const idDe = (re) => data.partes.find((p) => p.grupo === m.grupo && re.test(p.nombre)).id;
+    const pos = (re) => orden.indexOf(idDe(re));
+    for (const p of data.partes.filter((q) => q.grupo === m.grupo && q.aMedida && q.aMedida.momento === 'frentes')) {
+      for (const base of data.partes.filter((q) => q.grupo === m.grupo && /^(Costado|Divisor|Base|Frente [a-zé]+ - (montante|travesaño))/.test(q.nombre))) {
+        if (orden.indexOf(base.id) > orden.indexOf(p.id)) mal(`${m.grupo}: ${p.id} (a medida) llega antes que ${base.id}, que es lo que se mide`);
+      }
+    }
+    for (const q of data.partes.filter((x) => x.grupo === m.grupo && x.aMedida && x.aMedida.momento === 'van')) {
+      for (const f of data.partes.filter((x) => x.grupo === m.grupo && x.aMedida && x.aMedida.momento === 'frentes')) {
+        if (orden.indexOf(f.id) > orden.indexOf(q.id)) mal(`${m.grupo}: ${q.id} (tapa, a medida con los módulos en la van) llega antes que ${f.id}`);
+      }
+    }
+    if (pos(/^Listón de apoyo de la tapa de secado \(izquierdo/) > pos(/^Tapa \(un solo tablero\)/) || pos(/^Listón de apoyo de la tapa de secado \(derecho/) > pos(/^Tapa \(un solo tablero\)/)) {
+      mal(`${m.grupo}: los listones de la tapa de secado se pegan antes de poner la tapa`);
+    }
+    if (pos(/^Tapa de secado \(/) < pos(/^Tapa \(un solo tablero\)/)) mal(`${m.grupo}: la tapa de secado sale de la tapa: tiene que llegar después`);
+    if (seq.stats.bloqueadas > 0) mal(`${m.grupo}: ${seq.stats.bloqueadas} maderas sin vía libre`);
+  }
+
   const min = Math.floor(seq.duracion / 60);
   const seg = Math.round(seq.duracion % 60);
   console.log(

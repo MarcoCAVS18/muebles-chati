@@ -1830,6 +1830,12 @@ pre {
   color: #fff;
 }
 
+/* La madera que se corta a medida, contra lo armado: el mismo celeste que en el plano de placas */
+.arm-chip.medida {
+  background: #bfe0f2;
+  color: #0d3b52;
+}
+
 .arm-tiempo {
   width: 100%;
   margin: 0;

@@ -354,6 +354,11 @@ export default {
     tornillos: '{{texto}} ({{cara}} mot {{canto}}), skruvas in från {{lado}}.',
     masUniones_one: 'Och {{count}} fog till.',
     masUniones_other: 'Och {{count}} fogar till.',
+    aMedida: 'Måttanpassad',
+    aMedidaTexto: {
+      frentes: 'Den här delen sågades efter den verkliga öppningen, mot det som redan är monterat.',
+      van: 'Den här delen sågades med möbeln redan fastsatt i bilen.',
+    },
     finPaso: 'Steget är klart.',
     finMueble: 'Möbeln är hopsatt.',
     jugar: 'Spela',

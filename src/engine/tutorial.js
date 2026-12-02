@@ -613,7 +613,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
       'Para llevar el módulo a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
-    piezas: [...filas(por(/^Puerta de los bidones/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo del eléctrico/), cortes)],
+    // Las planchas fijas, los frentes de cajón y las puertas llegan acá en el armado animado: ya están cortados a medida (paso anterior)
+    piezas: filas(aMedFrentes, cortes),
     tablas: [tablaBotones(data, G)],
     ojo: [
       'Los montantes de 15 mm son muy angostos para la placa de la bisagra. Comprá la bisagra recién cuando tengas el contrachapado en la mano y probá una: puede hacer falta una placa con distanciador o un listón detrás del montante.',
@@ -685,7 +686,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
           : 'La tabla de respaldo no está activa en este diseño.';
       })(),
     ],
-    piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado \(/), cortes), ...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
+    // Primero los listones (se pegan bajo la tapa, con la tapa dada vuelta), después la tapa, la tapa de secado y el respaldo
+    piezas: [...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado \(/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
     tablas: [
       ...(aMedidaDe('van').length
         ? [{ titulo: 'Qué medir con los módulos en la van', cabecera: ['Pieza', 'Qué medir'], filas: aMedidaDe('van').map((q) => [`${q.id} ${q.nombre}`, q.aMedida.medir]) }]

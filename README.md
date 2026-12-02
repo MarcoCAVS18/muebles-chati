@@ -100,6 +100,12 @@ En la pestaña Armado, cada paso tiene el botón **Ver armado animado** y la por
 - `src/util/reproductor.js` lleva el reloj. El 3D lo lee en cada cuadro y la pantalla solo se vuelve a dibujar cuando cambia el evento o play y pausa.
 - `src/components/ArmadoAnimado.jsx` dibuja lo que se mueve y `src/components/BarraArmado.jsx` la barra.
 - Por ahora no se animan los herrajes, bisagras, manijas ni las decoraciones: solo maderas, cola y tornillos.
+- Mueble trasero, cortes en dos tandas: primero llega toda la estructura (bases, costados, divisores, estantes, marcos y cajas) y recién
+  después lo que se corta a medida contra lo armado. Los frentes, las puertas y las planchas fijas llegan juntos en el paso «Puertas,
+  frentes y botones push» (con los marcos y las cajas ya puestos), y la tapa, la tapa de secado y el respaldo al final: los listones de
+  apoyo van antes que la tapa y la tapa de secado después de ella, porque sale de su muesca. Esas maderas (`aMedida` en el modelo, ver
+  `src/engine/aMedida.js`) llegan celestes y la barra suma el chip «A medida» y una línea que dice qué se midió. `check-secuencia.mjs`
+  vigila ese orden y que ninguna madera quede sin vía libre.
 
 ## Colores a mano
 

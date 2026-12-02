@@ -354,6 +354,11 @@ export default {
     tornillos: '{{texto}} ({{cara}} to {{canto}}), screwed in from {{lado}}.',
     masUniones_one: 'And {{count}} more joint.',
     masUniones_other: 'And {{count}} more joints.',
+    aMedida: 'Cut to fit',
+    aMedidaTexto: {
+      frentes: 'This part was cut by measuring the real opening, against what is already assembled.',
+      van: 'This part was cut with the furniture already fixed in the van.',
+    },
     finPaso: 'Step finished.',
     finMueble: 'Unit assembled.',
     jugar: 'Play',

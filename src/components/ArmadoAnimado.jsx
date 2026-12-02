@@ -17,6 +17,7 @@ const INDICE = { x: 0, y: 1, z: 2 };
 const ARRIBA = new THREE.Vector3(0, 1, 0);
 const ENTRA = 46; // desde cuántos mm afuera de la cara empieza a entrar cada tornillo
 const VUELTAS = 4;
+const COLOR_A_MEDIDA = '#9ccbe6'; // la madera que se corta a medida llega celeste, como en el plano de placas
 
 // La madera que llega: flota o se desliza desde afuera hasta su lugar, con un contorno rosa en el lugar donde va a quedar
 function Vuelo({ rep, ev, parte, color, bordes }) {
@@ -177,7 +178,7 @@ export default function ArmadoAnimado({ rep, seq, indice, data, colorDe, bordeDe
   const ev = seq.eventos[indice];
   const parte = useMemo(() => (ev && ev.tipo === 'pieza' ? data.partes.find((p) => p.id === ev.id) : null), [ev, data]);
   if (!ev) return null;
-  if (ev.tipo === 'pieza' && parte) return <Vuelo key={`${indice}`} rep={rep} ev={ev} parte={parte} color={colorDe(parte)} bordes={bordeDe(parte)} />;
+  if (ev.tipo === 'pieza' && parte) return <Vuelo key={`${indice}`} rep={rep} ev={ev} parte={parte} color={parte.aMedida ? COLOR_A_MEDIDA : colorDe(parte)} bordes={bordeDe(parte)} />;
   if (ev.tipo === 'tornillos') return <Atornillado key={`${indice}`} rep={rep} ev={ev} data={data} />;
   return null;
 }
