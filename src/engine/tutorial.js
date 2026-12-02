@@ -324,7 +324,7 @@ function generales(cfg) {
       'Pretaladrá siempre: 4 mm pasante y avellanado en la pieza de cara; 2,5 a 3 mm en el canto de la otra, a unos 30 mm de profundidad. Sin pretaladrar el contrachapado se abre.',
       'Primer tornillo a 30 mm del extremo, después uno cada 150 mm (120 mm en cajones). Nunca a menos de 10 mm de un borde.',
       'Cola en las dos superficies, apretá con sargentos, escuadrá con la diagonal (las dos diagonales tienen que dar lo mismo) y sacá la cola que rebalsa con trapo húmedo antes de que seque.',
-      'Los cantos que quedan a la vista, lijalos y sellalos. Los de las zonas con agua (bidones, fregadero, cajón de agua) sellalos con cola o barniz antes de armar.',
+      'Los cantos que quedan a la vista, lijalos y sellalos. Los de las zonas con agua (bidones, fregadero, bomba y tubos) sellalos con cola o barniz antes de armar.',
     ],
     seguridad: [
       'Antes de taladrar el piso o una pared de la van mirá qué hay del otro lado (cañerías de combustible, cables, freno). Un tornillo de más largo que el listón del piso puede perforar la chapa o un cable.',
@@ -374,7 +374,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Con sierra circular apoyá la cara linda hacia abajo; con caladora, hacia arriba. Así no astilla donde se ve.',
       'Cortá primero las tiras de la hoja a lo ancho y después cada tira a lo largo, como dice el plano.',
       'Rotulá cada pieza con su id (TRA-xx) en la cara que va por dentro, apenas la cortás. Con tantas piezas parecidas es la única forma de no confundirse.',
-      'Lijá los cantos que quedan a la vista (frentes, tapa, zócalos) y sellá los de bidones, fregadero y cajón de agua.',
+      'Lijá los cantos que quedan a la vista (frentes, tapa, zócalos) y sellá los de bidones y fregadero.',
       ...(aMedidaTodas.length
         ? [
             `Cortá ahora solo la estructura: costados, divisores, bases, estantes, zócalos, apoyos, marcos (montantes y travesaños) y las cajas de los cajones. Las piezas marcadas «a medida» (celestes en el plano de placas: ${aMedidaTodas.map((q) => q.id).join(', ')}) NO las cortes todavía: se miden y se cortan contra lo que ya armaste, en el paso «Cortar a medida» y en el de la tapa. Dejá su lugar de la hoja sin cortar.`,
@@ -564,6 +564,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const tapa = por(/^Tapa \(un solo tablero\)/)[0];
   const puertaL = por(/^Puerta lateral/)[0];
   const puertaB = por(/^Puerta de los bidones/)[0];
+  const puertaF = por(/^Puerta bajo el fregadero/)[0];
   const aMedFrentes = aMedidaDe('frentes');
   if (aMedFrentes.length) {
     pasos.push({
@@ -586,12 +587,15 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
-    intro: 'Hay dos puertas con bisagras de cazoleta: la de los bidones (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
+    intro: 'Hay tres puertas con bisagras de cazoleta: la de los bidones y la de servicio bajo el fregadero (las dos con la bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
       puertaB
         ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde izquierdo.`
         : 'Puerta de los bidones: dos bisagras sobre el canto de la derecha.',
+      puertaF
+        ? `Puerta bajo el fregadero (${puertaF.id}): da a la bomba y a los tubos de PVC (ya no hay cajón ahí). Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaF.sy)} mm, a 60 mm de cada punta. El botón queda cerca del borde izquierdo.`
+        : 'Puerta bajo el fregadero: dos bisagras sobre el canto de la derecha.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',

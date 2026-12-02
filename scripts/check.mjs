@@ -684,7 +684,7 @@ function L_E() {
   exigir(apoyos.length === 6 && apoyos.every((p) => p.y === 0 && Math.abs(p.sy - L.yBase) < 0.5), 'deberían ser 6 apoyos que llenan el hueco entre el piso y la base');
   exigir(apoyos.every((p) => p.mat === 'l47x10' && Math.abs(p.sz - 47) < 0.01 && Math.abs(p.sy - 10) < 0.01), 'las vigas del piso son de 47 x 10 mm, acostadas');
   const delanteras = tra.filter((p) => / - delantera$/.test(p.nombre));
-  exigir(delanteras.length === 2, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
+  exigir(delanteras.length === 1, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
   for (const d of delanteras) {
     const nom = d.nombre.replace(/ - delantera$/, '');
     const lat = tra.find((p) => p.nombre === `${nom} - lateral`);
@@ -713,8 +713,8 @@ function L_E() {
   // Piezas que se cortan a medida, contra lo armado: solo lo que depende de cómo quedó la estructura, con su medida en bruto en el plano
   const amed = data.partes.filter((p) => p.aMedida);
   exigir(amed.length === 9 && amed.every((p) => p.grupo === 'Mueble trasero'), `deberían ir a medida 9 piezas del mueble trasero, hay ${amed.length}`);
-  const esperadas = [/^Tapa \(un solo tablero\)$/, /^Tapa de secado \(/, /^Tabla de respaldo/, /^Frente fijo del eléctrico/, /^Frente cocina - plancha fija/, /^Frente cajón de cubiertos/, /^Frente cajón bajo el fregadero/, /^Puerta de los bidones/, /^Puerta lateral/];
-  exigir(esperadas.every((re) => amed.filter((p) => re.test(p.nombre)).length === 1), 'deberían ir a medida la tapa, la tapa de secado, el respaldo, las dos planchas fijas, los dos frentes de cajón y las dos puertas');
+  const esperadas = [/^Tapa \(un solo tablero\)$/, /^Tapa de secado \(/, /^Tabla de respaldo/, /^Frente fijo del eléctrico/, /^Frente cocina - plancha fija/, /^Frente cajón de cubiertos/, /^Puerta bajo el fregadero/, /^Puerta de los bidones/, /^Puerta lateral/];
+  exigir(esperadas.every((re) => amed.filter((p) => re.test(p.nombre)).length === 1), 'deberían ir a medida la tapa, la tapa de secado, el respaldo, las dos planchas fijas, el frente del cajón y las tres puertas');
   exigir(!data.partes.some((p) => p.aMedida && /^(Costado|Divisor|Base|Estante|Zócalo|Apoyo|Fondo|Frente [a-zé]+ - (montante|travesaño))/.test(p.nombre)), 'la estructura (costados, divisores, bases, estantes, marcos) no va a medida: se corta primero');
   exigir(amed.every((p) => ['frentes', 'van'].includes(p.aMedida.momento) && /El modelo da/.test(p.aMedida.medir) && p.aMedida.margen.length === 2), 'cada pieza a medida debería traer el momento, el margen y qué medir');
   const itemsPlan = Object.values(plan.planPlacas).flatMap((res) => res.hojas.flatMap((h) => h.tiras.flatMap((t) => t.items)));
@@ -741,8 +741,8 @@ function L_E() {
 {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
-    'TRA-01': 'lateral', 'TRA-16': 'frente', 'TRA-19': 'frente', 'TRA-48': 'frente', 'TRA-28': 'interior', 'TRA-29': 'interior', 'TRA-41': 'liston', 'TRA-13': 'horizontal',
-    'TRA-45': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
+    'TRA-01': 'lateral', 'TRA-16': 'frente', 'TRA-19': 'frente', 'TRA-43': 'frente', 'TRA-28': 'interior', 'TRA-29': 'interior', 'TRA-41': 'liston', 'TRA-13': 'horizontal',
+    'TRA-36': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
     'DER-02': 'lateral', 'DER-01': 'interior', 'DER-34': 'interior', 'DER-38': 'horizontal', 'DER-40': 'frente',
   };
   for (const [id, r] of Object.entries(esperado)) exigir(rol(id) === r, `${id} debería ser ${r} y es ${rol(id)}`);
@@ -769,8 +769,8 @@ function L_E() {
   const ab = planAbrir(data);
   const cajones = new Set(Object.values(ab.porParte).filter((m) => m.tipo === 'cajon'));
   const puertas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'puerta');
-  exigir(cajones.size === 4, `deberían abrirse 5 cajones y se abren ${cajones.size}`);
-  exigir(puertas.length === 4, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
+  exigir(cajones.size === 3, `deberían abrirse 3 cajones y se abren ${cajones.size}`);
+  exigir(puertas.length === 5, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
   // Con las puertas abiertas (giran 100 grados sobre su bisagra) ninguna hoja puede cruzarse con la hoja de otra puerta
   {
     const hoja = (q, m) => {
@@ -822,9 +822,9 @@ function L_E() {
   const pBid = data.partes.find((q) => q.id === 'TRA-24');
   exigir(pBid && /^Puerta de los bidones/.test(pBid.nombre) && bidonesP && Math.abs(bidonesP.pivote[0] - (pBid.x + pBid.sx)) < 1.5, 'la puerta de los bidones debería girar sobre su borde derecho');
   // La puerta lateral gira sobre el borde del lado del mamparo y se abre hacia el pasillo de la van
-  const lateralP = ab.porParte['TRA-48'];
-  const lat = data.partes.find((q) => q.id === 'TRA-48');
-  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-48 debería ser la puerta lateral del compartimento eléctrico');
+  const lateralP = ab.porParte['TRA-43'];
+  const lat = data.partes.find((q) => q.id === 'TRA-43');
+  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-43 debería ser la puerta lateral del compartimento eléctrico');
   exigir(lateralP && Math.abs(lateralP.pivote[1] - (lat.z + lat.sz)) < 3, 'la puerta lateral debería girar sobre su borde del lado del mamparo');
 }
 

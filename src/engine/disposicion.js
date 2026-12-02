@@ -8,7 +8,7 @@
 //      y la heladera de tapa arriba, con la tapa y el panel táctil asomando sobre la mesada
 //   K  cocina (500 mm, angosta): el anafe portátil a cartucho fijo en un nido abierto al pasillo, bajo la tapa de secado (una plancha que se abre
 //      hacia arriba, con bisagra atrás), y debajo un cajón de cubiertos
-//   W  agua (500 mm): fregadero arriba, cajón bajo el fregadero y los bidones al piso (salen de costado, por una tapa abatible)
+//   W  agua (500 mm): fregadero arriba, una puerta de servicio bajo el fregadero (bomba y tubos) y los bidones al piso (salen de costado, por una tapa abatible)
 //
 // La cama (superficie a 400 mm, 1800 mm de largo) termina contra el frente de la sección E. Al compartimento eléctrico se
 // entra por una puerta en el costado izquierdo; lo que está sobre la cama queda a la vista.
@@ -192,10 +192,7 @@ export function disposicionTrasero(cfg) {
   // tapa abatible en el costado derecho que queda frente a la puerta corrediza de la van (solo se abre con esa puerta abierta). Van girados
   // (el largo a lo ancho del mueble) y uno detrás del otro; la canilla y la boca miran a la tapa. El de agua limpia va atrás, cerca de la
   // bomba; el de aguas grises, adelante. Por delante queda una puerta común, para llegar a las mangueras y a la canilla del bidón.
-  const W = {
-    anchoCajon: hueco.W.x1 - hueco.W.x0 - 26, // el cajón que queda bajo el fregadero
-    xCajon: hueco.W.x0 + 13,
-  };
+  const W = {};
   const canBid = bid.canilla ?? 0;
   const sepBid = 5;
   W.yPisoBidones = yPiso + tb; // cara de arriba del piso deslizante, donde apoyan los bidones
@@ -216,14 +213,13 @@ export function disposicionTrasero(cfg) {
   };
   // La abertura de la puerta corrediza de la van termina antes del mamparo: lo que sobra de calado detrás de ahí no pasa
   W.zPuertaFin = van.largo - (van.puertaLateral ? van.puertaLateral.desdeMamparo : 0);
-  W.yCajonFregadero = 510;
-  W.altoCajonFregadero = 120;
-  W.fondoCajonFregadero = 260;
+  // Bajo el fregadero ya no hay cajón (se sacó): queda el espacio para los tubos de PVC y la bomba, con una puerta de servicio en el frente
+  W.yPuertaFregadero = 510;
   // El fregadero y la canilla se acomodan desde el borde izquierdo de la sección de agua
   W.xFregadero = sec.W.x0 + 25;
   W.xCanilla = W.xFregadero + eq.fregadero.x + 30;
   W.xBomba = sec.W.x0 + 250;
-  W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 345, sx: 164, sy: 80, sz: 90 }; // sobre el estante, atrás del cajón bajo el fregadero
+  W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 345, sx: 164, sy: 80, sz: 90 }; // sobre el estante, bajo el fregadero
 
   return { t, tb, td, zF, zFL, zB, zIn, zFondo, x1, yBase, yPiso, yTapa, d1, d2, yCamaSup, yCamaInf, yTopeBajo, yInicioAlto, sec, hueco, E, K, W };
 }

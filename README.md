@@ -4,7 +4,7 @@ Proyecto React + three.js para diseñar los 3 muebles de la Citroën Jumpy y su 
 con la distribución de la foto de referencia: mueble trasero cruzado de pared a pared detrás de los asientos
 (de izquierda a derecha: eléctrico al piso con la batería, inversor, DC-DC y fusibles, y sobre la cama el
 panel y los enchufes arriba; cocina con el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado y un cajón de cubiertos debajo, al centro; y agua con
-fregadero y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
+fregadero arriba, una puerta de servicio para la bomba y los tubos, y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
 esquinas redondeadas y ranuras en peine, varillas sobre correderas, costados fijos con una puerta que baja y portales en U que salen con la extensión), y mueble
 derecho con cajones, alacena y mesa plegable.
 
@@ -28,7 +28,7 @@ Abrir la dirección que muestra Vite (normalmente http://localhost:5173).
 - Plano de cortes por hoja, con los pasos de corte para sierra circular.
 - Cortes en dos tandas (mueble trasero): la estructura (costados, divisores, bases, estantes, marcos y cajas) se corta primero con las
   medidas del modelo, y lo que depende de cómo quedó armada se corta al final, midiendo lo real: la tapa, la tapa de secado, la tabla de
-  respaldo, las dos planchas fijas, los dos frentes de cajón y las dos puertas (`src/engine/aMedida.js`: la tabla de reglas con qué medir y
+  respaldo, las dos planchas fijas, el frente del cajón y las tres puertas (`src/engine/aMedida.js`: la tabla de reglas con qué medir y
   cuánto margen). En el plano de placas esas piezas salen celestes y punteadas, en bruto (la tapa con 20 mm más de largo y 10 mm más de
   fondo para recortarla contra las paredes), con su ficha ("Se corta a medida, contra lo armado") y dos pasos en el tutorial: «Cortar a
   medida: planchas fijas, frentes y puertas» (con los marcos y las cajas armadas) y la tabla «Qué medir con el mueble en la van» en
@@ -147,7 +147,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   alto x 18,5 cm de profundidad, vigas sin aislar de 22 cm, puerta lateral de 98 cm (queda 9 cm antes de la mampara) y
   84 cm desde lo alto del pasarruedas hasta el techo construible. La mampara entre los asientos ya no está: tenía una curva con
   10 cm libres abajo que se usan para pasar el cable largo.
-- Medidas de la batería de 150 Ah, inversor, DC-DC, caja de fusibles, batería del auto y bidones (estimadas; el fregadero entero está medido: 365 x 414 mm, ancho x fondo, y su alto sigue estimado).
+- Medidas de la batería de 150 Ah, inversor, DC-DC, caja de fusibles, batería del auto y bidones (estimadas; el fregadero entero está medido: 365 x 414 mm, ancho x fondo, y la profundidad de su cubeta, de 180 mm, es una estimación de foto).
 - Medidas de los disyuntores de 150 A (80 x 45 x 70 mm, estimadas, se montan con la palanca hacia arriba), de la almohadilla (150 x 150 x 3 mm), del aislante (305 x 10 x 230 mm) y del termostato (60 x 35 x 22 mm), y la potencia del calefactor (30 W, un quinto del tiempo encendido, 8 horas por día).
 - Potencia del inversor (se supuso 1000 W) y consumo de las tiras LED (9,6 W por metro, 4 horas por día cada una).
 - Qué hace cada uno de los 5 interruptores (supuesto: luces centrales del techo, luces laterales del techo, lámpara flexible,
@@ -182,7 +182,8 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   (TRA-33), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-34 y 35). Salen de
   costado por una tapa abatible (TRA-32, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
   (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Por delante queda una puerta común (TRA-24, bisagra a la
-  derecha) para llegar a las mangueras. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
+  derecha) para llegar a las mangueras. Bajo el fregadero ya no hay cajón (se sacó): sobre el estante de los bidones quedan la bomba y los tubos
+  de PVC, y su frente (TRA-26) es una puerta de servicio con bisagra a la derecha. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
   abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
   atrás no pasa, el modelo avisa. Un guardado viejo pasa solo a la numeración nueva (`idMigrado`, `IDS_VERSION`; la 5 es la del nido del anafe).
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.
@@ -193,7 +194,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-16, 590 x 815 x 15 mm), sin puertas ni
   cajones. Reemplaza a los dos frentes fijos, al tablero y al travesaño de arriba, que eran piezas aparte. Lleva los huecos del panel, de los
   enchufes y de las dos rejillas (se marcan con las piezas en la mano) y se saca con tornillos para llegar al compresor.
-- Tabla de respaldo (TRA-52, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+- Tabla de respaldo (TRA-47, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
   agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
   no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
@@ -207,13 +208,13 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   puerta ni tapa: arriba del travesaño de 25 mm (TRA-21) se ve el anafe por debajo de la tapa. Con el fondo inclinado, a 760 mm de altura hay
   473 mm de fondo: el anafe (470 x 295 x 80 mm como máximo) entra con 3 mm de luz, y un Primus Kinjia de unos 475 mm no entra. Medir el real
   antes de cortar el estante. Entre los montantes hay 300 mm: el anafe mide 295.
-  La tapa de secado es una sola plancha (TRA-49, de 296 x 469 mm) que sale de una muesca de la tapa (TRA-13), abierta al frente, entre los
+  La tapa de secado es una sola plancha (TRA-44, de 296 x 469 mm) que sale de una muesca de la tapa (TRA-13), abierta al frente, entre los
   montantes. Cuelga de una bisagra continua en el borde de atrás, sobre la cara de arriba, y apoya a cada lado en un listón pegado bajo la
-  tapa (TRA-50 y 51). Cerrada es mesada para secar los platos; abierta queda parada a 90° contra la tabla de respaldo (TRA-52), con un
+  tapa (TRA-45 y 46). Cerrada es mesada para secar los platos; abierta queda parada a 90° contra la tabla de respaldo (TRA-47), con un
   compás, y llega a unos 1320 mm del piso. Eso pasa la pared (1265 mm, `van.alto`), pero el techo de la van es un arco: en el centro está
   más alto. Por eso hay un dato aparte, `van.altoCentro` (1400 mm por defecto, ESTIMADO: medir del piso al techo sobre el mueble), que
   usa solo la tapa abierta; las luces, los cables y el límite de las piezas siguen con la altura de pared. No lleva botón: se levanta con el
-  dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-20, 28 a 31 y 46; por ahí viajan los cartuchos) y una plancha fija
+  dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-20, 28 a 31 y 42; por ahí viajan los cartuchos) y una plancha fija
   (TRA-19, de la base al cajón). `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
   el frente del nido quede abierto y que la tapa entre en la muesca con 2 mm de luz y abierta no corte la tabla de respaldo ni toque el techo.
   Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de abajo de la tapa de
@@ -221,7 +222,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   a la tapa parada: probar con la más grande.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
 - Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
-  fregadero 365 de ancho x 414 de fondo (medidos por Marco, con el borde), bidones de 20 L de 416 x 190 x 408 mm (el grosor está medido).
+  fregadero 365 de ancho x 414 de fondo (medidos por Marco, con el borde), bidones de 20 L de 416 x 190 x 430 mm (el grosor y el alto están medidos, el alto aproximado).
 - Cocinar con un anafe a cartucho dentro de la van produce monóxido: usarlo con la claraboya abierta y con detector de monóxido de carbono.
 - La cama no lleva cajones: cada ventana de los costados la cierra una puerta con bisagras de cazoleta en el borde de abajo que baja hasta el piso, como en las fotos de referencia (Standard Sliding Bed B120). Detrás queda el hueco de guardado del módulo.
 - La cama es como la del instructivo (paso 10): dos módulos, uno de 120 cm (cabecera) y otro de 60 cm (pie), unidos con dos

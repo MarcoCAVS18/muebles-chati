@@ -293,7 +293,7 @@ export function trasero(ctx, G) {
     marco: 'Frente agua',
     huecos: [
       { nombre: 'Puerta de los bidones (bisagra a la derecha)', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc' },
-      { nombre: 'Frente cajón bajo el fregadero', y0: W.yCajonFregadero, y1: 760 },
+      { nombre: 'Puerta bajo el fregadero (bisagra a la derecha)', y0: W.yPuertaFregadero, y1: 760, color: '#b3e5fc' },
     ],
   });
 
@@ -357,18 +357,6 @@ export function trasero(ctx, G) {
       sz: b.sz,
     });
   }
-  cajon(ctx, {
-    grupo: G,
-    nombre: 'Cajón bajo el fregadero',
-    x: W.xCajon,
-    y: W.yCajonFregadero,
-    z: zIn + tb,
-    ancho: W.anchoCajon,
-    alto: W.altoCajonFregadero,
-    fondo: W.fondoCajonFregadero,
-    dir: 'z-',
-    fino: true,
-  });
 
   // Apoyos bajo la base: la base queda a yBase del piso, y sin apoyo se pandea con la carga de los bidones y la batería.
   // Son vigas acostadas (47 de ancho y 10 de alto) en el sentido del ancho del mueble: adelante, al medio y atrás. Cruzan los
@@ -402,7 +390,6 @@ export function trasero(ctx, G) {
   // Va delante de los laterales, ancho completo; el frente (que cierra a ras del marco) se atornilla a él desde adentro.
   const delantera = (nombre, x, y, ancho, alto) => P(`${nombre} - delantera`, x, y, zIn, ancho, alto, tb, 'medio');
   delantera(K.cajon.nombre, K.xCajon, K.cajon.y0 + 5, K.anchoCajon, K.cajon.y1 - K.cajon.y0 - 25);
-  delantera('Cajón bajo el fregadero', W.xCajon, W.yCajonFregadero, W.anchoCajon, W.altoCajonFregadero);
   // Puerta del costado izquierdo: es la pieza que sale del calado del costado, con 2 mm de luz. Se ve al abrir la puerta lateral
   // de la van y deja a la vista la batería y todos los equipos. Abre hacia afuera, con la bisagra del lado del mamparo.
   {
@@ -431,7 +418,7 @@ export function trasero(ctx, G) {
   bt(`Frente ${K.cajon.nombre.toLowerCase()}`, centro(hueco.K), (K.cajon.y0 + K.cajon.y1) / 2, zF);
   // La puerta de los bidones tiene la bisagra a la derecha (del lado de la van): el botón va cerca del borde izquierdo
   bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
-  bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
+  bt('Puerta bajo el fregadero (bisagra a la derecha)', hueco.W.x0 + 2 + 45, (W.yPuertaFregadero + 760) / 2, zF);
 
   // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-13) y queda a ras con ella. Cuelga de una bisagra continua en el
   // borde de atrás, sobre la cara de arriba, y se levanta por el frente con el dedo, por la agarradera: abierta queda parada (90°) contra la
@@ -506,7 +493,7 @@ export function trasero(ctx, G) {
   );
 
   // Herrajes
-  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 4, 'Dos en la puerta de los bidones (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta de los bidones (bisagra a la derecha), dos en la puerta bajo el fregadero y dos en la puerta lateral del compartimento eléctrico');
   ctx.herraje(G, 'Bisagra continua (de piano) de 300 mm', 1, 'Tapa de secado: en el borde de atrás y sobre la cara de arriba (a ras con la tapa, fresada 1 mm si querés que no sobresalga). Abierta pasa de 90°: que abra 180°');
   ctx.herraje(G, 'Compás o brazo limitador para tapa', 1, 'Traba la tapa de secado parada (90°): sin él se cierra sola sobre las ollas');
   ctx.herraje(G, 'Cinta con hebilla (o ganchos) para fijar el anafe', 2, 'Sujeta el anafe al estante del nido: se suelta para sacarlo a limpiar');
@@ -578,7 +565,7 @@ export function trasero(ctx, G) {
     nombre: 'Bomba de agua 12 V',
     ...W.bomba,
     color: '#26a69a',
-    nota: 'Sobre el estante de los bidones, atrás del cajón bajo el fregadero',
+    nota: 'Sobre el estante de los bidones, bajo el fregadero',
   });
   E_({
     id: 'canilla',

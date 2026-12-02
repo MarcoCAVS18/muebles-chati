@@ -15,7 +15,9 @@ export const STOCK_VERSION = 3;
 // 6: las dos alas de la tapa de secado pasan a ser una sola plancha (TRA-51): los dos listones son TRA-52 y 53 y la tabla de respaldo, TRA-54.
 // 7: las dos bases (TRA-04 y 05) pasan a ser una sola base (TRA-04) y los dos fondos (TRA-03 y 41) una sola plancha (TRA-03): las maderas
 //    entre la base y el fondo viejo se corren un lugar y las de después, dos.
-export const IDS_VERSION = 7;
+// 8: se saca el cajón bajo el fregadero (su caja, TRA-36 a 39, y su delantera, TRA-47) y su frente pasa a ser una puerta (sigue TRA-26): las
+//    vigas del piso son TRA-36 a 41 y las maderas de después se corren cuatro lugares, o cinco las que van detrás de la delantera.
+export const IDS_VERSION = 8;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -69,6 +71,12 @@ export function idMigrado(id, desde = 1) {
       else if (n === 41) n = 3;
       else if (n >= 6 && n <= 40) n -= 1;
       else if (n >= 42) n -= 2;
+    }
+    // 7 a 8: se va el cajón bajo el fregadero (la caja, TRA-36 a 39, y su delantera, TRA-47)
+    if (desde < 8) {
+      if ((n >= 36 && n <= 39) || n === 47) return null;
+      if (n >= 40 && n <= 46) n -= 4;
+      else if (n >= 48) n -= 5;
     }
     return con('TRA', n);
   }
