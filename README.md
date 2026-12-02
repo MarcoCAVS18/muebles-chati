@@ -179,7 +179,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-17, 590 x 815 x 15 mm), sin puertas ni
   cajones. Reemplaza a los dos frentes fijos, al tablero y al travesaño de arriba, que eran piezas aparte. Lleva los huecos del panel, de los
   enchufes y de las dos rejillas (se marcan con las piezas en la mano) y se saca con tornillos para llegar al compresor.
-- Tabla de respaldo (TRA-55, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+- Tabla de respaldo (TRA-54, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
   agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
   no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
@@ -193,15 +193,18 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   puerta ni tapa: arriba del travesaño de 25 mm (TRA-22) se ve el anafe por debajo de la tapa. Con el fondo inclinado, a 760 mm de altura hay
   473 mm de fondo: el anafe (470 x 295 x 80 mm como máximo) entra con 3 mm de luz, y un Primus Kinjia de unos 475 mm no entra. Medir el real
   antes de cortar el estante. Entre los montantes hay 300 mm: el anafe mide 295.
-  La tapa de secado son dos alas (TRA-51 y 52, de 147 x 470 mm) que salen de una muesca de la tapa (TRA-14), abierta al frente, entre los
-  montantes. Cada una cuelga de una bisagra continua en el borde de afuera, sobre la cara de arriba, y apoya en un listón pegado bajo la
-  tapa (TRA-53 y 54). Cerradas son mesada para secar los platos; abiertas (100°, con un compás) suben unos 145 mm sobre la tapa y dejan
-  cocinar (no pasan del techo de la van, 1265 mm: una sola tapa con bisagra atrás, de unos 450 mm, abierta a 90° llegaría a 1301). No llevan botón: se levantan con el
+  La tapa de secado es una sola plancha (TRA-51, de 296 x 469 mm) que sale de una muesca de la tapa (TRA-14), abierta al frente, entre los
+  montantes. Cuelga de una bisagra continua en el borde de atrás, sobre la cara de arriba, y apoya a cada lado en un listón pegado bajo la
+  tapa (TRA-52 y 53). Cerrada es mesada para secar los platos; abierta queda parada a 90° contra la tabla de respaldo (TRA-54), con un
+  compás, y llega a unos 1320 mm del piso. Eso pasa la pared (1265 mm, `van.alto`), pero el techo de la van es un arco: en el centro está
+  más alto. Por eso hay un dato aparte, `van.altoCentro` (1400 mm por defecto, ESTIMADO: medir del piso al techo sobre el mueble), que
+  usa solo la tapa abierta; las luces, los cables y el límite de las piezas siguen con la altura de pared. No lleva botón: se levanta con el
   dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-21, 29 a 32 y 48; por ahí viajan los cartuchos) y una plancha fija
   (TRA-20, de la base al cajón). `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
-  el frente del nido quede abierto y que las alas entren en la muesca con 2 mm de luz y abiertas no toquen la heladera ni el techo.
-  Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de adentro de las alas
-  con chapa de acero inoxidable o aluminio.
+  el frente del nido quede abierto y que la tapa entre en la muesca con 2 mm de luz y abierta no corte la tabla de respaldo ni toque el techo.
+  Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de abajo de la tapa de
+  secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio. La olla de la hornalla de atrás queda pegada
+  a la tapa parada: probar con la más grande.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
 - Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
   fregadero 340 de ancho x 400 de fondo, bidones de 20 L de 416 x 190 x 408 mm (el grosor está medido).

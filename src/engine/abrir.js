@@ -5,7 +5,7 @@
 const EJE = { x: 0, y: 1, z: 2 };
 const GIRO_PUERTA = (100 * Math.PI) / 180;
 const GIRO_TAPA = Math.PI / 2; // la puerta con bisagras abajo queda horizontal
-const GIRO_ALA = (100 * Math.PI) / 180; // las alas de la tapa de secado suben y quedan un poco inclinadas hacia afuera
+const GIRO_TAPA_SECADO = Math.PI / 2; // la tapa de secado sube y queda parada contra la tabla de respaldo
 const RECORRIDO_MAX = 240;
 
 // Une el frente con las maderas de su caja: "Frente cajón de cocina 1" y "Cajón de cocina 1 - lateral" son el mismo cajón
@@ -20,16 +20,15 @@ export function llaveCajon(nombre) {
 // Devuelve { porParte, porDeco, porEquipo }: para cada id, un cajón { tipo, v } (desplazamiento total en mm)
 // o una puerta { tipo, pivote: [x, z], giro } (giro en radianes alrededor del eje vertical) o una tapa que baja
 // { tipo: 'tapa', pivote: [x, y], giro } (eje horizontal paralelo a z) o { tipo: 'tapaX', pivote: [y, z], giro } (eje paralelo a x).
-// Las alas de la tapa de secado (bisagraTecho) giran sobre el borde de afuera, por la cara de arriba, y suben: no llevan botón, se levantan con el dedo.
+// La tapa de secado (bisagraTecho 'z+') gira sobre su borde de atrás, por la cara de arriba, y sube: no lleva botón, se levanta con el dedo.
 // Lo que va guardado dentro de un cajón (los equipos con la clave de ese cajón) sale con él.
 export function planAbrir(data) {
   const porParte = {};
   const porDeco = {};
   const porEquipo = {};
   for (const p of data.partes) {
-    if (!p.bisagraTecho) continue;
-    const izq = p.bisagraTecho === 'x-';
-    porParte[p.id] = { tipo: 'tapa', pivote: [izq ? p.x : p.x + p.sx, p.y + p.sy], giro: (izq ? 1 : -1) * GIRO_ALA };
+    if (p.bisagraTecho !== 'z+') continue;
+    porParte[p.id] = { tipo: 'tapaX', pivote: [p.y + p.sy, p.z + p.sz], giro: GIRO_TAPA_SECADO };
   }
   for (const d of data.decos) {
     if (d.forma !== 'boton') continue;

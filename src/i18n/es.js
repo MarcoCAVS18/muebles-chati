@@ -377,6 +377,7 @@ export default {
       ancho: 'Ancho de piso',
       largo: 'Largo de piso',
       alto: 'Alto de pared',
+      altoCentro: 'Alto en el centro del techo',
       margenTrasero: 'Margen trasero (baúl)',
       archInicio: 'Pasarruedas: inicio desde atrás',
       archLargo: 'Pasarruedas: largo',

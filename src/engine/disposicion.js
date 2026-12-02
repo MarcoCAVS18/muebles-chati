@@ -6,8 +6,8 @@
 //   E  eléctrico (hoy 500 mm de fondo, como las otras; antes era una L de 570 mm): al piso la batería acostada, el inversor, el DC-DC y los
 //      fusibles, bajo el plano de la cama; sobre la cama, el tablero con interruptores y enchufes
 //      y la heladera de tapa arriba, con la tapa y el panel táctil asomando sobre la mesada
-//   K  cocina (500 mm, angosta): el anafe portátil a cartucho fijo en un nido abierto al pasillo, bajo la tapa de secado (dos alas que se abren
-//      hacia arriba), y debajo un cajón de cubiertos
+//   K  cocina (500 mm, angosta): el anafe portátil a cartucho fijo en un nido abierto al pasillo, bajo la tapa de secado (una plancha que se abre
+//      hacia arriba, con bisagra atrás), y debajo un cajón de cubiertos
 //   W  agua (500 mm): fregadero arriba, cajón bajo el fregadero y los bidones al piso (salen de costado, por una tapa abatible)
 //
 // La cama (superficie a 400 mm, 1800 mm de largo) termina contra el frente de la sección E. Al compartimento eléctrico se
@@ -139,7 +139,7 @@ export function disposicionTrasero(cfg) {
 
   // --- Sección K: cocina ---
   // Sin guardado ni puerta: el anafe va fijo (enganchado) en un nido abierto al pasillo, un poco por debajo del tope del mueble, acostado sobre
-  // un estante. Lo cubre la tapa de secado: dos alas que salen de la tapa (TRA-14) y se abren hacia arriba, de modo que cerradas son mesada
+  // un estante. Lo cubre la tapa de secado: una plancha que sale de la tapa (TRA-14) y se abre hacia arriba, de modo que cerrada es mesada
   // para secar los platos y abiertas dejan cocinar. El frente del nido queda a la vista (sin tapa ni puerta), así que el anafe se ve por
   // debajo de la tapa de secado. Debajo del nido queda un cajón de cubiertos y, más abajo, un volumen cerrado con una plancha fija.
   const ana = eq.anafe;
@@ -167,18 +167,21 @@ export function disposicionTrasero(cfg) {
   const yPisoCaj = K.cajon.y0 + 5 + tb; // cara de arriba del piso del cajón
   const zTrasCaj = zIn + tb + K.fondoCajonCocina - tb; // cara de adelante de la trasera del cajón
   K.cartuchos = [0, 1].map((i) => ({ x: K.xCajon + tb + 8 + i * (cart.x + 10), y: yPisoCaj, z: zTrasCaj - 6 - cart.z }));
-  // Tapa de secado: una muesca de la tapa, abierta al frente, entre los montantes. De ahí salen las dos alas, con bisagra en el borde de afuera
-  // (una a cada lado), que suben hacia arriba. Cerradas quedan a ras de la tapa; 2 mm de luz a los lados y atrás
-  const luzAla = 2;
-  const zFinMuesca = zFinK(yTapa) - luzAla; // la muesca llega hasta 2 mm antes del fondo
+  // Tapa de secado: una muesca de la tapa, abierta al frente, entre los montantes. De ahí sale una sola plancha, con bisagra atrás (sobre la cara
+  // de arriba), que sube hasta quedar parada contra la tabla de respaldo. Cerrada queda a ras de la tapa; 2 mm de luz a los lados y atrás
+  const luzTapa = 2;
+  const zFinMuesca = zFinK(yTapa) - luzTapa; // la muesca llega hasta 2 mm antes del fondo
   K.muesca = { x0: hueco.K.x0, x1: hueco.K.x1, z0: zFL, z1: zFinMuesca };
-  const anchoAla = (K.muesca.x1 - K.muesca.x0 - 2 * luzAla - luzAla) / 2;
-  K.alas = [
-    { nombre: 'Tapa de secado, ala izquierda (bisagra a la izquierda)', lado: 'izq', x: K.muesca.x0 + luzAla, sx: anchoAla },
-    { nombre: 'Tapa de secado, ala derecha (bisagra a la derecha)', lado: 'der', x: K.muesca.x1 - luzAla - anchoAla, sx: anchoAla },
-  ].map((a) => ({ ...a, z: zFL, sz: zFinMuesca - luzAla - zFL }));
-  K.alaAltoAbierta = anchoAla; // cuánto sube el ala abierta sobre la tapa (sin contar la inclinación hacia afuera)
-  // Listones que sostienen el borde de afuera de cada ala, debajo de la tapa: 15 mm van contra la tapa y 15 sobresalen hacia la muesca
+  K.tapaSecado = {
+    nombre: 'Tapa de secado (bisagra atrás)',
+    x: K.muesca.x0 + luzTapa,
+    sx: K.muesca.x1 - K.muesca.x0 - 2 * luzTapa,
+    z: zFL,
+    sz: zFinMuesca - luzTapa - zFL,
+  };
+  K.alturaTapaAbierta = tr.alto + K.tapaSecado.sz; // parada a 90°, el borde de adelante llega a esta altura desde el piso
+  K.techoCentro = van.altoCentro ?? van.alto; // el techo en el centro: más alto que la pared, el arco sube hacia el medio
+  // Listones que sostienen los dos bordes de la tapa de secado, debajo de la tapa: 15 mm van contra la tapa y 15 sobresalen hacia la muesca
   K.listones = [
     { nombre: 'Listón de apoyo de la tapa de secado (izquierdo)', x: sec.K.x0, sx: 30 },
     { nombre: 'Listón de apoyo de la tapa de secado (derecho)', x: sec.K.x1 - 30, sx: 30 },

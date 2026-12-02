@@ -630,17 +630,17 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
         : 'La tapa es un rectángulo del ancho del mueble.',
       (() => {
         const m = tapa && tapa.silueta && tapa.silueta.muesca;
-        const alasT = por(/^Tapa de secado, ala/);
-        if (!m || !alasT.length) return 'La tapa de secado no está activa en este diseño.';
-        return `Muesca de la cocina: sobre la sección de la cocina la tapa lleva una muesca abierta al frente de ${r0(m.u1 - m.u0)} mm de ancho (entre los montantes) y ${r0(m.fondo)} mm de fondo, que empieza a ${r0(m.u0)} mm del borde izquierdo (el contorno completo está en la ficha de la tapa). Con la tapa acostada en el taller, marcala, calá un agujero de 12 mm en cada esquina de atrás y cortá con la caladora. La pieza que sale se corta al medio y se achica 2 mm por lado: son las dos alas (${alasT.map((a) => a.id).join(' y ')}), de ${r0(alasT[0].sx)} x ${r0(alasT[0].sz)} mm.`;
+        const tsT = por(/^Tapa de secado \(/)[0];
+        if (!m || !tsT) return 'La tapa de secado no está activa en este diseño.';
+        return `Muesca de la cocina: sobre la sección de la cocina la tapa lleva una muesca abierta al frente de ${r0(m.u1 - m.u0)} mm de ancho (entre los montantes) y ${r0(m.fondo)} mm de fondo, que empieza a ${r0(m.u0)} mm del borde izquierdo (el contorno completo está en la ficha de la tapa). Con la tapa acostada en el taller, marcala, calá un agujero de 12 mm en cada esquina de atrás y cortá con la caladora. La pieza que sale se achica 2 mm por cada lado y 2 mm atrás: es la tapa de secado (${tsT.id}), de ${r0(tsT.sx)} x ${r0(tsT.sz)} mm.`;
       })(),
       (() => {
         const lis = por(/^Listón de apoyo de la tapa de secado/);
         if (!lis.length) return '';
-        return `Listones de apoyo (${lis.map((l) => l.id).join(' y ')}): dos tiras de ${r0(lis[0].sx)} x ${r0(lis[0].sz)} mm y ${r0(lis[0].sy)} mm de espesor, una a cada lado de la muesca. Pegalas y atornillalas desde arriba a la cara de abajo de la tapa, con la tapa dada vuelta: la mitad queda bajo la tapa y la otra mitad sobresale hacia la muesca, y ahí apoya el borde de afuera de cada ala. Empiezan a 15 mm del borde del frente, detrás de los montantes.`;
+        return `Listones de apoyo (${lis.map((l) => l.id).join(' y ')}): dos tiras de ${r0(lis[0].sx)} x ${r0(lis[0].sz)} mm y ${r0(lis[0].sy)} mm de espesor, una a cada lado de la muesca. Pegalas y atornillalas desde arriba a la cara de abajo de la tapa, con la tapa dada vuelta: la mitad queda bajo la tapa y la otra mitad sobresale hacia la muesca, y ahí apoya cada borde de la tapa de secado. Empiezan a 15 mm del borde del frente, detrás de los montantes.`;
       })(),
-      'Bisagras de las alas: una bisagra continua de 450 mm por ala, sobre la cara de arriba y en el borde de afuera (el ala izquierda en su borde izquierdo y la derecha en el derecho). Abiertas pasan de 90°: usá una bisagra de piano que abra 180° y, si querés que no sobresalga, fresá 1 mm el alojamiento. Un compás o brazo limitador por ala las traba a unos 100° (inclinadas un poco hacia afuera, para que las ollas no las rocen).',
-      'Agarradera de cada ala: un calado de 100 x 24 mm cerca del borde del medio y pegado al frente (medidas en la ficha de cada ala). Es donde se mete el dedo para levantarla.',
+      'Bisagra de la tapa de secado: una bisagra continua de 300 mm, sobre la cara de arriba y en el borde de atrás (el que queda contra la tabla de respaldo). Abierta pasa de 90°: usá una bisagra de piano que abra 180° y, si querés que no sobresalga, fresá 1 mm el alojamiento. Un compás o brazo limitador la traba parada, a 90°, contra la tabla de respaldo: sin él se cierra sola sobre las ollas.',
+      'Agarradera de la tapa de secado: un calado de 100 x 24 mm centrado y a 20 mm del borde del frente (medidas en la ficha de la tapa). Es donde se mete el dedo para levantarla.',
       'Antes de poner la tapa, pasá lo que va por abajo: mangueras, cables y la batería. Probá antes que el tablero entra: se mete de canto por la puerta trasera, a lo largo de la van, y se gira adentro.',
       'Apoyá la tapa, marcá con cinta de enmascarar el contorno del aparato y dejá 3 a 5 mm de luz. Las medidas de la tabla son del modelo, no del catálogo.',
       'Calá con la caladora (primero un agujero de 10 mm en una esquina), lijá y sellá el canto. Sellá bien el del fregadero: ahí cae agua.',
@@ -653,7 +653,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
           : 'La tabla de respaldo no está activa en este diseño.';
       })(),
     ],
-    piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado, ala/), cortes), ...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
+    piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado \(/), cortes), ...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
     tablas: [
       {
         titulo: 'Calados (esperá al aparato real)',
@@ -663,8 +663,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ],
     ojo: [
       'El fregadero todavía no está elegido, y la medida de los enchufes y del panel es estimada. No cortes nada de esta tabla hasta tener el aparato.',
-      'Cuidado con el fuego: la madera se quema y el vinilo (PVC) se derrite y larga humo tóxico. El anafe queda a 3 mm del fondo de madera del nido y, con las alas abiertas, a unos 130 mm de ellas: forrá el fondo del nido, el estante y la cara de adentro de las alas con chapa de acero inoxidable o aluminio (con 5 mm de aire detrás) o con placa de fibrocemento, y no uses vinilo ahí. Pegá detrás de las hornallas, sobre la tabla de respaldo, una chapa de acero inoxidable o azulejos de verdad.',
-      'Las alas son mesada para secar los platos: por las luces de 2 mm baja un poco de agua hacia el anafe. Sellá los cantos de las alas con barniz y, si molesta, pegá un burlete fino en el canto del medio. Cociná siempre con las dos alas abiertas y trabadas.',
+      'Cuidado con el fuego: la madera se quema y el vinilo (PVC) se derrite y larga humo tóxico. El anafe queda a 3 mm del fondo de madera del nido y, con la tapa de secado levantada, la olla de atrás queda pegada a ella: forrá el fondo del nido, el estante y la cara de abajo de la tapa de secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio (con 5 mm de aire detrás) o con placa de fibrocemento, y no uses vinilo ahí. Pegá detrás de las hornallas, sobre la tabla de respaldo, una chapa de acero inoxidable o azulejos de verdad.',
+      'La tapa de secado es mesada para secar los platos: por las luces de 2 mm baja un poco de agua hacia el anafe. Sellá los cantos de la tapa con barniz y, si molesta, pegá un burlete fino en el canto de atrás. Cociná siempre con la tapa levantada y trabada. La olla de la hornalla de atrás no puede pasar del frente de la tapa parada: probá con tu olla más grande y, si no entra, usala en la de adelante.',
       `Con la tabla puesta, la tapa mide ${tapa ? r0(tapa.sx) : '1560'} x ${tapa ? r0(tapa.sz) : '500'} mm de planta y ${r0(tapa ? tapa.sy + (por(/^Tabla de respaldo/)[0]?.sy || 0) : 15)} mm de alto: antes de armar, probá que pasa por la puerta trasera y que se puede girar adentro. Si no, se fija la tabla ya en la van, con listones pegados y atornillados a la tapa por delante.`,
     ],
   });
@@ -677,7 +677,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Eléctrica: la hace o la revisa el técnico. Los cables ya van en la pestaña Eléctrica, con calibres, fusibles y largos. La batería se conecta al final.',
       'Agua: bidón de agua limpia atrás, bomba a la derecha del mueble, manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
       'Fregadero: sifón con la salida hacia el bidón de aguas grises. Probalo con agua antes de tapar.',
-      'Cocina: no hay gas fijo. El anafe a cartucho va fijo en el nido, acostado sobre su estante y sujeto con una cinta con hebilla (o ganchos). Los dos cartuchos viajan parados en el cajón de cubiertos y uno se conecta al anafe para cocinar. Probá que el anafe entra y sale por el frente del nido y que con las alas abiertas la olla no las toca.',
+      'Cocina: no hay gas fijo. El anafe a cartucho va fijo en el nido, acostado sobre su estante y sujeto con una cinta con hebilla (o ganchos). Los dos cartuchos viajan parados en el cajón de cubiertos y uno se conecta al anafe para cocinar. Probá que el anafe entra y sale por el frente del nido y que con la tapa levantada la olla de atrás no la toca.',
       'Detector de monóxido y extintor: el detector junto a la cocina, el extintor cerca de la puerta, lejos de la hornalla.',
     ],
     piezas: [],

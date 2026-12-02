@@ -377,6 +377,7 @@ export default {
       ancho: 'Floor width',
       largo: 'Floor length',
       alto: 'Wall height',
+      altoCentro: 'Height at the roof centre',
       margenTrasero: 'Rear margin (tailgate)',
       archInicio: 'Wheel arch: start from the rear',
       archLargo: 'Wheel arch: length',

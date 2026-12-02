@@ -54,6 +54,7 @@ export const SECCIONES_CFG = [
       { ruta: 'van.ancho', etiqueta: 'Ancho de piso' },
       { ruta: 'van.largo', etiqueta: 'Largo de piso' },
       { ruta: 'van.alto', etiqueta: 'Alto de pared' },
+      { ruta: 'van.altoCentro', etiqueta: 'Alto en el centro del techo' },
       { ruta: 'van.margenTrasero', etiqueta: 'Margen trasero (baúl)' },
       { ruta: 'van.archInicio', etiqueta: 'Pasarruedas: inicio desde atrás' },
       { ruta: 'van.archLargo', etiqueta: 'Pasarruedas: largo' },

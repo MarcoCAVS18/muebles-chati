@@ -9,7 +9,7 @@
 //     Vista desde la puerta trasera, de izquierda a derecha:
 //       izquierda: electricidad al piso (batería, inversor, DC-DC, fusibles) y arriba interruptores,
 //                  enchufes y la heladera, con la tapa asomando de la mesada; esta sección llegaba a 570 mm (la L); con la cama colocada quedó en 500 mm, igual que las otras
-//       centro:    el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado (dos alas) y un cajón de cubiertos con los dos cartuchos
+//       centro:    el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado (una plancha) y un cajón de cubiertos con los dos cartuchos
 //       derecha:   grifo y fregadero, con dos bidones al piso (uno de agua limpia y uno de aguas grises) que salen por una tapa abatible del costado
 //   - Cama extensible (71 a 120 cm) de plywood: dos módulos (120 y 60) con ventanas y dos placas en peine cuyas varillas salen al pasillo
 //   - Mueble derecho con cajones, puerta bajo la mesa plegable y alacena alta
@@ -19,7 +19,8 @@ export const CONFIG_INICIAL = {
   van: {
     ancho: 1720,
     largo: 2410,
-    alto: 1265, // 425 mm del pasarruedas más 840 mm hasta el techo construible
+    alto: 1265, // alto de pared: 425 mm del pasarruedas más 840 mm hasta el techo construible (lo usan las luces, los cables y el límite de las piezas)
+    altoCentro: 1400, // ESTIMADO, medir: del piso al techo en el centro (el techo es un arco: más alto que la pared). Solo lo usa la tapa de secado abierta
     margenTrasero: 170, // zona del cierre del baúl
     // Pasarruedas (medido): 800 mm de largo, 425 de alto y 185 de profundidad. De atrás hacia adelante:
     // 330 mm libres, pasarruedas, 220 mm de vigas sin aislar, puerta lateral de 980 mm y los asientos.

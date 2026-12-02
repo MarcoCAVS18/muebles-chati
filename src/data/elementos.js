@@ -260,13 +260,13 @@ export const ELEMENTOS = {
     busqueda: 'instalar depósito de aguas grises camper',
   },
   anafe: {
-    descripcion: 'Anafe portátil de 2 hornallas que funciona con cartuchos de gas. Va fijo en el nido de la cocina, acostado sobre su estante y a la vista por debajo de la tapa de secado; para cocinar se abren las dos alas de la tapa.',
+    descripcion: 'Anafe portátil de 2 hornallas que funciona con cartuchos de gas. Va fijo en el nido de la cocina, acostado sobre su estante y a la vista por debajo de la tapa de secado; para cocinar se levanta la tapa de secado, que queda parada contra la tabla de respaldo.',
     ubicacion: 'Sección de la cocina, en un nido abierto al pasillo un poco por debajo de la tapa del mueble (con la cara de arriba del anafe a 760 mm del piso de la van). Debajo tiene el cajón de cubiertos, donde viajan los dos cartuchos.',
     consejos: [
       'El nido mide 473 mm de fondo a la altura de la cara de arriba del anafe y 300 mm entre los montantes: el anafe tiene que medir hasta 470 de largo y 295 de ancho. El 3D usa 470 x 295 x 80 mm como medida a elegir; un anafe de 475 mm (como el Primus Kinjia, según un dato sin confirmar) no entra. Medí el real antes de cortar el estante.',
       'Va sujeto al estante con una cinta con hebilla (o ganchos): se suelta para sacarlo a limpiar. Antes de sacarlo tiene que estar apagado, frío y con el cartucho desconectado.',
-      'Cocinar siempre con las dos alas de la tapa abiertas y trabadas, y con la claraboya abierta.',
-      'Queda a 3 mm del fondo de madera: forrar el fondo del nido, el estante y la cara de adentro de las alas con chapa de acero inoxidable o aluminio, con aire detrás.',
+      'Cocinar siempre con la tapa de secado levantada y trabada, y con la claraboya abierta.',
+      'Queda a 3 mm del fondo de madera: forrar el fondo del nido, el estante y la cara de abajo de la tapa de secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio, con aire detrás.',
       'Dejar libre alrededor del anafe: nada de cortinas ni telas cerca.',
     ],
     busqueda: 'anafe portátil 2 hornallas cartucho camper',

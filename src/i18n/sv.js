@@ -377,6 +377,7 @@ export default {
       ancho: 'Golvbredd',
       largo: 'Golvlängd',
       alto: 'Vägghöjd',
+      altoCentro: 'Höjd i takets mitt',
       margenTrasero: 'Bakre marginal (bakluckan)',
       archInicio: 'Hjulhus: start från bak',
       archLargo: 'Hjulhus: längd',

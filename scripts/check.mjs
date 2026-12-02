@@ -269,8 +269,8 @@ function freg_dist(e) {
   const f = data.equipos.find((q) => q.id === 'fregadero');
   return f.x - (e.x + e.sx);
 }
-// Nido del anafe portátil (sin gas fijo): el anafe va fijo y acostado sobre un estante, abierto al pasillo y bajo la tapa de secado (dos alas
-// que salen de la tapa y suben); debajo, un cajón de cubiertos con los dos cartuchos y una plancha fija.
+// Nido del anafe portátil (sin gas fijo): el anafe va fijo y acostado sobre un estante, abierto al pasillo y bajo la tapa de secado (una plancha
+// que sale de la tapa y sube); debajo, un cajón de cubiertos con los dos cartuchos y una plancha fija.
 const dispo = disposicionTrasero(cfgI);
 const Kd = dispo.K;
 {
@@ -317,34 +317,31 @@ const Kd = dispo.K;
   exigir(Math.abs(sill.y + sill.sy - Kd.yAnafe) < 0.01 && frC.y + frC.sy <= sill.y && plancha.y + plancha.sy <= frC.y, 'el travesaño, el frente del cajón y la plancha fija deberían ir uno sobre otro sin pisarse');
   exigir(Math.abs(plancha.y - dispo.yBase) < 0.01 && plancha.sy > 400, 'la plancha fija debería ir de la base hasta el cajón');
   exigir(!frC.abre && !plancha.abre, 'ni el frente del cajón ni la plancha deberían abrir la ficha de un equipo');
-  // Tapa de secado: la tapa lleva una muesca abierta al frente y de ella salen dos alas a ras, con 2 mm de luz, que cuelgan del borde de afuera
+  // Tapa de secado: la tapa lleva una muesca abierta al frente y de ella sale una plancha a ras, con 2 mm de luz, que cuelga del borde de atrás
   const tapaT = tra.find((p) => p.nombre === 'Tapa (un solo tablero)');
   const mu = tapaT.silueta && tapaT.silueta.muesca;
   exigir(mu && Math.abs(mu.u0 - Kd.muesca.x0) < 0.01 && Math.abs(mu.u1 - Kd.muesca.x1) < 0.01, 'la tapa debería llevar la muesca de la cocina (entre los montantes)');
   exigir(tapaT.silueta.cmds.length >= 9 && tapaT.silueta.cmds.some((c) => Math.abs(c.u - Kd.muesca.x0) < 0.01), 'el contorno de la tapa debería dar la vuelta a la muesca');
-  const alas = tra.filter((p) => p.bisagraTecho);
-  exigir(alas.length === 2 && alas.map((a) => a.bisagraTecho).sort().join() === 'x+,x-', 'debería haber dos alas, una con la bisagra a cada lado');
-  for (const a of alas) {
-    exigir(Math.abs(a.y - tapaT.y) < 0.01 && Math.abs(a.sy - tapaT.sy) < 0.01, `${a.id} debería quedar a ras de la tapa`);
-    exigir(a.x >= Kd.muesca.x0 + 1.9 && a.x + a.sx <= Kd.muesca.x1 - 1.9 && a.z >= tapaT.z - 0.01 && a.z + a.sz <= Kd.muesca.z1 - 1.9, `${a.id} debería entrar en la muesca con 2 mm de luz`);
-    exigir(a.huecos && a.huecos.length === 1 && a.huecos[0].tipo === 'agarradera', `${a.id} debería llevar su agarradera`);
-    exigir(!a.abre, `${a.id} no debería abrir la ficha de un equipo`);
-  }
-  exigir(alas[0].x + alas[0].sx <= alas[1].x - 1.9, 'las dos alas deberían dejar 2 mm entre sí');
+  const sec = tra.filter((p) => p.bisagraTecho);
+  exigir(sec.length === 1 && sec[0].bisagraTecho === 'z+', 'debería haber una sola tapa de secado, con la bisagra atrás');
+  const ts = sec[0];
+  exigir(Math.abs(ts.y - tapaT.y) < 0.01 && Math.abs(ts.sy - tapaT.sy) < 0.01, `${ts.id} debería quedar a ras de la tapa`);
+  exigir(ts.x >= Kd.muesca.x0 + 1.9 && ts.x + ts.sx <= Kd.muesca.x1 - 1.9 && ts.z >= tapaT.z - 0.01 && ts.z + ts.sz <= Kd.muesca.z1 - 1.9, `${ts.id} debería entrar en la muesca con 2 mm de luz`);
+  exigir(ts.huecos && ts.huecos.length === 1 && ts.huecos[0].tipo === 'agarradera', `${ts.id} debería llevar su agarradera`);
+  exigir(!ts.abre, `${ts.id} no debería abrir la ficha de un equipo`);
   const lis = tra.filter((p) => /^Listón de apoyo de la tapa de secado/.test(p.nombre));
   exigir(lis.length === 2 && lis.every((l) => Math.abs(l.y + l.sy - dispo.yTapa) < 0.01), 'debería haber dos listones de apoyo pegados bajo la tapa');
-  for (const a of alas) exigir(lis.some((l) => a.x >= l.x - 0.01 && a.x < l.x + l.sx - 5 && a.x + a.sx > l.x + l.sx - 25 || a.x + a.sx <= l.x + l.sx + 0.01 && a.x + a.sx > l.x + 5 && a.x < l.x + 25), `${a.id} debería apoyar en uno de los listones`);
-  // Abiertas, las alas suben y no pasan del techo de la van (ni tocan la heladera ni el divisor del agua)
+  exigir(lis.some((l) => ts.x < l.x + l.sx - 5 && ts.x >= l.x) && lis.some((l) => ts.x + ts.sx > l.x + 5 && ts.x + ts.sx <= l.x + l.sx), `${ts.id} debería apoyar sus dos bordes en los listones`);
+  // Abierta, la tapa queda parada contra la tabla de respaldo, sin pasar del techo (en el centro) ni cortar la tabla
   const abNido = planAbrir(data);
-  for (const a of alas) {
-    const m = abNido.porParte[a.id];
-    exigir(m && m.tipo === 'tapa' && Math.abs(Math.abs(m.giro) - (100 * Math.PI) / 180) < 1e-6, `${a.id} debería girar 100 grados sobre el borde de afuera`);
-    exigir(Math.abs(m.pivote[0] - (a.bisagraTecho === 'x-' ? a.x : a.x + a.sx)) < 0.01 && Math.abs(m.pivote[1] - (a.y + a.sy)) < 0.01, `${a.id} debería girar sobre el borde de afuera, por la cara de arriba`);
-    exigir(a.y + a.sy + a.sx * Math.sin(m.giro > 0 ? m.giro : -m.giro) < cfgI.van.alto - 150, `${a.id} abierta debería dejar 150 mm bajo el techo de la van`);
-    const puntaX = m.pivote[0] + (m.giro > 0 ? 1 : -1) * 0 + (a.bisagraTecho === 'x-' ? 1 : -1) * a.sx * Math.cos(Math.abs(m.giro));
-    const heladera = data.equipos.find((e) => e.id === 'nevera');
-    exigir(a.bisagraTecho === 'x+' || puntaX > heladera.x + heladera.sx + 10, `${a.id} abierta no debería tocar la heladera`);
-  }
+  const mT = abNido.porParte[ts.id];
+  exigir(mT && mT.tipo === 'tapaX' && Math.abs(mT.giro - Math.PI / 2) < 1e-6, `${ts.id} debería girar 90 grados hacia arriba, sobre el eje en x`);
+  exigir(Math.abs(mT.pivote[0] - (ts.y + ts.sy)) < 0.01 && Math.abs(mT.pivote[1] - (ts.z + ts.sz)) < 0.01, `${ts.id} debería girar sobre su borde de atrás, por la cara de arriba`);
+  exigir(Math.abs(Kd.alturaTapaAbierta - (ts.y + ts.sy + ts.sz)) < 0.01, 'la altura de la tapa abierta debería ser la de la cara de arriba más su largo');
+  exigir(Kd.alturaTapaAbierta < Kd.techoCentro - 30, `${ts.id} abierta debería dejar 30 mm bajo el techo en el centro (${Math.round(Kd.alturaTapaAbierta)} contra ${Math.round(Kd.techoCentro)} mm)`);
+  exigir(Kd.techoCentro >= cfgI.van.alto, 'el techo en el centro no puede ser más bajo que la pared');
+  const resp = tra.find((p) => p.nombre === 'Tabla de respaldo (cocina y agua)');
+  exigir(resp && ts.z + ts.sz <= resp.z + 0.01 && ts.x >= resp.x && ts.x + ts.sx <= resp.x + resp.sx, `${ts.id} parada no debería cortar la tabla de respaldo`);
   // Los cartuchos salen con el cajón de cubiertos al abrir
   for (const c of car) exigir(abNido.porEquipo[c.id] && abNido.porEquipo[c.id].tipo === 'cajon', `${c.id} debería salir con el cajón al abrir`);
 }
@@ -478,8 +475,8 @@ exigir(e3.cables.some((c) => c.hasta === 'bomba') && CARGAS_INICIALES.some((c) =
 // ---- Modo pieza: contorno, descripción de cortes, cámara y cotas ----
 const conContorno = data.partes.filter((p) => contorno(p));
 // Con el fondo inclinado se suman 3: el costado derecho y los dos divisores, que llevan el borde de atrás inclinado
-const contornosEsperados = cfgI.trasero.fondoInclinado ? 19 : 16;
-exigir(conContorno.length === contornosEsperados, `deberían tener contorno propio ${contornosEsperados} piezas (2 placas, 2 juegos de varillas, el frente del pie con su puerta, 2 costados fijos, 2 portales, 2 puertas de los módulos, el costado izquierdo con su puerta, la tapa con su muesca y las 2 alas de la tapa de secado${cfgI.trasero.fondoInclinado ? ', más el costado derecho y los 2 divisores inclinados' : ''}), hay ${conContorno.length}`);
+const contornosEsperados = cfgI.trasero.fondoInclinado ? 18 : 15;
+exigir(conContorno.length === contornosEsperados, `deberían tener contorno propio ${contornosEsperados} piezas (2 placas, 2 juegos de varillas, el frente del pie con su puerta, 2 costados fijos, 2 portales, 2 puertas de los módulos, el costado izquierdo con su puerta, la tapa con su muesca y la tapa de secado${cfgI.trasero.fondoInclinado ? ', más el costado derecho y los 2 divisores inclinados' : ''}), hay ${conContorno.length}`);
 const cab = data.partes.find((p) => /^Placa de la cabecera/.test(p.nombre));
 const pie = data.partes.find((p) => /^Placa del pie/.test(p.nombre));
 exigir(contorno(cab).esquinas === 4 && contorno(cab).peine && !contorno(cab).recorte, 'la placa de la cabecera debería ser un peine de 4 esquinas redondeadas, sin recorte');
@@ -783,7 +780,7 @@ function L_E() {
       }
     }
   }
-  const idsAlas = new Set(data.partes.filter((q) => q.bisagraTecho).map((q) => q.id)); // las alas de la tapa de secado suben, no bajan: van aparte
+  const idsAlas = new Set(data.partes.filter((q) => q.bisagraTecho).map((q) => q.id)); // la tapa de secado sube, no baja: va aparte
   const tapas = Object.entries(ab.porParte).filter(([id, m]) => (m.tipo === 'tapa' || m.tipo === 'tapaX') && !idsAlas.has(id));
   exigir(tapas.length === 4 && tapas.every(([, m]) => Math.abs(Math.abs(m.giro) - Math.PI / 2) < 1e-6), 'las tres puertas de la cama y la tapa de los bidones deberían bajar 90 grados sobre su borde de abajo');
   exigir(tapas.filter(([, m]) => m.tipo === 'tapa').length === 3 && tapas.filter(([, m]) => m.tipo === 'tapaX').length === 1, 'dos puertas de la cama y la tapa de los bidones bajan hacia un costado (eje en z) y la del frente del pie hacia la puerta trasera (eje en x)');

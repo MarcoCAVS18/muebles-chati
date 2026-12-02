@@ -247,7 +247,7 @@ export function describirPieza(p, cfg) {
       const m = c.silueta.muesca;
       lineas.push({
         tipo: 'recto',
-        texto: `Muesca abierta al frente (la tapa de secado): ${fmt(m.u1 - m.u0)} mm de ancho y ${fmt(m.fondo)} mm de fondo, a ${fmt(m.u0)} mm del borde izquierdo. Calá primero un agujero de 12 mm en cada esquina de atrás y cortá con la caladora (o sierra circular guiada hasta las esquinas). La pieza que sale se corta al medio y se achica 2 mm por lado: son las dos alas.`,
+        texto: `Muesca abierta al frente (la tapa de secado): ${fmt(m.u1 - m.u0)} mm de ancho y ${fmt(m.fondo)} mm de fondo, a ${fmt(m.u0)} mm del borde izquierdo. Calá primero un agujero de 12 mm en cada esquina de atrás y cortá con la caladora (o sierra circular guiada hasta las esquinas). La pieza que sale se achica 2 mm por cada lado y 2 mm atrás: es la tapa de secado.`,
       });
     }
     if (c.peine) {
@@ -296,8 +296,8 @@ export function describirPieza(p, cfg) {
           tipo: 'arco',
           texto:
             c.plano === 'xz'
-              ? // Ala de la tapa de secado (plano xz): a es la distancia al borde izquierdo y b al borde del frente
-                `Agarradera calada de ${fmt(largo)} x ${fmt(ancho)} mm con esquinas R${fmt(h.r)}, a ${fmt(Math.min(h.a0, c.w - h.a1))} mm del borde que da al otro ala (el del medio) y a ${fmt(h.b0)} mm del borde del frente: es donde se mete el dedo para levantar el ala (taladro, caladora y lija)`
+              ? // Tapa de secado (plano xz): a es la distancia al borde izquierdo y b al borde del frente
+                `Agarradera calada de ${fmt(largo)} x ${fmt(ancho)} mm con esquinas R${fmt(h.r)}, centrada a lo ancho y a ${fmt(h.b0)} mm del borde del frente: es donde se mete el dedo para levantar la tapa (taladro, caladora y lija)`
               : `Agarradera calada de ${fmt(largo)} x ${fmt(ancho)} mm con esquinas R${fmt(h.r)}, a ${fmt(c.plano === 'zy' ? c.h - h.a1 : c.h - h.b1)} mm del borde de arriba y centrada a lo ancho: es donde se mete el dedo para abrir la puerta (taladro, caladora y lija)`,
         });
       } else if (h.tipo === 'calado') {

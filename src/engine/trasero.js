@@ -94,6 +94,9 @@ export function trasero(ctx, G) {
   if (K.aireSobreAnafe < 40) {
     ctx.aviso(`Sobre el anafe quedan ${Math.round(K.aireSobreAnafe)} mm hasta la tapa de secado: no alcanza para los mandos ni para ver la llama.`);
   }
+  if (K.alturaTapaAbierta > K.techoCentro - 30) {
+    ctx.aviso(`La tapa de secado abierta llega a ${Math.round(K.alturaTapaAbierta)} mm del piso y el techo en el centro está a ${Math.round(K.techoCentro)} mm: no queda aire para abrirla.`);
+  }
   if (eq.cartucho.y > K.cajon.y1 - K.cajon.y0 - 25 - 12 - 4) {
     ctx.aviso(`El cartucho de gas (${eq.cartucho.y} mm de alto) no entra parado en el cajón de cubiertos.`);
   }
@@ -195,7 +198,7 @@ export function trasero(ctx, G) {
       h: profL,
       uEscalon,
       escalon,
-      // Muesca abierta al frente sobre la cocina: de ella salen las dos alas de la tapa de secado
+      // Muesca abierta al frente sobre la cocina: de ella sale la tapa de secado
       muesca: { u0: K.muesca.x0, u1: K.muesca.x1, fondo: K.muesca.z1 - zF },
       esquinas: 0,
       radio: 0,
@@ -388,28 +391,26 @@ export function trasero(ctx, G) {
   bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
   bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
 
-  // Tapa de secado: las dos alas salen de la muesca de la tapa (TRA-14) y quedan a ras con ella. Cada una cuelga de una bisagra continua en
-  // el borde de afuera, sobre la cara de arriba, y se levanta con el dedo por la agarradera: abierta (unos 100°, hacia afuera) deja cocinar,
-  // cerrada es mesada para secar los platos. Se apoyan en un listón por debajo de la tapa (sin él la bisagra cargaría sola con los platos).
-  // Van antes de la tabla de respaldo, que sigue siendo la última pieza.
-  for (const a of K.alas) {
-    const izq = a.lado === 'izq';
-    ctx.parte({
-      grupo: G,
-      nombre: a.nombre,
-      mat: 'estructura',
-      x: a.x,
-      y: yTapa,
-      z: a.z,
-      sx: a.sx,
-      sy: t,
-      sz: a.sz,
-      color: '#ffcc80',
-      bisagraTecho: izq ? 'x-' : 'x+',
-      // Agarradera cerca del borde que da al otro ala (el del medio), pegada al frente
-      huecos: [{ tipo: 'agarradera', a0: izq ? a.sx - 12 - 24 : 12, a1: izq ? a.sx - 12 : 12 + 24, b0: 40, b1: 140, r: 11 }],
-    });
-  }
+  // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-14) y queda a ras con ella. Cuelga de una bisagra continua en el
+  // borde de atrás, sobre la cara de arriba, y se levanta por el frente con el dedo, por la agarradera: abierta queda parada (90°) contra la
+  // tabla de respaldo y deja cocinar; cerrada es mesada para secar los platos. Se apoya en un listón por debajo de la tapa a cada lado (sin
+  // ellos la bisagra cargaría sola con los platos). Va antes de la tabla de respaldo, que sigue siendo la última pieza.
+  const ts = K.tapaSecado;
+  ctx.parte({
+    grupo: G,
+    nombre: ts.nombre,
+    mat: 'estructura',
+    x: ts.x,
+    y: yTapa,
+    z: ts.z,
+    sx: ts.sx,
+    sy: t,
+    sz: ts.sz,
+    color: '#ffcc80',
+    bisagraTecho: 'z+',
+    // Agarradera a lo ancho, centrada y a 20 mm del borde del frente
+    huecos: [{ tipo: 'agarradera', a0: ts.sx / 2 - 50, a1: ts.sx / 2 + 50, b0: 20, b1: 44, r: 11 }],
+  });
   for (const l of K.listones) P(l.nombre, l.x, l.y, l.z, l.sx, l.sy, l.sz);
 
   // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (la cocina y el agua; detrás de la heladera no va). Separa
@@ -465,8 +466,8 @@ export function trasero(ctx, G) {
 
   // Herrajes
   ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 4, 'Dos en la puerta de los bidones (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
-  ctx.herraje(G, 'Bisagra continua (de piano) de 450 mm', 2, 'Tapa de secado: una por ala, en el borde de afuera y sobre la cara de arriba (a ras con la tapa, fresada 1 mm si querés que no sobresalga). Abierta pasa de 90°');
-  ctx.herraje(G, 'Compás o brazo limitador para ala de tapa', 2, 'Traba cada ala de la tapa de secado abierta a unos 100°: sin él se cierra sola sobre las ollas');
+  ctx.herraje(G, 'Bisagra continua (de piano) de 300 mm', 1, 'Tapa de secado: en el borde de atrás y sobre la cara de arriba (a ras con la tapa, fresada 1 mm si querés que no sobresalga). Abierta pasa de 90°: que abra 180°');
+  ctx.herraje(G, 'Compás o brazo limitador para tapa', 1, 'Traba la tapa de secado parada (90°): sin él se cierra sola sobre las ollas');
   ctx.herraje(G, 'Cinta con hebilla (o ganchos) para fijar el anafe', 2, 'Sujeta el anafe al estante del nido: se suelta para sacarlo a limpiar');
   ctx.herraje(G, 'Bisagra continua (de piano) de 400 mm', 1, 'Tapa abatible de los bidones: va en el canto de abajo, por la cara de afuera del costado derecho. Tiene que aguantar un bidón de 20 kg al sacarlo');
   ctx.herraje(G, 'Cadena o cinta limitadora (la tapa queda horizontal)', 2, 'Sostienen la tapa abatible de los bidones abierta, a la altura del piso, para apoyar el bidón al sacarlo');
@@ -579,7 +580,7 @@ export function trasero(ctx, G) {
     sz: K.anafe.sz,
     color: '#78909c',
     estado: 'A comprar: confirmar medidas',
-    nota: 'Fijo en el nido de la cocina, acostado sobre el estante y a la vista por debajo de la tapa de secado. Para cocinar se abren las dos alas de la tapa',
+    nota: 'Fijo en el nido de la cocina, acostado sobre el estante y a la vista por debajo de la tapa de secado. Para cocinar se levanta la tapa de secado',
   });
   K.cartuchos.forEach((c, i) => {
     E_({
