@@ -193,14 +193,20 @@ export function electrico3d(cfg) {
   const zDetras = inc ? inc.zAtras(yEnt) + 8 : zb + 8;
   const zDentro = inc ? inc.zFrente(95) - 6 : zFondo - 6;
   const zTr = zFL + 2; // cara trasera del tablero
-  const yHueco = 505; // altura del tablero: de ahí bajan los cables al hueco entre los estantes
-  const yGap = L.E.yEstante + 15 + 28; // altura de los cables en el hueco entre el estante del eléctrico y el de la heladera
+  const yHueco = L.yCamaSup + 70; // altura del medio del tablero: de ahí bajan los cables al hueco entre los estantes
+  const yGap = L.E.yEstante + 15 + L.E.huecoCables / 2; // altura de los cables en el hueco entre el estante del eléctrico y el de la heladera
+  // La heladera va pegada al frente y casi del ancho de la sección: los cables que suben (luces, lámpara, bomba) lo hacen por la franja que
+  // queda entre su costado derecho y el divisor, cada uno por su pasacables en los dos estantes y en la tapa. k = 0 a 5
+  const xFranja = E.xNevera + eq.nevera.x;
+  const yBombaCable = bomba.y + 40; // el cable de la bomba cruza los divisores por atrás, bajo el estante del anafe y bajo el fondo del fregadero
+  const xSube = (k) => xFranja + 4 + k * 2.6;
+  const zSube = (k) => E.zIn + 40 + k * 9;
   const yBajo = iv.y + iv.sy + 1; // por encima de los equipos de la fila del frente
   const xPan = panelSwitches.x;
   const xFusp = fusiblePrincipal.x + fusiblePrincipal.sx / 2; // centro del fusible ANL del inversor
   // Saca los puntos repetidos seguidos (si dos medidas coinciden, el cable no debe tener un tramo de largo cero)
   const sinRepetidos = (pts) => pts.filter((p, i) => i === 0 || p.some((v, k) => v !== pts[i - 1][k]));
-  const yAlto = dcdc.y + dcdc.sy + 14; // los cables del DC-DC pasan por encima de la caja de fusibles
+  const yAlto = Math.max(dcdc.y + dcdc.sy, iv.y + iv.sy) + 14; // los cables del DC-DC pasan por encima del inversor y de la caja de fusibles
   const yCaja = 100; // el cable del segundo disyuntor a la caja de fusibles pasa por encima de ellos
   const yCalef = 115; // el cable de la caja al termostato pasa por encima de los disyuntores
   const zCalef = E.cb1.z - 5;
@@ -307,9 +313,8 @@ export function electrico3d(cfg) {
       video: 'inversor',
       corriente: 'inversor',
       puntos: sinRepetidos([
-        [xFusp, 58, fusiblePrincipal.z - 1],
-        [xFusp, 58, fusiblePrincipal.z - 30],
-        [xFusp, 105, fusiblePrincipal.z - 30],
+        [xFusp, fusiblePrincipal.y + fusiblePrincipal.sy + 1, fusiblePrincipal.z + 10],
+        [xFusp, 105, fusiblePrincipal.z + 10],
         [xFusp, 105, c3.z + 20],
         [c3.x + 62, 105, c3.z + 20],
         [c3.x + 62, c3.y + c3.sy + 1, c3.z + 20],
@@ -378,13 +383,12 @@ export function electrico3d(cfg) {
       corriente: 'nevera',
       puntos: [
         [fusibles.x + fusibles.sx / 2 + 20, fusibles.y + fusibles.sy + 1, fusibles.z + 125],
-        [fusibles.x + fusibles.sx / 2 + 20, yGap + 45, fusibles.z + 125],
-        [fusibles.x + fusibles.sx / 2 + 20, yGap + 45, zFondo - 30],
-        [E.xNevera + 60, yGap + 45, zFondo - 30],
-        [E.xNevera + 60, E.yNevera + 40, zFondo - 30],
-        [E.xNevera + 60, E.yNevera + 40, E.zNevera + eq.nevera.z + 1],
+        [fusibles.x + fusibles.sx / 2 + 20, yGap + 8, fusibles.z + 125],
+        [xFranja + 3, yGap + 8, fusibles.z + 125],
+        [xFranja + 3, E.yNevera + 40, fusibles.z + 125],
+        [xFranja, E.yNevera + 40, fusibles.z + 125],
       ],
-      nota: 'Sube por un pasacables del estante hasta el hueco entre estantes, corre hasta el fondo, sube por atrás y entra a la heladera por su costado del compresor. Sin interruptor.',
+      nota: 'Sube por un pasacables del estante hasta el hueco entre estantes, corre hasta la franja que queda al costado de la heladera, sube por ella (pasacables en el estante de la heladera) y entra por su costado del compresor. Sin interruptor.',
     },
     {
       id: 'c_caja_panel',
@@ -411,10 +415,11 @@ export function electrico3d(cfg) {
       corriente: 'ledA',
       puntos: [
         [xPan + 10, yHueco, zTr],
-        [xPan + 10, yGap + 15, zTr],
-        [xPan + 10, yGap + 15, zAtras - 10],
-        [xPan + 10, yCan, zAtras - 10],
-        [xPan + 10, yCan, zFinA],
+        [xPan + 10, yGap + (-10.0), zTr],
+        [xSube(0), yGap + (-10.0), zTr],
+        [xSube(0), yGap + (-10.0), zSube(0)],
+        [xSube(0), yCan, zSube(0)],
+        [xSube(0), yCan, zFinA],
         [led.x1, yCan, zFinA],
         [led.x1, yTecho - 8, zFinA],
       ],
@@ -430,10 +435,11 @@ export function electrico3d(cfg) {
       corriente: 'ledB',
       puntos: [
         [xPan + 24, yHueco, zTr],
-        [xPan + 24, yGap + 15, zTr],
-        [xPan + 24, yGap + 15, zAtras - 5],
-        [xPan + 24, yCan, zAtras - 5],
-        [xPan + 24, yCan, zFinA + 12],
+        [xPan + 24, yGap + (-6.0), zTr],
+        [xSube(1), yGap + (-6.0), zTr],
+        [xSube(1), yGap + (-6.0), zSube(1)],
+        [xSube(1), yCan, zSube(1)],
+        [xSube(1), yCan, zFinA + 12],
         [led.x2, yCan, zFinA + 12],
         [led.x2, yTecho - 8, zFinA],
       ],
@@ -449,10 +455,11 @@ export function electrico3d(cfg) {
       corriente: 'ledC',
       puntos: [
         [xPan + 38, yHueco, zTr],
-        [xPan + 38, yGap + 15, zTr],
-        [xPan + 38, yGap + 15, zAtras],
-        [xPan + 38, yCan, zAtras],
-        [xPan + 38, yCan, zFinA + 24],
+        [xPan + 38, yGap + (-2.0), zTr],
+        [xSube(2), yGap + (-2.0), zTr],
+        [xSube(2), yGap + (-2.0), zSube(2)],
+        [xSube(2), yCan, zSube(2)],
+        [xSube(2), yCan, zFinA + 24],
         [led.x3, yCan, zFinA + 24],
         [led.x3, yTecho - 8, zFinA],
       ],
@@ -468,10 +475,11 @@ export function electrico3d(cfg) {
       corriente: 'ledD',
       puntos: [
         [xPan + 52, yHueco, zTr],
-        [xPan + 52, yGap + 15, zTr],
-        [xPan + 52, yGap + 15, zAtras - 15],
-        [xPan + 52, yCan, zAtras - 15],
-        [xPan + 52, yCan, zFinA + 36],
+        [xPan + 52, yGap + (2.0), zTr],
+        [xSube(3), yGap + (2.0), zTr],
+        [xSube(3), yGap + (2.0), zSube(3)],
+        [xSube(3), yCan, zSube(3)],
+        [xSube(3), yCan, zFinA + 36],
         [led.x4, yCan, zFinA + 36],
         [led.x4, yTecho - 8, zFinA],
       ],
@@ -487,10 +495,11 @@ export function electrico3d(cfg) {
       corriente: 'lampara',
       puntos: [
         [xPan + 66, yHueco, zTr],
-        [xPan + 66, yGap + 15, zTr],
-        [xPan + 66, yGap + 15, zAtras - 20],
-        [xPan + 66, yCan, zAtras - 20],
-        [xCeil, yCan, zAtras - 20],
+        [xPan + 66, yGap + (4), zTr],
+        [xSube(4), yGap + (4), zTr],
+        [xSube(4), yGap + (4), zSube(4)],
+        [xSube(4), yCan, zSube(4)],
+        [xCeil, yCan, zSube(4)],
         [xCeil, yCan, zL + 22],
         [xViga + 2, yCan, zL + 22],
         [xViga + 2, yTopeL + 1, zL + 22],
@@ -507,14 +516,15 @@ export function electrico3d(cfg) {
       corriente: 'bomba',
       puntos: [
         [xPan + 80, yHueco, zTr],
-        [xPan + 80, yGap + 30, zTr],
-        [xPan + 80, yGap + 30, zAtras],
-        [xPan + 80, yTapa - 17, zAtras],
-        [bomba.x + bomba.sx / 2, yTapa - 17, zAtras],
-        [bomba.x + bomba.sx / 2, bomba.y + 60, zAtras],
-        [bomba.x + bomba.sx / 2, bomba.y + 60, bomba.z + bomba.sz + 1],
+        [xPan + 80, yGap + 10, zTr],
+        [xSube(5), yGap + 10, zTr],
+        [xSube(5), yGap + 10, zSube(5)],
+        [xSube(5), yBombaCable, zSube(5)],
+        [xSube(5), yBombaCable, zAtras],
+        [bomba.x + bomba.sx / 2, yBombaCable, zAtras],
+        [bomba.x + bomba.sx / 2, yBombaCable, bomba.z + bomba.sz + 1],
       ],
-      nota: 'Va por el hueco sobre el estante y por atrás de los cajones, y cruza los dos divisores por la parte alta del fondo con pasacables hasta la bomba. Es el tramo más largo de 12 V del mueble: pasa detrás de los cajones de cocina, así que va dentro de una funda o canaleta.',
+      nota: 'Va por el hueco entre estantes, sube por la franja al costado de la heladera y vuelve por atrás de los cajones, bajo el estante del anafe, cruzando los dos divisores con pasacables hasta la bomba. Es el tramo más largo de 12 V del mueble: pasa detrás de los cajones de cocina, así que va dentro de una funda o canaleta.',
     },
     {
       id: 'c_caja_calef',
@@ -544,6 +554,7 @@ export function electrico3d(cfg) {
       corriente: 'calef',
       sinFusible: true,
       puntos: [
+        [te.x + te.sx / 2, te.y + 20, te.z + te.sz + 1],
         [xCalef, te.y + 20, te.z + te.sz + 1],
         [xCalef, ca.y + ca.sy / 2, te.z + te.sz + 6],
         [xCalef, ca.y + ca.sy / 2, ca.z + 4],
@@ -609,8 +620,8 @@ export function electrico3d(cfg) {
       corriente: 'ac',
       puntos: [
         [enchufe1.x + 50, enchufe1.y + 50, zTr],
-        [enchufe1.x + 50, enchufe1.y + 50, zTr + 25],
-        [enchufe2.x + 40, enchufe2.y + 50, zTr + 25],
+        [enchufe1.x + 50, enchufe1.y + 50, zTr + 15], // entre la plancha y la heladera, que queda a 5 mm de la plancha
+        [enchufe2.x + 40, enchufe2.y + 50, zTr + 15],
         [enchufe2.x + 40, enchufe2.y + 50, zTr],
       ],
       nota: 'Misma línea de 230 V.',
@@ -650,10 +661,10 @@ export function electrico3d(cfg) {
         [xBombaC, W.bomba.y + W.bomba.sy + 1, zF + 380],
         [xBombaC, 600, zF + 380],
         [W.xCanilla - 12, 600, zF + 380],
-        [W.xCanilla - 12, 830, zF + 380],
-        [xCanillaC, 830, zF + 380],
-        [xCanillaC, 830, zB - 30],
-        [xCanillaC, 851, zB - 30],
+        [W.xCanilla - 12, yTapa - 5, zF + 380],
+        [xCanillaC, yTapa - 5, zF + 380],
+        [xCanillaC, yTapa - 5, W.zCanilla + 15],
+        [xCanillaC, cfg.trasero.alto + 1, W.zCanilla + 15],
       ],
       nota: 'Sube por al lado del fregadero y atraviesa la tapa por un agujero junto a la canilla.',
     },

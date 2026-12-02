@@ -263,7 +263,7 @@ for (const id of ['fregadero', 'bidon1', 'bidon2', 'bomba', 'canilla']) {
   exigir(eqE(id).x >= xDiv2, `${id} debería estar en la sección del agua (derecha)`);
 }
 const bat = eqE('bateria');
-exigir(bat.sx === 295 && bat.sy === 280 && bat.sz === 200, 'la batería debería medir 295 x 280 x 200 mm (ancho, alto, profundidad)');
+exigir(bat.sx === 295 && bat.sy === 278 && bat.sz === 200, 'la batería debería medir 295 x 278 x 200 mm (ancho, alto, profundidad)');
 exigir(bat.y + bat.sy < cfgI.cama.plataforma - 20, 'la batería debería quedar bajo el plano de la cama');
 function freg_dist(e) {
   const f = data.equipos.find((q) => q.id === 'fregadero');
@@ -315,7 +315,7 @@ const Kd = dispo.K;
   const plancha = tra.find((p) => /^Frente cocina - plancha fija/.test(p.nombre));
   exigir(sill && frC && plancha, 'faltan el travesaño del anafe, el frente del cajón o la plancha fija');
   exigir(Math.abs(sill.y + sill.sy - Kd.yAnafe) < 0.01 && frC.y + frC.sy <= sill.y && plancha.y + plancha.sy <= frC.y, 'el travesaño, el frente del cajón y la plancha fija deberían ir uno sobre otro sin pisarse');
-  exigir(Math.abs(plancha.y - dispo.yBase) < 0.01 && plancha.sy > 400, 'la plancha fija debería ir de la base hasta el cajón');
+  exigir(Math.abs(plancha.y - dispo.yBase) < 0.01 && plancha.sy > 380, 'la plancha fija debería ir de la base hasta el cajón');
   exigir(!frC.abre && !plancha.abre, 'ni el frente del cajón ni la plancha deberían abrir la ficha de un equipo');
   // Tapa de secado: la tapa lleva una muesca abierta al frente y de ella sale una plancha a ras, con 2 mm de luz, que cuelga del borde de atrás
   const tapaT = tra.find((p) => p.nombre === 'Tapa (un solo tablero)');
@@ -642,7 +642,7 @@ exigir(describirPieza(sinContorno, CONFIG_INICIAL).lineas[0].tipo === 'recto', '
   const sonda = e3.cables.find((c) => c.id === 'c_termo_sonda');
   exigir(sonda && sonda.tipo === 'senal' && sonda.hasta === 'bateria', 'la sonda del termostato debería llegar a la batería');
   const pSonda = sonda.puntos[sonda.puntos.length - 1];
-  exigir(Math.abs(pSonda[2] - bat.z) <= 2 && pSonda[0] > cal.x && pSonda[0] < cal.x + cal.sx + 1, 'la sonda debería tocar la cara de la batería que mira al frente');
+  exigir(Math.abs(pSonda[2] - bat.z) <= 2 && pSonda[0] > bat.x && pSonda[0] < bat.x + bat.sx, 'la sonda debería tocar la cara de la batería que mira al frente');
   exigir(unen('c_caja_calef', 'fusibles', 'termostato') && unen('c_termo_calef', 'termostato', 'calefactor'), 'el calefactor debería salir de la caja de fusibles por el termostato');
   exigir(compras.some((r) => /Fusible 5 A/.test(r.item)), 'falta el fusible de 5 A del calefactor en la lista de compras');
   exigir(compras.some((r) => /Disyuntor 150 A \(batería a inversor/.test(r.item)) && compras.some((r) => /Almohadilla calefactora/.test(r.item) && /Falta comprar/.test(r.nota)), 'los tres disyuntores de 150 A deberían figurar en la lista y la almohadilla como pendiente de compra');
@@ -903,8 +903,15 @@ function L_E() {
   exigir(dv.avisos.length === 0 && pv.lista.avisos.length === 0, `el fondo inclinado no debería dar avisos: ${[...dv.avisos, ...pv.lista.avisos]}`);
   // Mismas piezas, mismos ids y en el mismo orden: solo cambian los nombres de los dos fondos
   exigir(dv.partes.length === base0.partes.length && dv.partes.every((q, i) => q.id === base0.partes[i].id), 'el fondo inclinado no debería mover los ids de las piezas');
-  // El plano que sale de las medidas: unos 10,9 grados y unos 14 cm más de fondo en el piso con 1 cm de aire
-  exigir(Math.abs(plano.grados - 10.9) < 0.15 && plano.gananciaPiso > 140 && plano.gananciaPiso < 147, `el plano del fondo inclinado debería salir de unos 10,9 grados y 143 mm en el piso, salió ${plano.grados.toFixed(2)} grados y ${plano.gananciaPiso.toFixed(1)} mm`);
+  // El plano sale del costado medido por Marco (744 de alto, 533 abajo y 388 arriba, con el frente donde está la cama): unos 11 grados, el
+  // fondo todavía gana unos 43 mm sobre el plano del mamparo en el piso y arriba queda unos 10 cm antes de él
+  exigir(plano.medido && Math.abs(plano.grados - 11.03) < 0.1 && plano.gananciaPiso > 40 && plano.gananciaPiso < 47, `el plano del fondo medido debería salir de unos 11 grados y 43 mm en el piso, salió ${plano.grados.toFixed(2)} grados y ${plano.gananciaPiso.toFixed(1)} mm`);
+  exigir(plano.aireMinimo > 100, `el fondo medido debería dejar más de 10 cm de aire contra la separación y los asientos, deja ${plano.aireMinimo.toFixed(1)} mm`);
+  const costadoV = tv.find((p) => p.nombre === 'Costado izquierdo');
+  exigir(costadoV && costadoV.sy === 744 && costadoV.sz === 533 && costadoV.silueta.uAr === 388, 'el costado debería medir 744 de alto, 533 abajo y 388 arriba, como lo midió Marco');
+  // Sin la medida, el plano se ajusta solo y deja el aire configurado
+  const planoAuto = planoFondo({ ...cfgV, trasero: { ...cfgV.trasero, fondoMedido: undefined } });
+  exigir(!planoAuto.medido && Math.abs(planoAuto.aireMinimo - cfgV.trasero.aireFondo) < 0.01, 'sin fondoMedido el plano debería dejar exactamente el aire configurado');
   // El plano no toca la separación ni los asientos: la cara de atrás queda al menos 'aire' mm antes de lo medido
   for (let y = plano.yIni; y <= plano.yFin; y += 5) {
     let sup = PERFIL_MAMPARO[PERFIL_MAMPARO.length - 1][1];

@@ -176,6 +176,21 @@ export default function App() {
               if (bd && bd.x === 215 && bd.y === 400 && bd.z === 290) d.cfg.equipos.bidon = { ...CONFIG_INICIAL.equipos.bidon };
               // Con el grosor medido (190 mm) el bidón de 203 mm estimado pasa a 190 una sola vez; si ya lo cambiaron a mano, se respeta
               if (bd && (d.disenoV || 0) < 5 && bd.x === 416 && bd.y === 408 && bd.z === 203) bd.z = CONFIG_INICIAL.equipos.bidon.z;
+              // Medidas reales del mueble trasero (costado de 744 mm, heladera, batería, fregadero, anafe y bidón): un guardado anterior las recibe una
+              // sola vez, y solo si el valor viejo sigue siendo el de antes (lo que se cambió a mano se respeta)
+              if ((d.disenoV || 0) < 6) {
+                const eq = d.cfg.equipos;
+                const ini = CONFIG_INICIAL;
+                if (tr && tr.alto === 850) tr.alto = ini.trasero.alto;
+                if (tr && tr.zocalo === 20) tr.zocalo = ini.trasero.zocalo;
+                if (eq) {
+                  if (eq.bateria && eq.bateria.y === 280) eq.bateria.y = ini.equipos.bateria.y;
+                  if (eq.bidon && eq.bidon.y === 408) eq.bidon.y = ini.equipos.bidon.y;
+                  if (eq.nevera && eq.nevera.x === 585 && eq.nevera.y === 350 && eq.nevera.z === 335) eq.nevera = { ...ini.equipos.nevera };
+                  if (eq.fregadero && ((eq.fregadero.x === 340 && eq.fregadero.z === 400) || (eq.fregadero.x === 365 && eq.fregadero.z === 414))) eq.fregadero = { ...ini.equipos.fregadero };
+                  if (eq.anafe && eq.anafe.z === 470) eq.anafe.z = ini.equipos.anafe.z;
+                }
+              }
               setCfg(mezclar(CONFIG_INICIAL, d.cfg));
             }
             // Un guardado viejo no trae los consumos nuevos: se suman los que falten

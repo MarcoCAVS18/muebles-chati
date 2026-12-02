@@ -113,7 +113,7 @@ Con un clic en una madera aparece, abajo del 3D, una barra de colores pastel par
 
 ## Fondo inclinado del mueble trasero (el diseño por defecto)
 
-Detrás del mueble trasero, la separación metálica y los asientos dejan un hueco en cuña: mucho en el piso y casi nada arriba. En «Medidas», sección «Mueble trasero», el casillero **Fondo inclinado** (prendido por defecto; los diseños guardados pasan a inclinado una sola vez, y si después lo apagás se respeta) reemplaza el fondo plano por un solo plano inclinado que sigue ese perfil. Con 10 mm de aire (campo «Aire del fondo inclinado») queda a unos 10,9° respecto de la vertical: el mueble gana unos 143 mm de fondo abajo, donde van la batería y los bidones, y pierde unos 14 mm arriba.
+Detrás del mueble trasero, la separación metálica y los asientos dejan un hueco en cuña: mucho en el piso y casi nada arriba. En «Medidas», sección «Mueble trasero», el casillero **Fondo inclinado** (prendido por defecto; los diseños guardados pasan a inclinado una sola vez, y si después lo apagás se respeta) reemplaza el fondo plano por un solo plano inclinado que sigue ese perfil. Hoy el plano sale del costado que midió Marco (`trasero.fondoMedido`: 533 mm de fondo abajo y 388 arriba, con el frente a 50 cm del mamparo porque la cama ya está colocada): queda a unos 11° de la vertical, el fondo gana unos 43 mm sobre el plano del mamparo en el piso y arriba queda unos 10 cm antes de él, con más de 10 cm de aire contra la separación y los asientos. Si se borra `fondoMedido`, el plano vuelve a ajustarse solo con el campo «Aire del fondo inclinado» (10 mm por defecto): ahí gana fondo abajo, donde van la batería y los bidones, y pierde unos mm arriba.
 
 - En el 3D, la capa **Chapa de la separación (perfil medido)** (prendida por defecto, también al armar) dibuja la chapa metálica (de 0 a 255 mm de alto) y la cara de los asientos (de 400 mm para arriba) con ese perfil, a todo lo ancho de la van, para ver cómo queda el fondo inclinado contra ellas. Lo medido es la cara de adelante; el espesor dibujado es solo para que se vea. Entre los 255 y los 400 mm hay un hueco que no se dibuja.
 - El perfil es lo que se midió con una tanza vertical el 18/11 (igual en todo el ancho, 0 = piso terminado) y está en `src/data/perfilMamparo.js`. El plano sale de ahí (`src/engine/fondoInclinado.js`): el más profundo que no toca nada con el aire pedido. Si volvés a medir, se cambian esos números y se recalcula todo.
@@ -147,7 +147,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   alto x 18,5 cm de profundidad, vigas sin aislar de 22 cm, puerta lateral de 98 cm (queda 9 cm antes de la mampara) y
   84 cm desde lo alto del pasarruedas hasta el techo construible. La mampara entre los asientos ya no está: tenía una curva con
   10 cm libres abajo que se usan para pasar el cable largo.
-- Medidas de la batería de 150 Ah, inversor, DC-DC, caja de fusibles, batería del auto y bidones (estimadas; el fregadero entero está medido: 365 x 414 mm, ancho x fondo, y la profundidad de su cubeta, de 180 mm, es una estimación de foto).
+- Medidas de la batería de 150 Ah, inversor, DC-DC, caja de fusibles, batería del auto y bidones (estimadas; el fregadero entero está medido: 414 x 365 mm, a lo ancho y de frente a fondo, y la profundidad de su cubeta, de 180 mm, es una estimación de foto).
 - Medidas de los disyuntores de 150 A (80 x 45 x 70 mm, estimadas, se montan con la palanca hacia arriba), de la almohadilla (150 x 150 x 3 mm), del aislante (305 x 10 x 230 mm) y del termostato (60 x 35 x 22 mm), y la potencia del calefactor (30 W, un quinto del tiempo encendido, 8 horas por día).
 - Potencia del inversor (se supuso 1000 W) y consumo de las tiras LED (9,6 W por metro, 4 horas por día cada una).
 - Qué hace cada uno de los 5 interruptores (supuesto: luces centrales del techo, luces laterales del techo, lámpara flexible,
@@ -169,10 +169,10 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   eléctrico se entra por una puerta en el costado izquierdo (la que se ve al abrir la puerta corrediza de la van), no por debajo de la cama.
   Todo lo eléctrico queda al piso, debajo del plano de la cama; el panel y los enchufes van sobre la cama, en el tablero de arriba, y los
   cajones de cocina de la L van sobre el tablero. El estante de los equipos queda a 395 mm para dejar 55 mm o más sobre los bornes.
-- Mueble trasero: es una sola caja de pared a pared (1560 x 850 x 634 mm): una base (TRA-04) y un fondo (TRA-03) de costado a costado, los
+- Mueble trasero: es una sola caja de pared a pared (1560 x 759 x 533 mm de fondo abajo y 388 arriba, el costado TRA-01 mide 744 de alto): una base (TRA-04) y un fondo (TRA-03) de costado a costado, los
   dos costados y los dos divisores (el divisor 1 es la pared derecha del compartimento eléctrico). Se arma entera afuera (estantes, marcos,
   cajones y puertas) y entra de costado por la puerta corrediza, sin lugar para girarla adentro: si al medir no pasa, se arma adentro de la
-  van. Después va la tapa, de un solo tablero de pared a pared (TRA-13, 1560 x 500 mm, sin escalón: la sección eléctrica tiene la misma
+  van. Después va la tapa, de un solo tablero de pared a pared (TRA-13, 1560 x 500 mm, llega hasta los asientos para apoyar la tabla de respaldo; sin escalón: la sección eléctrica tiene la misma
   profundidad que las otras; si se vuelve a poner una L más profunda, la base lleva el mismo escalón que la tapa), que lo une por arriba. La base queda 10 mm sobre el
   piso y apoya en 6 vigas de 47 x 10 mm acostadas (`listones.l47x10`; adelante, al medio y atrás, tres bajo el eléctrico y tres bajo la cocina y el agua). Los fondos, los pisos, los laterales, las traseras
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
@@ -187,11 +187,11 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
   atrás no pasa, el modelo avisa. Un guardado viejo pasa solo a la numeración nueva (`idMigrado`, `IDS_VERSION`; la 5 es la del nido del anafe).
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.
-- Heladera del mueble trasero: Alpicool K25 de 25 L (585 x 335 x 350 mm), a la izquierda sobre el eléctrico y a la vista en el 3D (azul).
-  Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 20 mm sobre
-  la tapa del mueble (`equipos.nevera.sobresale`, ESTIMADO: medirlo con la heladera real). La tapa del mueble lleva un calado de 585 x 335 mm
+- Heladera del mueble trasero: heladera de 25 L (58 x 33,8 x 34 cm de alto, medida por Marco), a la izquierda sobre el eléctrico y a la vista en el 3D (azul).
+  Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 50 mm sobre
+  la tapa del mueble (`equipos.nevera.sobresale`, medido: 5 cm sobre la placa de 15 mm calada). La tapa del mueble lleva un calado de 580 x 338 mm
   más 2 mm de luz por lado (`equipos.nevera.luz`), así que entra justa y no baila. El check verifica el calado, el asomo y el apoyo del estante.
-- Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-16, 590 x 815 x 15 mm), sin puertas ni
+- Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-16, 590 x 734 x 15 mm), sin puertas ni
   cajones. Reemplaza a los dos frentes fijos, al tablero y al travesaño de arriba, que eran piezas aparte. Lleva los huecos del panel, de los
   enchufes y de las dos rejillas (se marcan con las piezas en la mano) y se saca con tornillos para llegar al compresor.
 - Tabla de respaldo (TRA-47, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
@@ -202,16 +202,17 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   trasero, así que no corrió ningún id.
 - Mueble derecho: se apoya sobre el pasarruedas derecho. Bajo 43 cm solo queda libre la franja del frente (cerrada con un
   frente ciego) y los dos cajones se acomodan arriba, a partir de los 45 cm.
-- El frente de la cocina y del agua está en z = 1910, 70 mm detrás del frente de la L (z = 1840), donde termina la cama.
+- El frente de todo el mueble está en z = 1910, a ras de donde termina la cama (ya colocada: el frente no se mueve). El fondo no llega al mamparo: sigue el costado medido
+  (533 mm abajo y 388 arriba, `trasero.fondoMedido`), así que detrás queda un aire de unos 10 cm contra la separación y los asientos; la tapa sigue de 500 mm y cubre ese aire.
 - Nido del anafe (sección de la cocina): el anafe va fijo (con una cinta con hebilla) y acostado sobre un estante (TRA-11, cara de arriba a
   680 mm del piso de la van), con su cara de arriba a 760 mm y 75 mm de aire bajo la tapa. El frente del nido queda abierto al pasillo, sin
-  puerta ni tapa: arriba del travesaño de 25 mm (TRA-21) se ve el anafe por debajo de la tapa. Con el fondo inclinado, a 760 mm de altura hay
-  473 mm de fondo: el anafe (470 x 295 x 80 mm como máximo) entra con 3 mm de luz, y un Primus Kinjia de unos 475 mm no entra. Medir el real
+  puerta ni tapa: arriba del travesaño de 25 mm (TRA-21) se ve el anafe por debajo de la tapa. Con el fondo medido, a esa altura hay
+  unos 387 mm de fondo: el anafe (385 x 295 x 80 mm como máximo) entra con 2 mm de luz, y un Primus Kinjia de unos 475 mm ya no entra. Medir el real
   antes de cortar el estante. Entre los montantes hay 300 mm: el anafe mide 295.
-  La tapa de secado es una sola plancha (TRA-44, de 296 x 469 mm) que sale de una muesca de la tapa (TRA-13), abierta al frente, entre los
+  La tapa de secado es una sola plancha (TRA-44, de 296 x 384 mm) que sale de una muesca de la tapa (TRA-13), abierta al frente, entre los
   montantes. Cuelga de una bisagra continua en el borde de atrás, sobre la cara de arriba, y apoya a cada lado en un listón pegado bajo la
   tapa (TRA-45 y 46). Cerrada es mesada para secar los platos; abierta queda parada a 90° contra la tabla de respaldo (TRA-47), con un
-  compás, y llega a unos 1320 mm del piso. Eso pasa la pared (1265 mm, `van.alto`), pero el techo de la van es un arco: en el centro está
+  compás, y llega a unos 1140 mm del piso: con el mueble a 74 cm pasa la pared (1265 mm, `van.alto`) con holgura, y el techo de la van es un arco: en el centro está
   más alto. Por eso hay un dato aparte, `van.altoCentro` (1400 mm por defecto, ESTIMADO: medir del piso al techo sobre el mueble), que
   usa solo la tapa abierta; las luces, los cables y el límite de las piezas siguen con la altura de pared. No lleva botón: se levanta con el
   dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-20, 28 a 31 y 42; por ahí viajan los cartuchos) y una plancha fija
@@ -221,8 +222,8 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio. La olla de la hornalla de atrás queda pegada
   a la tapa parada: probar con la más grande.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
-- Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
-  fregadero 365 de ancho x 414 de fondo (medidos por Marco, con el borde), bidones de 20 L de 416 x 190 x 430 mm (el grosor y el alto están medidos, el alto aproximado).
+- Medidas estimadas de la cocina: anafe portátil de hasta 385 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera de 580 x 338 x 340 mm (medida),
+  fregadero 414 de ancho x 365 de fondo (medidos por Marco, con el borde), bidones de 20 L de 416 x 190 x 430 mm (el grosor y el alto están medidos, el alto aproximado).
 - Cocinar con un anafe a cartucho dentro de la van produce monóxido: usarlo con la claraboya abierta y con detector de monóxido de carbono.
 - La cama no lleva cajones: cada ventana de los costados la cierra una puerta con bisagras de cazoleta en el borde de abajo que baja hasta el piso, como en las fotos de referencia (Standard Sliding Bed B120). Detrás queda el hueco de guardado del módulo.
 - La cama es como la del instructivo (paso 10): dos módulos, uno de 120 cm (cabecera) y otro de 60 cm (pie), unidos con dos

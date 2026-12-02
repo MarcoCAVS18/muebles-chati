@@ -23,7 +23,8 @@ export const IDS_VERSION = 8;
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
 // 4: con la cama colocada, la sección eléctrica del mueble trasero pasa de 570 a 500 mm de profundidad.
 // 5: el bidón mide 190 mm de grosor (medido) y los bidones salen de costado por una tapa abatible, sin cajón.
-export const DISENO_VERSION = 5;
+// 6: medidas reales del mueble trasero (costado TRA-01 de 744 mm, fondo medido, heladera, batería, fregadero, anafe y bidón).
+export const DISENO_VERSION = 6;
 // Pasa un id guardado con la numeración anterior a la actual (desde = IDS_VERSION con la que se guardó); devuelve null si esa pieza ya no existe.
 export function idMigrado(id, desde = 1) {
   const m = /^(TRA|CAM)-(\d+)$/.exec(id);

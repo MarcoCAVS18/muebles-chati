@@ -195,11 +195,11 @@ export const ELEMENTOS = {
     busqueda: 'instalar claraboya techo furgoneta camper',
   },
   nevera: {
-    descripcion: 'Heladera de compresor 12 V de 25 L, de tapa arriba (Alpicool K25: 585 x 335 x 350 mm). Va en la sección eléctrica (izquierda) del mueble trasero, sobre el compartimento de la batería, con la tapa y el panel táctil asomando de la mesada (unos 20 mm).',
+    descripcion: 'Heladera de compresor 12 V de 25 L, de tapa arriba (580 x 338 x 340 mm de alto, medida por Marco). Va en la sección eléctrica (izquierda) del mueble trasero, sobre el compartimento de la batería, con la tapa y el panel táctil asomando de la mesada (unos 50 mm).',
     ubicacion: 'Sección eléctrica, arriba, detrás del frente fijo con rejillas (gris). Se abre hacia arriba por un corte de la tapa, del lado izquierdo (sobre el eléctrico).',
     consejos: [
-      'Calar la tapa, sobre el eléctrico, con la plantilla de la heladera (585 x 335 más 2 mm de luz por lado) para que entre justa y no baile, y dejar libre el alto de la tapa abierta.',
-      'Mide 585 sin manijas y unos 598 con ellas: la sección tiene 620, así que sobran unos 22 mm. Confirmar con la heladera real.',
+      'Calar la tapa, sobre el eléctrico, con la plantilla de la heladera (580 x 338 más 2 mm de luz por lado) para que entre justa y no baile, y dejar libre el alto de la tapa abierta.',
+      'Mide 580 de ancho y la sección tiene 620, así que sobran 40 mm. Medida con la heladera real: 58 x 33,8 x 34 cm (largo, fondo, alto); asoma 5 cm sobre la placa de 15 mm calada.',
       'Dejar aire alrededor: necesita ventilar el compresor (rejilla abajo y arriba del frente fijo, y el hueco de atrás). Confirmar con el manual cuánto pide de cada lado.',
       'Línea propia en la caja de fusibles, sin interruptor.',
       'Queda lejos del anafe: la cocina está en otra sección.',
@@ -207,7 +207,7 @@ export const ELEMENTOS = {
     busqueda: 'instalar nevera compresor 12v furgoneta camper',
   },
   fregadero: {
-    descripcion: 'Fregadero encastrado en la tapa, del lado derecho del mueble, lejos de lo eléctrico. Mide 365 mm de ancho y 414 mm de fondo.',
+    descripcion: 'Fregadero encastrado en la tapa, del lado derecho del mueble, lejos de lo eléctrico. Mide 414 mm a lo ancho del mueble y 365 mm de frente a fondo (36,5 x 41,4 cm medidos por Marco, con el borde).',
     ubicacion: 'Sección del agua (derecha) del mueble trasero, arriba. Abajo tiene el cajón y, más abajo, los bidones.',
     consejos: [
       'Calar la tapa con la plantilla del fregadero.',
@@ -263,7 +263,7 @@ export const ELEMENTOS = {
     descripcion: 'Anafe portátil de 2 hornallas que funciona con cartuchos de gas. Va fijo en el nido de la cocina, acostado sobre su estante y a la vista por debajo de la tapa de secado; para cocinar se levanta la tapa de secado, que queda parada contra la tabla de respaldo.',
     ubicacion: 'Sección de la cocina, en un nido abierto al pasillo un poco por debajo de la tapa del mueble (con la cara de arriba del anafe a 760 mm del piso de la van). Debajo tiene el cajón de cubiertos, donde viajan los dos cartuchos.',
     consejos: [
-      'El nido mide 473 mm de fondo a la altura de la cara de arriba del anafe y 300 mm entre los montantes: el anafe tiene que medir hasta 470 de largo y 295 de ancho. El 3D usa 470 x 295 x 80 mm como medida a elegir; un anafe de 475 mm (como el Primus Kinjia, según un dato sin confirmar) no entra. Medí el real antes de cortar el estante.',
+      'El nido mide unos 387 mm de fondo a la altura de la cara de arriba del anafe y 300 mm entre los montantes: el anafe tiene que medir hasta 385 de largo y 295 de ancho. El 3D usa 385 x 295 x 80 mm como medida a elegir; un anafe de 475 mm (como el Primus Kinjia, según un dato sin confirmar) ya no entra. Medí el real antes de cortar el estante.',
       'Va sujeto al estante con una cinta con hebilla (o ganchos): se suelta para sacarlo a limpiar. Antes de sacarlo tiene que estar apagado, frío y con el cartucho desconectado.',
       'Cocinar siempre con la tapa de secado levantada y trabada, y con la claraboya abierta.',
       'Queda a 3 mm del fondo de madera: forrar el fondo del nido, el estante y la cara de abajo de la tapa de secado (la que mira a las ollas cuando está parada) con chapa de acero inoxidable o aluminio, con aire detrás.',

@@ -456,7 +456,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ojo: [
       ...(inc
         ? [
-            `El fondo va inclinado ${fmt(inc.grados)}°: sigue la separación metálica y los asientos. Abajo el mueble gana ${r0(inc.gananciaPiso)} mm de fondo y arriba pierde ${r0(inc.perdidaTecho)} mm, con ${r0(inc.aire)} mm de aire contra el metal y el asiento. Las medidas salen del perfil que mediste con la tanza: en el 3D se ve la chapa de la separación y la cara de los asientos (capa «Chapa de la separación»), para ver cómo queda el fondo contra ellas.`,
+            `El fondo va inclinado ${fmt(inc.grados)}°: sigue la separación metálica y los asientos. ${inc.medido ? `Sale de tu costado medido (${r0(cfg.trasero.fondoMedido.abajo)} mm de fondo abajo y ${r0(cfg.trasero.fondoMedido.arriba)} arriba, con el frente donde está la cama): el fondo no llega al mamparo y deja al menos ${r0(inc.aire)} mm de aire contra el metal y el asiento.` : `Abajo el mueble gana ${r0(inc.gananciaPiso)} mm de fondo y arriba pierde ${r0(inc.perdidaTecho)} mm, con ${r0(inc.aire)} mm de aire contra el metal y el asiento. Las medidas salen del perfil que mediste con la tanza.`} En el 3D se ve la chapa de la separación y la cara de los asientos (capa «Chapa de la separación»), para ver cómo queda el fondo contra ellas.`,
           ]
         : []),
       `El fondo de ${tm} mm no toca el canto de los costados (cada costado mide 15 mm y el fondo empieza a 15): la escuadra la da la base. Que no se mueva hasta fijarla a la van.`,

@@ -75,21 +75,23 @@ export function disposicionTrasero(cfg) {
     yTableroFin: 570, // arriba del tablero empieza el frente fijo de la heladera
   };
   // Heladera de tapa arriba, sobre el compartimento eléctrico: la parte de arriba (tapa y panel táctil) asoma `sobresale` mm sobre la
-  // mesada por un corte de la tapa (sobre el eléctrico). Va 80 mm detrás del frente: ahí bajan los cables del tablero. Atrás queda un hueco de unos 130 mm para el aire y los cables.
+  // mesada por un corte de la tapa (sobre el eléctrico). Con el mueble de unos 40 cm de fondo va pegada al frente (5 mm de aire): los
+  // cables del tablero suben por la franja que queda entre su costado derecho y el divisor.
   E.yNevera = tr.alto + (fri.sobresale ?? 0) - fri.y;
   E.yEstanteNevera = E.yNevera - t; // estante que la sostiene
-  E.zNevera = zInE + 80;
+  E.zNevera = zInE + 5;
   E.xNevera = t + (d1 - t - fri.x) / 2;
   // Inversor y DC-DC contra el borde derecho; los fusibles a su izquierda.
   // Si la sección es profunda el inversor va de largo sobre z (como los demás equipos). Si es angosta, el inversor,
   // el paso del cable largo y la batería no entran uno detrás de otro: el inversor va atravesado, con el largo sobre x.
-  const fondoE = zFondo - zInE;
+  const fondoE = (tr.fondoInclinado ? planoFondo(cfg).zFrente(yE + inv.y) : zFondo) - zInE; // fondo útil a la altura de lo más alto de la fila
   E.inversorAtravesado = 15 + inv.z + 70 + bat.z + 60 > fondoE;
   const ivSx = E.inversorAtravesado ? inv.z : inv.x;
   const ivSz = E.inversorAtravesado ? inv.x : inv.z;
   E.inversor = { x: sec.E.x1 - 15 - ivSx, y: yE, z: zInE + 15, sx: ivSx, sy: inv.y, sz: ivSz };
-  E.dcdc = { x: E.inversor.x - 10 - dc.x, y: yE, z: zInE + 15, sx: dc.x, sy: dc.y, sz: dc.z };
-  E.fusibles = { x: E.dcdc.x - 10 - fus.z, y: yE, z: zInE + 15, sx: fus.z, sy: fus.y, sz: fus.x };
+  // Con poco fondo (unos 40 cm) la fila del frente se parte: el inversor adelante y el DC-DC justo detrás, los dos contra el divisor.
+  // La caja de fusibles va adelante a la izquierda, junto a los dos primeros disyuntores (más abajo)
+  E.dcdc = { x: sec.E.x1 - 15 - dc.x, y: yE, z: E.inversor.z + ivSz + 15, sx: dc.x, sy: dc.y, sz: dc.z };
   // Batería contra el fondo, con 70 mm de pasada para los cables. Apoya sobre la almohadilla calefactora y esta
   // sobre una plancha aislante: así el frío del piso no le llega y el calor no se pierde hacia abajo.
   const aisl = eq.aislante;
@@ -98,7 +100,7 @@ export function disposicionTrasero(cfg) {
   const yBat = yE + aisl.y + cal.y;
   // Con el fondo inclinado, a la altura de la batería el fondo queda más atrás que el vertical (abajo se gana mucho fondo): la
   // batería deja sus 70 mm de pasada contra el fondo inclinado medido en su cara de arriba. Con el fondo plano, contra el plano
-  const zFondoBat = tr.fondoInclinado ? Math.max(zFondo, planoFondo(cfg).zFrente(yBat + bat.y)) : zFondo;
+  const zFondoBat = tr.fondoInclinado ? planoFondo(cfg).zFrente(yBat + bat.y) : zFondo;
   const zBat = zFondoBat - 70 - bat.z;
   E.bateria = { x: xBat, y: yBat, z: zBat, sx: bat.x, sy: bat.y, sz: bat.z };
   E.yTopeBateria = yBat + bat.y;
@@ -112,22 +114,23 @@ export function disposicionTrasero(cfg) {
     sz: aisl.z,
   };
   E.calefactor = { x: xBat + (bat.x - cal.x) / 2, y: yE + aisl.y, z: zBat + (bat.z - cal.z) / 2, sx: cal.x, sy: cal.y, sz: cal.z };
-  // Tres disyuntores de 150 A de rearme manual, al piso con la palanca hacia arriba, entre la fila del frente y la
-  // batería: el primero en la línea del DC-DC a la batería, el segundo en la que va a la caja de fusibles y el tercero
-  // en la del inversor (después de su fusible ANL).
+  // Tres disyuntores de 150 A de rearme manual, al piso con la palanca hacia arriba. Con el mueble poco profundo van delante de la
+  // batería, en la fila del frente y a su izquierda: el primero (línea del DC-DC a la batería) y el segundo (línea a la caja de fusibles),
+  // y el tercero (línea del inversor, después de su fusible ANL) al lado del fusible, detrás del inversor.
   const cb = eq.cortacircuitos;
-  const zFinFila = Math.max(E.fusibles.z + E.fusibles.sz, E.dcdc.z + E.dcdc.sz, E.inversor.z + E.inversor.sz);
-  const zCb = zFinFila + 20;
-  E.cb1 = { x: xBat + 10, y: yE, z: zCb, sx: cb.x, sy: cb.y, sz: cb.z };
-  E.cb2 = { x: E.cb1.x + cb.x + 10, y: yE, z: zCb, sx: cb.x, sy: cb.y, sz: cb.z };
-  // El termostato va en el piso, delante de la batería y del aislante, a la derecha de los disyuntores;
-  // la sonda se apoya en la cara de la batería que mira al frente, lejos de la almohadilla
+  const zFila = zInE + 15;
+  E.cb1 = { x: xBat + 10, y: yE, z: zFila, sx: cb.x, sy: cb.y, sz: cb.z };
+  E.cb2 = { x: E.cb1.x + cb.x + 10, y: yE, z: zFila, sx: cb.x, sy: cb.y, sz: cb.z };
+  // La caja de fusibles sigue a los disyuntores, en la misma fila (se alcanza por la puerta del frente)
+  E.fusibles = { x: E.cb2.x + cb.x + 10, y: yE, z: zFila, sx: fus.z, sy: fus.y, sz: fus.x };
+  // El termostato va en el piso, delante de la batería y del aislante, a la izquierda; la sonda se apoya en la cara de la batería
+  // que mira al frente, lejos de la almohadilla
   const ter = eq.termostato;
-  E.termostato = { x: E.cb2.x + cb.x + 25, y: yE, z: E.aislante.z - 12 - ter.z, sx: ter.x, sy: ter.y, sz: ter.z };
-  // El tercer disyuntor queda a la derecha del termostato, en la misma fila, debajo del fusible ANL del inversor
-  E.cb3 = { x: E.termostato.x + ter.x + 10, y: yE, z: zCb, sx: cb.x, sy: cb.y, sz: cb.z };
+  E.termostato = { x: E.cb1.x, y: yE, z: E.aislante.z - 12 - ter.z, sx: ter.x, sy: ter.y, sz: ter.z };
   // El fusible principal va a la derecha de la batería, pegado al borne positivo
   E.anl = { x: E.bateria.x + bat.x + 12, y: yE, z: E.bateria.z + 20, sx: anl.x, sy: anl.y, sz: anl.z };
+  // El tercer disyuntor queda delante del fusible ANL, en la fila del DC-DC (a su izquierda)
+  E.cb3 = { x: E.anl.x, y: yE, z: E.dcdc.z, sx: cb.x, sy: cb.y, sz: cb.z };
   // Borne positivo en el extremo derecho de la batería, en la cara de arriba
   E.borne = { x: E.bateria.x + bat.x - 55, y: E.yTopeBateria, z: E.bateria.z + 40 };
   // Los equipos se alcanzan por la puerta del costado izquierdo, no por abajo de la cama: el estante que cierra el compartimento
@@ -135,7 +138,7 @@ export function disposicionTrasero(cfg) {
   E.yEstante = Math.max(E.yEstante, Math.ceil((E.yTopeBateria + 60) / 5) * 5);
   E.huecoCables = E.yEstanteNevera - (E.yEstante + t); // hueco entre los dos estantes: por ahí corren los cables del tablero
   // Puerta del costado izquierdo (se ve al abrir la puerta lateral de la van): deja a la vista la batería y los equipos
-  E.puertaLateral = { y0: yPiso + 5, y1: E.yEstante - 5, z0: zInE + 20, z1: zFondo - 20 };
+  E.puertaLateral = { y0: yPiso + 5, y1: E.yEstante - 5, z0: zInE + 20, z1: Math.floor(tr.fondoInclinado ? Math.min(zFondo, planoFondo(cfg).zFrente(E.yEstante - 5)) : zFondo) - 20 };
 
   // --- Sección K: cocina ---
   // Sin guardado ni puerta: el anafe va fijo (enganchado) en un nido abierto al pasillo, un poco por debajo del tope del mueble, acostado sobre
@@ -150,8 +153,9 @@ export function disposicionTrasero(cfg) {
   K.xCentro = (sec.K.x0 + sec.K.x1) / 2;
   K.anchoCajon = hueco.K.x1 - hueco.K.x0 - 26;
   K.xCajon = hueco.K.x0 + 13;
-  // Estante del anafe: la cara de arriba queda a 680 mm del piso de la van (el anafe acostado llega a 760 mm y deja 75 mm de aire bajo la tapa)
-  K.yEstante = 665; // como los demás estantes, la altura de la placa de 15 mm: la de 12 mm sube su cara de abajo y la de arriba queda en 680
+  // Estante del anafe: la cara de arriba queda a la altura que deja 75 mm de aire entre el anafe acostado y la tapa (con la tapa a 744 mm,
+  // a 589 mm del piso de la van)
+  K.yEstante = yTapa - 75 - ana.x - t; // como los demás estantes, la altura de la placa de 15 mm: la de 12 mm sube su cara de abajo
   K.yAnafe = K.yEstante + t;
   K.yTopeAnafe = K.yAnafe + ana.x; // el anafe acostado: su grosor pasa a ser el alto
   K.aireSobreAnafe = yTapa - K.yTopeAnafe;
@@ -160,7 +164,9 @@ export function disposicionTrasero(cfg) {
   K.anafe = { x: K.xCentro - ana.y / 2, y: K.yAnafe, z: zFinK(K.yTopeAnafe) - ana.z - 3, sx: ana.y, sy: ana.x, sz: ana.z };
   // Cajón de cubiertos bajo el nido y travesaño (el frente de 25 mm entre el cajón y el estante: frena el anafe y tapa el canto del estante)
   K.ySilla = K.yAnafe - 25;
-  K.yPlancha = 452; // arriba de la plancha fija que cierra el volumen de abajo: ahí empieza el frente del cajón
+  // arriba de la plancha fija que cierra el volumen de abajo: ahí empieza el frente del cajón. Mide hasta 185 mm de alto (entran los cartuchos
+  // parados), pero se acorta para quedar 10 mm sobre la plataforma de la cama: abierto, el cajón pasa por encima de ella
+  K.yPlancha = Math.max(K.ySilla - 185, (cfg.cama?.plataforma ?? 0) + 10);
   K.cajon = { nombre: 'Cajón de cubiertos', y0: K.yPlancha, y1: K.ySilla };
   K.fondoCajonCocina = 340; // corto: no llega al fondo
   // Los dos cartuchos viajan dentro del cajón de cubiertos (se conectan al anafe al cocinar): parados contra la trasera del cajón
@@ -214,12 +220,20 @@ export function disposicionTrasero(cfg) {
   // La abertura de la puerta corrediza de la van termina antes del mamparo: lo que sobra de calado detrás de ahí no pasa
   W.zPuertaFin = van.largo - (van.puertaLateral ? van.puertaLateral.desdeMamparo : 0);
   // Bajo el fregadero ya no hay cajón (se sacó): queda el espacio para los tubos de PVC y la bomba, con una puerta de servicio en el frente
-  W.yPuertaFregadero = 510;
+  W.yPuertaFregadero = W.yEstante + t + 3; // arriba del estante de los bidones, donde quedan la bomba y los tubos
+  W.yPuertaFregaderoFin = yTapa - 40; // deja un travesaño de 40 mm bajo la tapa
   // El fregadero y la canilla se acomodan desde el borde izquierdo de la sección de agua
   W.xFregadero = sec.W.x0 + 25;
   W.xCanilla = W.xFregadero + eq.fregadero.x + 30;
-  W.xBomba = sec.W.x0 + 250;
-  W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 345, sx: 164, sy: 80, sz: 90 }; // sobre el estante, bajo el fregadero
+  // La canilla (30 mm de fondo) va contra la tabla de respaldo, pero no más atrás que el fondo del mueble: así la manguera no tiene que
+  // cruzar la madera del fondo, que arriba queda más adelante que la tapa
+  const zCanillaTabla = (tr.respaldoAlto ?? 0) > 0 ? zB - (tr.respaldoAire ?? 10) - t - 15 - 30 : zB - 45;
+  const zTopeFondo = Math.floor(tr.fondoInclinado ? planoFondo(cfg).zFrente(yTapa) : zFondo);
+  W.zCanilla = Math.min(zCanillaTabla, zTopeFondo - 15 - 30);
+  // La bomba va sobre el estante de los bidones, a la derecha del fregadero (bajo la canilla), de costado: 90 mm de ancho y 164 de largo.
+  // Bajo el fregadero no entra: entre el estante y el fondo de la cubeta quedan unos 70 mm y la bomba mide 80 de alto
+  W.xBomba = sec.W.x1 - 10 - 90;
+  W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 100, sx: 90, sy: 80, sz: 164 };
 
   return { t, tb, td, zF, zFL, zB, zIn, zFondo, x1, yBase, yPiso, yTapa, d1, d2, yCamaSup, yCamaInf, yTopeBajo, yInicioAlto, sec, hueco, E, K, W };
 }

@@ -59,9 +59,9 @@ export const CONFIG_INICIAL = {
   // divisor (el divisor tiene el espesor de la placa).
   trasero: {
     ancho: 1560, // MEDIDO por Marco: libre, con aislación y revestimiento (solo vale para el mueble; el resto de la van sigue con 1720)
-    profundidad: 500, // cocina y agua (el fregadero mide 414 mm de fondo)
+    profundidad: 500, // cocina y agua: el frente NO se mueve, la cama ya está colocada contra él (el fondo se acorta, ver fondoMedido)
     profundidadL: 500, // sección izquierda: llega hasta la cabecera de la cama. MEDIDO por Marco con la cama ya colocada: 50 cm (antes 57)
-    alto: 850,
+    alto: 759, // el costado TRA-01 mide 744 mm de alto (hasta abajo de la tapa) + 15 mm de la tapa
     zocalo: 10, // lo que levantan del piso las vigas del piso (47 x 10 acostadas): la base queda a 10 mm
     // Interiores de 620 (eléctrica con la heladera arriba), 330 (cocina) y 550 (agua con los bidones girados): suman 1500
     divisor1: 635, // fin de la sección eléctrica
@@ -69,7 +69,10 @@ export const CONFIG_INICIAL = {
     // Variante: el fondo se inclina para seguir la separación metálica y los asientos (perfil medido en data/perfilMamparo.js).
     // Apagada por defecto: con ella el mueble gana fondo abajo y pierde unos milímetros arriba
     fondoInclinado: true, // el fondo sigue la inclinación de la separación y los asientos (se puede apagar para volver al fondo plano)
-    aireFondo: 10, // mm que queda entre el fondo inclinado y el metal o los asientos
+    aireFondo: 10, // mm que queda entre el fondo inclinado y el metal o los asientos (solo si no hay fondoMedido)
+    // MEDIDO por Marco con el costado TRA-01 (744 de alto): 533 mm de fondo abajo y 388 arriba, desde el frente. Con esto el fondo no
+    // llega al mamparo: queda un aire de unos 10 cm contra la separación y los asientos. Borrar la línea para que el fondo se ajuste solo
+    fondoMedido: { abajo: 533, arriba: 388 },
     // Tabla de respaldo sobre la tapa de la cocina y el agua (del divisor 1 a la pared derecha): separa de los asientos, lleva el vinilo de
     // mosaico y tapa el fuego del anafe. respaldoAlto: lo que sube sobre la tapa (0 = sin tabla). respaldoAire: lo que queda entre su
     // cara de atrás y el plano de los asientos
@@ -132,23 +135,23 @@ export const CONFIG_INICIAL = {
   // MEDIDAS por Marco: batería, inversor, DC-DC, caja de fusibles, interruptores, enchufes y bomba (la bomba está en disposicion.js).
   // El resto sigue ESTIMADO: confirmar con cada ficha.
   equipos: {
-    bateria: { x: 295, y: 280, z: 200 }, // 29,5 x 28 x 20 cm (ancho, alto, profundidad), bornes arriba
+    bateria: { x: 295, y: 278, z: 200 }, // 29,5 x 27,8 x 20 cm (ancho, alto, profundidad), bornes arriba
     fusibles: { x: 140, y: 50, z: 90 }, // caja de 9 x 14 cm (el alto es ESTIMADO); va apoyada con el lado de 14 cm hacia el fondo
     inversor: { x: 255, y: 190, z: 95 }, // 25,5 x 19 x 9,5 cm: de frente a la puerta de los equipos
     dcdc: { x: 185, y: 123, z: 67 }, // 18,5 x 12,3 x 6,7 cm: de frente a la puerta de los equipos
     // Bidón plano de 20 L con canilla (Camping4u / Scandihills). Va girado: el largo a lo ancho del mueble y los dos uno detrás del otro;
     // salen de costado por la tapa abatible. El grosor (190 mm) y el alto (unos 430 mm, aproximado) los MIDIÓ Marco; el largo y la canilla siguen ESTIMADOS (foto)
     bidon: { x: 416, y: 430, z: 190, canilla: 40 }, // largo, alto, grosor
-    // Alpicool K25 de 25 L, de tapa arriba: 585 sin manijas (unos 598 con ellas), alto 350, fondo 335. luz: lo que sobra por lado en el
+    // Heladera de 25 L, de tapa arriba, MEDIDA por Marco: 580 de largo, 338 de fondo y 340 de alto. luz: lo que sobra por lado en el
     // calado de la tapa del mueble, por donde asoma la tapa de la heladera: entra justa y no baila. sobresale: lo que asoma la parte de
-    // arriba (la tapa y el panel táctil) sobre la tapa del mueble; ESTIMADO, medirlo con la heladera real
-    nevera: { x: 585, y: 350, z: 335, luz: 2, sobresale: 20 },
-    fregadero: { x: 365, y: 180, z: 414 }, // MEDIDO por Marco: el fregadero entero mide 36,5 x 41,4 cm (ancho x fondo); la profundidad de la cubeta bajo el borde (180) es ESTIMADA de una foto
+    // arriba (la tapa y el panel táctil) sobre la tapa del mueble: 50 mm medidos (asoma 5 cm sobre la placa de 15 mm calada)
+    nevera: { x: 580, y: 340, z: 338, luz: 2, sobresale: 50 }, // MEDIDA por Marco: 33,8 x 58 x 34 cm (de alto); asoma 5 cm sobre la placa de 15 calada
+    fregadero: { x: 414, y: 180, z: 365 }, // MEDIDO por Marco: el fregadero entero mide 36,5 x 41,4 cm; va con los 41,4 a lo ancho del mueble y los 36,5 de frente a fondo (el mueble tiene unos 40 cm). La profundidad de la cubeta bajo el borde (180) es ESTIMADA de una foto
     // Anafe portátil de 2 hornallas a cartucho (sin gas fijo). Va fijo y acostado en el nido de la cocina, bajo la tapa de secado.
-    // ESTIMADO, a elegir: a la altura de su cara de arriba el nido mide 473 mm de fondo y 300 mm entre los montantes, así que el anafe
-    // tiene que medir hasta 470 de largo y 295 de ancho (un Primus Kinjia mide unos 475 x 295 x 79 mm, dato sin confirmar: así no entra).
-    // Medidas del anafe: x grosor (queda de alto al acostarlo), y ancho, z largo
-    anafe: { x: 80, y: 295, z: 470 },
+    // ESTIMADO, a elegir: con el mueble de unos 40 cm de fondo, a la altura de su cara de arriba el nido mide unos 387 mm de fondo y 300 mm
+    // entre los montantes, así que el anafe tiene que medir hasta 385 de largo y 295 de ancho (un Primus Kinjia, de unos 475 x 295 x 79 mm,
+    // ya no entra). Medidas del anafe: x grosor (queda de alto al acostarlo), y ancho, z largo
+    anafe: { x: 80, y: 295, z: 385 },
     // Cartucho de gas CV 300 Plus: 90 mm de diámetro y 105 de alto (dato de Reimo). Van dos parados en el cajón de cubiertos: uno para conectar y uno de repuesto
     cartucho: { x: 90, y: 105, z: 90 },
     bateriaAuto: { x: 278, y: 190, z: 175 },

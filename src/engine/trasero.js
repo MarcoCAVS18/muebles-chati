@@ -25,7 +25,7 @@ export function trasero(ctx, G) {
 
   // Variante opcional: fondo inclinado (ver fondoInclinado.js). Con ella apagada todo queda exactamente como antes.
   const inc = tr.fondoInclinado ? planoFondo(cfg) : null;
-  if (inc) ctx.layout.fondoInclinado = { grados: inc.grados, aire: inc.aire, gananciaPiso: inc.gananciaPiso, perdidaTecho: inc.perdidaTecho, largoFondo: inc.largoFondo };
+  if (inc) ctx.layout.fondoInclinado = { grados: inc.grados, medido: inc.medido, aire: inc.aire, gananciaPiso: inc.gananciaPiso, perdidaTecho: inc.perdidaTecho, largoFondo: inc.largoFondo };
   // Dónde termina una pieza horizontal cuya cara de arriba está a la altura yTop: contra la cara de adelante del fondo
   const zFinHasta = (yTop) => (inc ? Math.floor(inc.zFrente(yTop)) : zFondo);
   // Largo de una pieza horizontal que va de zIni hasta el fondo (el original es el largo del fondo plano)
@@ -73,6 +73,10 @@ export function trasero(ctx, G) {
     });
   };
 
+  // El fondo medido no puede tocar la separación metálica ni los asientos
+  if (inc && inc.aireMinimo < 0) {
+    ctx.aviso(`El fondo del costado (533/388 mm medidos) pisa la separación o los asientos por ${Math.round(-inc.aireMinimo)} mm.`);
+  }
   // Los bornes de la batería necesitan lugar para el cable entre ella y el estante que cierra el compartimento
   const aireBornes = E.yEstante - (E.bateria.y + E.bateria.sy);
   if (aireBornes < 55) {
@@ -192,8 +196,8 @@ export function trasero(ctx, G) {
   const dEst = t - tb;
   const Pe = (nombre, x, y, z, sx, sz) => P(nombre, x, y + dEst, z, sx, tb, sz, 'medio');
   Pe('Estante que cierra el compartimento eléctrico', sec.E.x0, E.yEstante, E.zIn, sec.E.x1 - sec.E.x0, largoHasta(E.zIn, E.yEstante + t, largoIntE));
-  // El estante de la heladera empieza 10 mm antes que ella: delante queda libre para que bajen los cables del tablero
-  P('Estante de la heladera', sec.E.x0, E.yEstanteNevera, E.zNevera - 10, sec.E.x1 - sec.E.x0, t, largoHasta(E.zNevera - 10, E.yEstanteNevera + t, largoIntE - (E.zNevera - 10 - E.zIn)));
+  // El estante de la heladera llega hasta el frente (la heladera va pegada a él y los cables del tablero lo atraviesan por pasacables)
+  P('Estante de la heladera', sec.E.x0, E.yEstanteNevera, E.zIn, sec.E.x1 - sec.E.x0, t, largoHasta(E.zIn, E.yEstanteNevera + t, largoIntE));
   Pe('Estante del anafe (sobre el cajón de cubiertos)', sec.K.x0, K.yEstante, zIn, sec.K.x1 - sec.K.x0, largoHasta(zIn, K.yEstante + t, largoInt));
   Pe('Estante sobre los bidones', sec.W.x0, W.yEstante, zIn, sec.W.x1 - sec.W.x0, largoHasta(zIn, W.yEstante + t, largoInt));
 
@@ -293,7 +297,7 @@ export function trasero(ctx, G) {
     marco: 'Frente agua',
     huecos: [
       { nombre: 'Puerta de los bidones (bisagra a la derecha)', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc' },
-      { nombre: 'Puerta bajo el fregadero (bisagra a la derecha)', y0: W.yPuertaFregadero, y1: 760, color: '#b3e5fc' },
+      { nombre: 'Puerta bajo el fregadero (bisagra a la derecha)', y0: W.yPuertaFregadero, y1: W.yPuertaFregaderoFin, color: '#b3e5fc' },
     ],
   });
 
@@ -418,7 +422,7 @@ export function trasero(ctx, G) {
   bt(`Frente ${K.cajon.nombre.toLowerCase()}`, centro(hueco.K), (K.cajon.y0 + K.cajon.y1) / 2, zF);
   // La puerta de los bidones tiene la bisagra a la derecha (del lado de la van): el botón va cerca del borde izquierdo
   bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
-  bt('Puerta bajo el fregadero (bisagra a la derecha)', hueco.W.x0 + 2 + 45, (W.yPuertaFregadero + 760) / 2, zF);
+  bt('Puerta bajo el fregadero (bisagra a la derecha)', hueco.W.x0 + 2 + 45, (W.yPuertaFregadero + W.yPuertaFregaderoFin) / 2, zF);
 
   // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-13) y queda a ras con ella. Cuelga de una bisagra continua en el
   // borde de atrás, sobre la cara de arriba, y se levanta por el frente con el dedo, por la agarradera: abierta queda parada (90°) contra la
@@ -572,7 +576,7 @@ export function trasero(ctx, G) {
     nombre: 'Canilla',
     x: W.xCanilla,
     y: tr.alto,
-    z: altoResp > 0 ? zB - (tr.respaldoAire ?? 10) - t - 15 - 30 : zB - 45, // con la tabla de respaldo, 15 mm delante de ella
+    z: W.zCanilla, // contra la tabla de respaldo (15 mm delante de ella), sin pasar el fondo del mueble
     sx: 30,
     sy: 100,
     sz: 30,

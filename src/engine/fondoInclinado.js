@@ -38,30 +38,53 @@ export function planoFondo(cfg) {
   const alturas = [...ys].sort((a, b) => a - b);
   const sup = alturas.map((y) => interpolar(PERFIL_MAMPARO, y));
 
-  // Para cada inclinación k, el plano s = c - k y más profundo que no toca nada; se elige la que da más volumen neto
-  let mejor = null;
-  for (let i = 0; i <= 1200; i++) {
-    const k = i * 0.0005;
-    let c = Infinity;
-    for (let j = 0; j < alturas.length; j++) c = Math.min(c, sup[j] - aire + k * alturas[j]);
-    const area = c * (yFin - yIni) - (k * (yFin * yFin - yIni * yIni)) / 2;
-    if (!mejor || area > mejor.area + 1e-9) mejor = { k, c, area };
+  // Dos modos. Con tr.fondoMedido ({ abajo, arriba }: cuánto fondo mide el costado a la altura de la base y a la de la tapa, desde el
+  // frente) el plano sale de esas dos medidas, que son las del mueble real. Sin ella, para cada inclinación k se toma el plano
+  // s = c - k y más profundo que no toca nada y se elige la que da más volumen neto
+  let k;
+  let c;
+  let area;
+  const med = tr.fondoMedido;
+  const medido = !!(med && Number.isFinite(med.abajo) && Number.isFinite(med.arriba));
+  if (medido) {
+    // Las medidas son las del costado: abajo a la altura del piso de la van (y = 0) y arriba a la de la cara de abajo de la tapa
+    k = (med.abajo - med.arriba) / yFin;
+    c = null; // se completa abajo, cuando se conoce el espesor en horizontal
+    area = 0;
+  } else {
+    let mejor = null;
+    for (let i = 0; i <= 1200; i++) {
+      const kk = i * 0.0005;
+      let cc = Infinity;
+      for (let j = 0; j < alturas.length; j++) cc = Math.min(cc, sup[j] - aire + kk * alturas[j]);
+      const ar = cc * (yFin - yIni) - (kk * (yFin * yFin - yIni * yIni)) / 2;
+      if (!mejor || ar > mejor.area + 1e-9) mejor = { k: kk, c: cc, area: ar };
+    }
+    ({ k, c, area } = mejor);
   }
-  const { k, c, area } = mejor;
   const ang = Math.atan(k);
   const cos = Math.cos(ang);
   const espH = tb / cos; // espesor del fondo medido en horizontal
+  if (medido) {
+    // El frente del mueble no se mueve (la cama ya está colocada contra él): el fondo arranca a "abajo" mm de ese frente
+    c = med.abajo - tr.profundidad + espH; // z de la cara de atrás a y = 0, respecto del mamparo
+    area = c * (yFin - yIni) - (k * (yFin * yFin - yIni * yIni)) / 2;
+  }
 
   const sAtras = (y) => c - k * y;
+  // Aire que queda entre la cara de atrás del fondo y el metal o los asientos (el menor de todos los puntos mirados)
+  const aireReal = Math.min(...alturas.map((y, j) => sup[j] - sAtras(y)));
   const zAtras = (y) => van.largo + sAtras(y);
-  const zFrente = (y) => zAtras(y) - espH;
+  const zFrente = (y) => (medido ? Math.round((zAtras(y) - espH) * 1e6) / 1e6 : zAtras(y) - espH);
 
   return {
     k,
     c,
     ang,
     grados: (ang * 180) / Math.PI,
-    aire,
+    aire: medido ? aireReal : aire,
+    aireMinimo: aireReal,
+    medido,
     tb,
     espH,
     yIni,
