@@ -66,6 +66,19 @@ export default function PanelPieza({ partes, uniones, id, cfg, invertir, setInve
         </ul>
       </div>
 
+      {p.aMedida && (
+        <div className="enfoque-uniones enfoque-amedida" key={`m-${p.id}`}>
+          <h5>{t('pieza.aMedidaTitulo')}</h5>
+          <p>
+            <b>{t(`pieza.aMedidaCuando.${p.aMedida.momento}`)}</b>
+          </p>
+          <p>{p.aMedida.medir}</p>
+          {(p.aMedida.margen[0] > 0 || p.aMedida.margen[1] > 0) && (
+            <p>{t('pieza.aMedidaBruto', { largo: fmt(d.largo + p.aMedida.margen[0]), ancho: fmt(d.ancho + p.aMedida.margen[1]) })}</p>
+          )}
+        </div>
+      )}
+
       {uni && (uni.juntas.length > 0 || uni.nota) && (
         <div className="enfoque-uniones" key={`u-${p.id}`}>
           <h5>{t('pieza.comoSeUne')}</h5>

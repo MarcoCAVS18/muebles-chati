@@ -27,13 +27,16 @@ export function listaDeCortes(partes, cfg) {
       if (Math.abs(t - esperado) > 0.6) {
         avisos.push(`${p.id}: el espesor (${r1(t)} mm) no coincide con el material (${esperado} mm).`);
       }
+      // Lo que se corta a medida, contra lo armado, se acomoda en la hoja en bruto: la medida del modelo más el margen para recortar
+      const am = p.aMedida;
       (placas[p.mat] = placas[p.mat] || []).push({
         id: p.id,
         grupo: p.grupo,
         nombre: p.nombre,
-        L: r1(dims[0]),
-        A: r1(dims[1]),
+        L: r1(dims[0] + (am ? am.margen[0] : 0)),
+        A: r1(dims[1] + (am ? am.margen[1] : 0)),
         t: r1(t),
+        ...(am ? { aMedida: am.momento, Lm: r1(dims[0]), Am: r1(dims[1]) } : {}),
       });
     }
   }

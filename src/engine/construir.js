@@ -5,6 +5,7 @@ import { cama } from './cama.js';
 import { derecho } from './derecho.js';
 import { calcularUniones } from './uniones.js';
 import { planoFondo } from './fondoInclinado.js';
+import { marcarAMedida } from './aMedida.js';
 
 const solapa = (a, b) => {
   const tol = 0.5;
@@ -45,6 +46,7 @@ export function construir(cfg) {
 
   const avisos = [...ctx.avisos];
   const partes = ctx.partes;
+  marcarAMedida(partes); // lo que se corta al final, contra lo armado
 
   // Límites de la van. Con el fondo inclinado el mueble trasero entra en el hueco que deja la separación metálica detrás del mamparo
   const holguraFondo = cfg.trasero.fondoInclinado ? Math.max(0, planoFondo(cfg).gananciaPiso) + 1 : 0;

@@ -142,6 +142,12 @@ export default {
     ancho: 'Ancho',
     espesor: 'Espesor',
     material: 'Material',
+    aMedidaTitulo: 'Se corta a medida, contra lo armado',
+    aMedidaCuando: {
+      frentes: 'Con los marcos pegados y las cajas armadas, antes de colgar puertas y frentes',
+      van: 'Con los dos módulos fijados en la van, antes de poner la tapa',
+    },
+    aMedidaBruto: 'En bruto cortá {{largo}} x {{ancho}} mm y recortá contra el mueble.',
     comoSeUne: 'Cómo se une',
     sinTornillo: 'No lleva tornillo: el contacto es corto o el canto es muy fino. Se pega y se aprieta con sargento.',
     seAtornilla: 'Se atornilla desde {{lado}} de esta pieza. Pretaladro Ø{{pasante}} mm pasante con avellanado.',
@@ -233,6 +239,8 @@ export default {
       barras_one: '{{material}}: {{count}} barra de {{largo}} mm',
       barras_other: '{{material}}: {{count}} barras de {{largo}} mm',
       barra: 'Barra {{n}}: {{items}} - sobran {{mm}} mm',
+      aMedida: 'a medida',
+      notaAMedida: 'Las piezas celestes con borde punteado se cortan al final, a medida, contra el mueble ya armado: no las cortes con el resto. La hoja les guarda lugar en bruto (la medida del modelo más lo que sobra para recortar). Medí y cortalas cuando lo diga el tutorial.',
       guillotina: 'Los cortes son de tipo guillotina: primero se cortan tiras a lo ancho de la hoja y después cada tira. Sirve para sierra circular con guía. Las piezas se ordenan con la veta a lo largo de la hoja.',
     },
     herrajes: {

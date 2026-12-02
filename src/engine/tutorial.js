@@ -30,7 +30,8 @@ function indiceCortes(plan, cfg) {
 function filas(partes, cortes) {
   return partes.map((p) => {
     const d = dimsDe(p);
-    const medida = p.tipo === 'liston' ? `${fmt(d[0])} mm de largo` : `${fmt(d[0])} x ${fmt(d[1])} x ${fmt(d[2])}`;
+    const bruto = p.aMedida && (p.aMedida.margen[0] || p.aMedida.margen[1]) ? ` (en bruto ${fmt(d[0] + p.aMedida.margen[0])} x ${fmt(d[1] + p.aMedida.margen[1])})` : '';
+    const medida = (p.tipo === 'liston' ? `${fmt(d[0])} mm de largo` : `${fmt(d[0])} x ${fmt(d[1])} x ${fmt(d[2])}`) + bruto;
     return { id: p.id, nombre: p.nombre, medida, corte: cortes.get(p.id) || '' };
   });
 }
@@ -43,7 +44,7 @@ function tablaCortes(grupo, prefijo, plan, cfg) {
     for (const h of res.hojas) {
       const ids = [];
       let otras = 0;
-      for (const t of h.tiras) for (const it of t.items) (it.id.startsWith(prefijo) ? ids.push(it.id) : otras++);
+      for (const t of h.tiras) for (const it of t.items) (it.id.startsWith(prefijo) ? ids.push(it.aMedida ? `${it.id} (a medida, después)` : it.id) : otras++);
       if (ids.length) out.push([`${nom}, hoja ${h.numero}`, ids.join(', '), otras ? `${otras} de otros muebles` : '']);
     }
   }
@@ -358,6 +359,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const kgK = kgDe(maderaMod.filter((q) => q.x + q.sx / 2 > L.d1 + t));
   const estantes = por(/^Estante/).filter((q) => !/^Estante de la heladera/.test(q.nombre)); // el de la heladera es fijo: va en el módulo eléctrico
   const pasos = [];
+  const aMedidaDe = (momento) => data.partes.filter((q) => q.grupo === G && q.aMedida && q.aMedida.momento === momento);
+  const aMedidaTodas = data.partes.filter((q) => q.grupo === G && q.aMedida);
   // Variante del fondo inclinado (apagada por defecto): cambia el corte de algunas piezas y cómo se pega el fondo
   const inc = cfg.trasero.fondoInclinado ? data.layout.fondoInclinado : null;
   const ladosInc = por(/^(Costado (izquierdo|derecho)$|Divisor)/).filter((q) => q.silueta && q.silueta.tipo === 'atrasInclinado');
@@ -371,6 +374,11 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Cortá primero las tiras de la hoja a lo ancho y después cada tira a lo largo, como dice el plano.',
       'Rotulá cada pieza con su id (TRA-xx) en la cara que va por dentro, apenas la cortás. Con tantas piezas parecidas es la única forma de no confundirse.',
       'Lijá los cantos que quedan a la vista (frentes, tapa, zócalos) y sellá los de bidones, fregadero y cajón de agua.',
+      ...(aMedidaTodas.length
+        ? [
+            `Cortá ahora solo la estructura: costados, divisores, bases, estantes, zócalos, apoyos, marcos (montantes y travesaños) y las cajas de los cajones. Las piezas marcadas «a medida» (celestes en el plano de placas: ${aMedidaTodas.map((q) => q.id).join(', ')}) NO las cortes todavía: se miden y se cortan contra lo que ya armaste, en el paso «Cortar a medida» y en el de la tapa. Dejá su lugar de la hoja sin cortar.`,
+          ]
+        : []),
       ...(inc
         ? [
             `Fondo inclinado (${fmt(inc.grados)}°): los costados y los divisores no son rectángulos. Cortalos como rectángulo del largo mayor y después recortá el borde de atrás en diagonal: ${ladosInc.map((q) => `${q.id} mide ${fmt(q.silueta.uAb)} mm abajo y ${fmt(q.silueta.uAr)} mm arriba`).join('; ')} (medidas desde el borde del frente). Marcá los dos puntos, uní con una regla larga y cortá con sierra circular guiada.`,
@@ -570,6 +578,25 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   const tapa = por(/^Tapa \(un solo tablero\)/)[0];
   const puertaL = por(/^Puerta lateral/)[0];
   const puertaB = por(/^Puerta de los bidones/)[0];
+  const aMedFrentes = aMedidaDe('frentes');
+  if (aMedFrentes.length) {
+    pasos.push({
+      id: 'tra-8a',
+      titulo: 'Cortar a medida: planchas fijas, frentes y puertas',
+      intro:
+        'Hasta acá la estructura se armó con las medidas del modelo. Las planchas fijas, los frentes de los cajones y las puertas se cortan ahora, midiendo lo que quedó armado: así un marco que salió un par de milímetros más grande o más chico no te arruina la pieza.',
+      hacer: [
+        'Antes de medir tené terminados los marcos, las cajas y los cajones (colgados, sin frente). Lo que se mide es el mueble de verdad, no el plano.',
+        'Medí cada hueco con la regla en tres puntos (arriba, al medio y abajo; izquierda, centro y derecha) y quedate con la medida menor.',
+        'Compará con la tabla. Si tu medida difiere 2 mm o menos de la del modelo, cortá la del modelo. Si difiere más, cortá con tu medida y anotala.',
+        'Cortá cada pieza del pedazo de hoja que dejaste sin cortar (las piezas celestes del plano de placas), con la cara linda hacia abajo si usás sierra circular.',
+        'Probala en seco en el hueco antes de poner bisagras, botón o tornillos: tiene que entrar sin forzar y dejar la luz pareja.',
+      ],
+      piezas: filas(aMedFrentes, cortes),
+      tablas: [{ titulo: 'Qué medir en cada pieza', cabecera: ['Pieza', 'Qué medir'], filas: aMedFrentes.map((q) => [`${q.id} ${q.nombre}`, q.aMedida.medir]) }],
+      ojo: ['Si una medida difiere más de 5 mm de la del modelo, algo del marco salió torcido: revisá la escuadra (las dos diagonales) antes de cortar la pieza.'],
+    });
+  }
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
@@ -625,6 +652,11 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       ? `La tapa es un solo tablero de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm que va de pared a pared y se atornilla desde arriba a los costados, divisores y marcos de los dos módulos, ya unidos adentro de la van. Por eso se pone al final y los une por arriba. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.`
       : 'La tapa se atornilla desde arriba a los costados, divisores y marcos. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.',
     hacer: [
+      ...(aMedidaDe('van').length
+        ? [
+            'Primero medí y cortá a medida lo de la tabla «Qué medir con los módulos en la van»: la tapa va en bruto (20 mm más de largo y 10 mm más de fondo que el modelo) y se recorta apoyada en el mueble; la tapa de secado sale de su muesca y la tabla de respaldo se corta con la medida real.',
+          ]
+        : []),
       tapa && tapa.silueta && tapa.silueta.tipo === 'escalonL'
         ? `Forma: un rectángulo de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm al que se le saca un escalón en el lado del frente: ${r0(tapa.silueta.escalon)} mm de fondo por ${r0(tapa.sx - tapa.silueta.uEscalon)} mm de largo, de la derecha hasta ${r0(tapa.silueta.uEscalon)} mm de la pared izquierda. La parte de ${r0(tapa.sz)} mm cubre el compartimento eléctrico (la L) y el resto llega a ${r0(tapa.sz - tapa.silueta.escalon)} mm. Cortala con sierra circular guiada y redondeá la esquina interior del escalón con la caladora.`
         : 'La tapa es un rectángulo del ancho del mueble.',
@@ -655,6 +687,9 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ],
     piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado \(/), cortes), ...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
     tablas: [
+      ...(aMedidaDe('van').length
+        ? [{ titulo: 'Qué medir con los módulos en la van', cabecera: ['Pieza', 'Qué medir'], filas: aMedidaDe('van').map((q) => [`${q.id} ${q.nombre}`, q.aMedida.medir]) }]
+        : []),
       {
         titulo: 'Calados (esperá al aparato real)',
         cabecera: ['Aparato', 'Pieza', 'Medida', 'Dónde'],

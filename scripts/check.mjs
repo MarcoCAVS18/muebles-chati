@@ -707,6 +707,28 @@ function L_E() {
     // Las piezas de cada paso tienen que ser reales y traer la hoja de la que salen
     for (const p of m.pasos) for (const x of p.piezas) exigir(data.partes.some((q) => q.id === x.id) && x.corte, `el paso ${p.id} nombra la pieza ${x.id} sin hoja de corte`);
   }
+  // Piezas que se cortan a medida, contra lo armado: solo lo que depende de cómo quedó la estructura, con su medida en bruto en el plano
+  const amed = data.partes.filter((p) => p.aMedida);
+  exigir(amed.length === 9 && amed.every((p) => p.grupo === 'Mueble trasero'), `deberían ir a medida 9 piezas del mueble trasero, hay ${amed.length}`);
+  const esperadas = [/^Tapa \(un solo tablero\)$/, /^Tapa de secado \(/, /^Tabla de respaldo/, /^Frente fijo del eléctrico/, /^Frente cocina - plancha fija/, /^Frente cajón de cubiertos/, /^Frente cajón bajo el fregadero/, /^Puerta de los bidones/, /^Puerta lateral/];
+  exigir(esperadas.every((re) => amed.filter((p) => re.test(p.nombre)).length === 1), 'deberían ir a medida la tapa, la tapa de secado, el respaldo, las dos planchas fijas, los dos frentes de cajón y las dos puertas');
+  exigir(!data.partes.some((p) => p.aMedida && /^(Costado|Divisor|Base|Estante|Zócalo|Apoyo|Fondo|Frente [a-zé]+ - (montante|travesaño))/.test(p.nombre)), 'la estructura (costados, divisores, bases, estantes, marcos) no va a medida: se corta primero');
+  exigir(amed.every((p) => ['frentes', 'van'].includes(p.aMedida.momento) && /El modelo da/.test(p.aMedida.medir) && p.aMedida.margen.length === 2), 'cada pieza a medida debería traer el momento, el margen y qué medir');
+  const itemsPlan = Object.values(plan.planPlacas).flatMap((res) => res.hojas.flatMap((h) => h.tiras.flatMap((t) => t.items)));
+  for (const p of amed) {
+    const it = itemsPlan.find((x) => x.id === p.id);
+    const d = [p.sx, p.sy, p.sz].sort((x, y) => y - x);
+    exigir(it && it.aMedida === p.aMedida.momento && Math.abs(it.Lm - d[0]) < 0.11 && Math.abs(it.w - (d[0] + p.aMedida.margen[0])) < 0.11 && Math.abs(it.h - (d[1] + p.aMedida.margen[1])) < 0.11, `${p.id} debería ir en el plano de placas en bruto (medida más margen) y marcada a medida`);
+  }
+  exigir(Object.values(plan.planPlacas).every((res) => res.sinColocar.length === 0), 'con las piezas a medida en bruto todo tiene que entrar en las hojas');
+  const tutT = tut.muebles.find((m) => m.grupo === 'Mueble trasero');
+  const idsT = tutT.pasos.map((p) => p.id);
+  const pasoF = tutT.pasos.find((p) => p.id === 'tra-8a');
+  exigir(pasoF && idsT.indexOf('tra-8a') < idsT.indexOf('tra-8'), 'el tutorial debería cortar a medida los frentes y las puertas antes de colgarlos');
+  exigir(pasoF.piezas.map((x) => x.id).sort().join() === amed.filter((p) => p.aMedida.momento === 'frentes').map((p) => p.id).sort().join(), 'el paso de cortar a medida debería nombrar todos los frentes, puertas y planchas fijas');
+  const pasoV = tutT.pasos.find((p) => p.id === 'tra-10');
+  exigir(pasoV.tablas.some((tb) => /Qué medir con los módulos en la van/.test(tb.titulo) && tb.filas.length === amed.filter((p) => p.aMedida.momento === 'van').length), 'el paso de la tapa debería traer qué medir con los módulos en la van');
+  exigir(!data.partes.some((p) => p.grupo !== 'Mueble trasero' && p.aMedida), 'por ahora solo el mueble trasero lleva piezas a medida');
   const ag = agujerosDe(data, e3t).filter((a) => a.grupo === 'Mueble trasero');
   exigir(ag.length >= 8, `el tutorial debería listar los agujeros de los cables y mangueras, hay ${ag.length}`);
   const cal = caladosDe(data, e3t);

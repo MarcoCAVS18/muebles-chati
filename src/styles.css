@@ -755,6 +755,12 @@ pre {
   flex-shrink: 0;
 }
 
+/* Piezas que se cortan a medida, contra lo armado */
+.enfoque-amedida {
+  border-left: 3px solid #2b6f94;
+  padding-left: 8px;
+}
+
 /* Cómo se une la pieza: lo que se pega y se atornilla con cada vecina */
 .enfoque-uniones h5 {
   margin: 0 0 4px;

@@ -142,6 +142,12 @@ export default {
     ancho: 'Bredd',
     espesor: 'Tjocklek',
     material: 'Material',
+    aMedidaTitulo: 'Sågas på mått mot det monterade',
+    aMedidaCuando: {
+      frentes: 'När ramarna är limmade och lådorna monterade, innan dörrar och fronter hängs',
+      van: 'När båda modulerna sitter fast i bilen, innan skivan läggs på',
+    },
+    aMedidaBruto: 'Såga den i överstorlek, {{largo}} x {{ancho}} mm, och kapa den mot möbeln.',
     comoSeUne: 'Hur den fogas',
     sinTornillo: 'Ingen skruv: kontaktytan är liten eller kanten är mycket tunn. Limma och dra åt med tving.',
     seAtornilla: 'Skruvas från {{lado}} på den här delen. Förborra Ø{{pasante}} mm genomgående med försänkning.',
@@ -233,6 +239,8 @@ export default {
       barras_one: '{{material}}: {{count}} stång på {{largo}} mm',
       barras_other: '{{material}}: {{count}} stänger på {{largo}} mm',
       barra: 'Stång {{n}}: {{items}} - {{mm}} mm blir över',
+      aMedida: 'måttanpassas',
+      notaAMedida: 'De ljusblå delarna med streckad kant sågas sist, på mått, mot den färdigmonterade möbeln: såga dem inte tillsammans med resten. Skivan sparar plats åt var och en i överstorlek (modellmåttet plus det som blir över att kapa bort). Mät och såga dem när handledningen säger det.',
       guillotina: 'Snitten är av typen giljotin: först sågas remsor tvärs över skivans bredd och sedan varje remsa. Fungerar med cirkelsåg och styrskena. Delarna placeras med fibrerna längs skivans längd.',
     },
     herrajes: {

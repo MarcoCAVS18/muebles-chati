@@ -142,6 +142,12 @@ export default {
     ancho: 'Width',
     espesor: 'Thickness',
     material: 'Material',
+    aMedidaTitulo: 'Cut to fit, against the assembled piece',
+    aMedidaCuando: {
+      frentes: 'With the frames glued and the boxes assembled, before hanging doors and fronts',
+      van: 'With both modules fixed in the van, before the top goes on',
+    },
+    aMedidaBruto: 'Cut it oversize at {{largo}} x {{ancho}} mm and trim it against the furniture.',
     comoSeUne: 'How it is joined',
     sinTornillo: 'No screw: the contact area is small or the edge is very thin. Glue it and clamp it.',
     seAtornilla: 'Screwed from {{lado}} of this part. Ø{{pasante}} mm through pilot hole with countersink.',
@@ -233,6 +239,8 @@ export default {
       barras_one: '{{material}}: {{count}} bar of {{largo}} mm',
       barras_other: '{{material}}: {{count}} bars of {{largo}} mm',
       barra: 'Bar {{n}}: {{items}} - {{mm}} mm left over',
+      aMedida: 'cut to fit',
+      notaAMedida: 'The light blue parts with a dashed border are cut last, to size, against the furniture once it is assembled: do not cut them with the rest. The sheet keeps room for each one oversize (the model size plus what is left to trim). Measure and cut them when the tutorial says so.',
       guillotina: 'The cuts are guillotine cuts: first strips are cut across the width of the sheet and then each strip. Works with a circular saw and guide. Parts are arranged with the grain along the length of the sheet.',
     },
     herrajes: {

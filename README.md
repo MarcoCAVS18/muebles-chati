@@ -26,6 +26,13 @@ Abrir la dirección que muestra Vite (normalmente http://localhost:5173).
 
 - Despiece completo con medidas, espesor y material de cada pieza (exporta CSV).
 - Plano de cortes por hoja, con los pasos de corte para sierra circular.
+- Cortes en dos tandas (mueble trasero): la estructura (costados, divisores, bases, estantes, marcos y cajas) se corta primero con las
+  medidas del modelo, y lo que depende de cómo quedó armada se corta al final, midiendo lo real: la tapa, la tapa de secado, la tabla de
+  respaldo, las dos planchas fijas, los dos frentes de cajón y las dos puertas (`src/engine/aMedida.js`: la tabla de reglas con qué medir y
+  cuánto margen). En el plano de placas esas piezas salen celestes y punteadas, en bruto (la tapa con 20 mm más de largo y 10 mm más de
+  fondo para recortarla contra las paredes), con su ficha ("Se corta a medida, contra lo armado") y dos pasos en el tutorial: «Cortar a
+  medida: planchas fijas, frentes y puertas» (con los marcos y las cajas armadas) y la tabla «Qué medir con los módulos en la van» en
+  el paso de la tapa. La cama y el mueble derecho todavía se cortan de una vez.
 - Armado: un tutorial por mueble (pestaña Armado) con los pasos para construirlo y instalarlo: qué madera, de qué hoja sale,
   tornillos, cola, correderas de los cajones, bisagras, botones push, agujeros para cables y mangueras, y los calados de la
   heladera, el anafe y el fregadero. Sale del mismo modelo que el despiece (`src/engine/tutorial.js`), así que si cambia una

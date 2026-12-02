@@ -83,6 +83,7 @@ export function Despiece({ data, cfg, seleccion, setSeleccion, enfocar }) {
 
 // ---------- Plano de placas ----------
 function Hoja({ hoja, mat, recorte, onSel, onEnfocar, seleccion }) {
+  const { t } = useTranslation();
   const esDoble = useDobleToque();
   const esc = 0.22;
   const W = mat.hojaL;
@@ -90,22 +91,23 @@ function Hoja({ hoja, mat, recorte, onSel, onEnfocar, seleccion }) {
   return (
     <svg className="hoja-svg" viewBox={`0 0 ${W} ${H}`} width="100%" style={{ background: '#f6efe2', border: '1px solid #9c8359' }}>
       <rect x={recorte} y={recorte} width={W - 2 * recorte} height={H - 2 * recorte} fill="none" stroke="#c9b48a" strokeDasharray="12 8" />
-      {hoja.tiras.map((t) =>
-        t.items.map((it) => (
+      {hoja.tiras.map((tira) =>
+        tira.items.map((it) => (
           <g key={it.id} onClick={(e) => (esDoble(it.id, e.timeStamp) ? onEnfocar(it.id) : onSel(it.id))} style={{ cursor: 'pointer' }}>
             <rect
               x={recorte + it.x}
-              y={recorte + t.y}
+              y={recorte + tira.y}
               width={it.w}
               height={it.h}
-              fill={seleccion === it.id ? '#ffab91' : '#e3c690'}
-              stroke="#6b4f2a"
+              fill={seleccion === it.id ? '#ffab91' : it.aMedida ? '#bfe0f2' : '#e3c690'}
+              stroke={it.aMedida ? '#2b6f94' : '#6b4f2a'}
               strokeWidth="3"
+              strokeDasharray={it.aMedida ? '16 8' : undefined}
             />
-            <text x={recorte + it.x + 10} y={recorte + t.y + 46} fontSize={Math.max(26, 90 * esc)} fill="#3b2a12">
-              {it.id}
+            <text x={recorte + it.x + 10} y={recorte + tira.y + 46} fontSize={Math.max(26, 90 * esc)} fill="#3b2a12">
+              {it.aMedida ? `${it.id} · ${t('paneles.placas.aMedida')}` : it.id}
             </text>
-            <text x={recorte + it.x + 10} y={recorte + t.y + 90} fontSize={Math.max(24, 80 * esc)} fill="#5a4325">
+            <text x={recorte + it.x + 10} y={recorte + tira.y + 90} fontSize={Math.max(24, 80 * esc)} fill="#5a4325">
               {n0(it.w)} x {n0(it.h)}
             </text>
           </g>
@@ -167,6 +169,9 @@ export function Placas({ plan, cfg, partes, seleccion, setSeleccion, enfocar }) 
           ))}
         </section>
       ))}
+      {Object.values(plan.planPlacas).some((res) => res.hojas.some((h) => h.tiras.some((tira) => tira.items.some((it) => it.aMedida)))) && (
+        <p className="nota">{t('paneles.placas.notaAMedida')}</p>
+      )}
       <p className="nota">{t('paneles.placas.guillotina')}</p>
     </div>
   );
