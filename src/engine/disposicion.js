@@ -221,7 +221,7 @@ export function disposicionTrasero(cfg) {
     { nombre: 'limpia', x: xBid, y: W.yPisoBidones, z: zBid0 + bid.z + sepBid, sx: bid.x, sy: bid.y, sz: bid.z },
     { nombre: 'grises', x: xBid, y: W.yPisoBidones, z: zBid0, sx: bid.x, sy: bid.y, sz: bid.z },
   ];
-  W.yEstante = W.yPisoBidones + bid.y + 12; // estante sobre los bidones
+  W.yTopeBidones = W.yPisoBidones + bid.y; // cara de arriba de los bidones: arriba no hay estante, queda todo abierto hasta la tapa
   // Calado del costado derecho: el borde de abajo es la cara de arriba del piso (los bidones salen sin escalón) y el de arriba deja 8 mm
   // sobre el bidón. A lo largo, desde la cara interior del frente hasta 5 mm detrás del bidón de atrás
   W.tapa = {
@@ -232,8 +232,9 @@ export function disposicionTrasero(cfg) {
   };
   // La abertura de la puerta corrediza de la van termina antes del mamparo: lo que sobra de calado detrás de ahí no pasa
   W.zPuertaFin = van.largo - (van.puertaLateral ? van.puertaLateral.desdeMamparo : 0);
-  // Bajo el fregadero ya no hay cajón (se sacó): queda el espacio para los tubos de PVC y la bomba, con una puerta de servicio en el frente
-  W.yPuertaFregadero = W.yEstante + t + 3; // arriba del estante de los bidones, donde quedan la bomba y los tubos
+  // Sobre los bidones no hay estante ni puerta propia: el frente del agua es una plancha fija desde la base hasta 3 mm sobre los bidones, y de ahí
+  // hasta 40 mm bajo la tapa una puerta de servicio, para llegar a las mangueras, a la bomba y a los tubos de PVC
+  W.yPuertaFregadero = W.yTopeBidones + 3; // el borde de abajo de la puerta: apenas sobre los bidones
   W.yPuertaFregaderoFin = yTapa - 40; // deja un travesaño de 40 mm bajo la tapa
   // El fregadero se arrima a la pared derecha (3 mm): la bomba va debajo de él, contra esa misma pared
   W.xFregadero = sec.W.x1 - 3 - eq.fregadero.x;
@@ -241,11 +242,11 @@ export function disposicionTrasero(cfg) {
   // El fregadero trae la canilla integrada: va sobre su borde, atrás a la derecha, y no ocupa lugar aparte en la tapa. Mide 30 x 30 mm de planta.
   W.xCanilla = W.xFregadero + eq.fregadero.x - 70;
   W.zCanilla = zF + 20 + eq.fregadero.z - 50; // el fregadero empieza a z = zF + 20
-  // La bomba va bajo el fregadero, sobre el estante de los bidones y contra el costado derecho (se fija a esa pared): 90 mm de ancho, 80 de alto
-  // y 164 de largo. Entre el estante y el fondo de la cubeta (desde el borde del fregadero) queda lugar para ella; no se ve y queda al lado de
-  // la boca del bidón de agua limpia
-  W.xBomba = sec.W.x1 - 3 - 90;
-  W.bomba = { x: W.xBomba, y: W.yEstante + t + 2, z: zF + 100, sx: 90, sy: 80, sz: 164 };
+  // La bomba va bajo el fregadero, sin estante: colgada del costado derecho, de canto contra esa pared (se fija con sus patas). Sus 90 mm
+  // de ancho quedan en vertical y los 80 de alto salen de la pared; 164 de largo. Se coloca sobre el calado de la tapa abatible (que llega 8 mm
+  // sobre los bidones) y bajo el fondo de la cubeta: no se ve y queda al lado de la boca del bidón de agua limpia
+  W.xBomba = sec.W.x1 - 3 - 80;
+  W.bomba = { x: W.xBomba, y: W.tapa.y1 + 10, z: zF + 100, sx: 80, sy: 90, sz: 164 };
 
   return { t, tb, td, zF, zFL, zB, zIn, zFondo, x1, yBase, yPiso, yTapa, d1, d2, yCamaSup, yCamaInf, yTopeBajo, yInicioAlto, sec, hueco, E, K, W };
 }

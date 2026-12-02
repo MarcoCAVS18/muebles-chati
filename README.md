@@ -4,7 +4,7 @@ Proyecto React + three.js para diseñar los 3 muebles de la Citroën Jumpy y su 
 con la distribución de la foto de referencia: mueble trasero cruzado de pared a pared detrás de los asientos
 (de izquierda a derecha: eléctrico al piso con la batería, inversor, DC-DC y fusibles, y sobre la cama el
 panel y los enchufes arriba; cocina con el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado y un cajón de cubiertos debajo, al centro; y agua con
-fregadero arriba, una puerta de servicio para la bomba y los tubos, y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
+fregadero arriba, una plancha fija con una puerta de servicio para las mangueras, la bomba y los tubos, y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
 esquinas redondeadas y ranuras en peine, varillas sobre correderas, costados fijos con una puerta que baja y portales en U que salen con la extensión), y mueble
 derecho con cajones, alacena y mesa plegable.
 
@@ -181,9 +181,9 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Bidones del mueble trasero: ya no van en cajón (cargado se manejaba mal). Apoyan sobre un piso deslizante de 12 mm con laminado liso
   (TRA-33), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-34 y 35). Salen de
   costado por una tapa abatible (TRA-32, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
-  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Por delante queda una puerta común (TRA-24, bisagra a la
-  derecha) para llegar a las mangueras. Bajo el fregadero ya no hay cajón (se sacó): sobre el estante de los bidones quedan la bomba (pegada a la pared derecha, bajo el fregadero, que también se arrima a esa pared) y los tubos
-  de PVC, y su frente (TRA-26) es una puerta de servicio con bisagra a la derecha. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
+  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Sobre los bidones no hay estante: el frente del agua es una plancha fija (TRA-23) desde la base hasta 3 mm sobre los bidones y, arriba, una puerta de servicio (TRA-24, bisagra a la
+  derecha) para llegar a las mangueras, a la bomba y a los tubos. Bajo el fregadero ya no hay cajón ni estante: la bomba va colgada del costado derecho (sobre el calado de la tapa abatible y bajo el fondo de la cubeta, con el fregadero arrimado a esa misma pared) y los tubos
+  de PVC corren libres sobre los bidones. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
   abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
   atrás no pasa, el modelo avisa. Un guardado viejo pasa solo a la numeración nueva (`idMigrado`, `IDS_VERSION`; la 5 es la del nido del anafe).
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.

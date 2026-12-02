@@ -476,7 +476,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-5',
     titulo: 'Estantes sobre soportes regulables',
-    intro: 'Estos tres estantes son de la placa de 12 mm (salen de los retazos: no cargan peso) y no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con la caja ya armada, todavía afuera; para llevarla a la van se sacan. El estante de la heladera es aparte: es de 15 mm, fijo, y va en el compartimento eléctrico.',
+    intro: `${['Ningún', 'Un', 'Estos dos', 'Estos tres'][estantes.length] || 'Estos'} estantes son de la placa de 12 mm (salen de los retazos: no cargan peso) y no se pegan: apoyan en soportes de 5 mm, así se pueden sacar para llegar al fondo. Se colocan con la caja ya armada, todavía afuera; para llevarla a la van se sacan. El estante de la heladera es aparte: es de 15 mm, fijo, y va en el compartimento eléctrico. Sobre los bidones no hay estante.`,
     hacer: [
       'Marcá cada soporte con la plantilla: dos por costado, a 50 mm del frente del estante y a 50 mm del fondo.',
       'Taladrá con broca de 5 mm y tope a 8 mm de profundidad. El divisor mide 15 mm y le entran agujeros de los dos lados: nunca más de 8 mm por lado.',
@@ -545,7 +545,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-13',
     titulo: 'Bidones: piso deslizante, topes y tapa abatible',
-    intro: 'Los bidones no van en cajón: apoyan sobre un piso liso, uno detrás del otro, y salen de costado por la tapa abatible del costado derecho, que da a la puerta corrediza de la van. Esa tapa solo se abre con la puerta de la van abierta. Por delante queda una puerta común, para llegar a las mangueras y a la canilla.',
+    intro: 'Los bidones no van en cajón: apoyan sobre un piso liso, uno detrás del otro, y salen de costado por la tapa abatible del costado derecho, que da a la puerta corrediza de la van. Esa tapa solo se abre con la puerta de la van abierta. Arriba no hay estante: el frente del agua es una plancha fija y, sobre los bidones, una puerta de servicio para llegar a las mangueras, a la bomba y a los tubos.',
     hacer: [
       pisoBid[0]
         ? `Piso deslizante (${pisoBid[0].id}): una placa de ${tm} mm de ${r0(pisoBid[0].sx)} x ${r0(pisoBid[0].sz)} mm. Pegale el laminado liso (melamina o HPL) con el lado liso arriba y sellá los cantos. Apoyala sobre la base, en la sección del agua, contra el frente y contra el costado derecho, sin atornillarla por arriba: dos tornillos desde abajo.`
@@ -570,8 +570,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
 
   const tapa = por(/^Tapa \(un solo tablero\)/)[0];
   const puertaL = por(/^Puerta lateral/)[0];
-  const puertaB = por(/^Puerta de los bidones/)[0];
-  const puertaF = por(/^Puerta bajo el fregadero/)[0];
+  const puertaS = por(/^Puerta de servicio/)[0];
   const aMedFrentes = aMedidaDe('frentes');
   if (aMedFrentes.length) {
     pasos.push({
@@ -594,15 +593,12 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
-    intro: 'Hay tres puertas con bisagras de cazoleta: la de los bidones y la de servicio bajo el fregadero (las dos con la bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
+    intro: 'Hay dos puertas con bisagras de cazoleta: la de servicio del agua (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
-      puertaB
-        ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde izquierdo.`
-        : 'Puerta de los bidones: dos bisagras sobre el canto de la derecha.',
-      puertaF
-        ? `Puerta bajo el fregadero (${puertaF.id}): da a la bomba y a los tubos de PVC (ya no hay cajón ahí). Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaF.sy)} mm, a 60 mm de cada punta. El botón queda cerca del borde izquierdo.`
-        : 'Puerta bajo el fregadero: dos bisagras sobre el canto de la derecha.',
+      puertaS
+        ? `Puerta de servicio (${puertaS.id}): da a las mangueras, a la bomba y a los tubos de PVC. Dos bisagras sobre el canto de la derecha, que mide ${r0(puertaS.sy)} mm, a 60 mm de cada punta. El botón queda cerca del borde izquierdo. Abajo de ella va la plancha fija del frente.`
+        : 'Puerta de servicio: dos bisagras sobre el canto de la derecha.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
         : 'Puerta lateral del compartimento eléctrico: dos bisagras.',
@@ -709,7 +705,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: 'Esto no se improvisa: el orden evita que tengas que desarmar.',
     hacer: [
       'Eléctrica: la hace o la revisa el técnico. Los cables ya van en la pestaña Eléctrica, con calibres, fusibles y largos. La batería se conecta al final.',
-      'Agua: bidón de agua limpia atrás, bomba bajo el fregadero (sobre el estante de los bidones, contra la pared derecha), manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
+      'Agua: bidón de agua limpia atrás, bomba bajo el fregadero (colgada de la pared derecha, sobre los bidones), manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
       'Fregadero: sifón con la salida hacia el bidón de aguas grises. Probalo con agua antes de tapar.',
       'Cocina: no hay gas fijo. El anafe a cartucho va fijo en el nido, acostado sobre su estante y sujeto con una cinta con hebilla (o ganchos). Los dos cartuchos viajan parados en el cajón de cubiertos y uno se conecta al anafe para cocinar. Probá que el anafe entra y sale por el frente del nido y que con la tapa levantada la olla de atrás no la toca.',
       'Detector de monóxido y extintor: el detector junto a la cocina, el extintor cerca de la puerta, lejos de la hornalla.',

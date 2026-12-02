@@ -200,7 +200,6 @@ export function trasero(ctx, G) {
   // El estante de la heladera llega hasta el frente (la heladera va pegada a él y los cables del tablero lo atraviesan por pasacables)
   P('Estante de la heladera', sec.E.x0, E.yEstanteNevera, E.zIn, sec.E.x1 - sec.E.x0, t, largoHasta(E.zIn, E.yEstanteNevera + t, largoIntE));
   Pe('Estante del anafe (sobre el cajón de cubiertos)', sec.K.x0, K.yEstante, zIn, sec.K.x1 - sec.K.x0, largoHasta(zIn, K.yEstante + t, largoInt));
-  Pe('Estante sobre los bidones', sec.W.x0, W.yEstante, zIn, sec.W.x1 - sec.W.x0, largoHasta(zIn, W.yEstante + t, largoInt));
 
   // Tapa: un solo tablero de pared a pared, atornillado desde arriba a los costados, divisores y marcos. Sobre la sección eléctrica
   // llega hasta la sección eléctrica (hoy 500 mm de fondo, igual que la cocina y el agua; si se vuelve a poner una L más profunda queda un escalón en el lado del frente).
@@ -297,8 +296,8 @@ export function trasero(ctx, G) {
     hx1: hueco.W.x1,
     marco: 'Frente agua',
     huecos: [
-      { nombre: 'Puerta de los bidones (bisagra a la derecha)', y0: yBase, y1: W.yEstante - 3, color: '#b3e5fc' },
-      { nombre: 'Puerta bajo el fregadero (bisagra a la derecha)', y0: W.yPuertaFregadero, y1: W.yPuertaFregaderoFin, color: '#b3e5fc' },
+      // Una plancha fija de la base a la puerta, y arriba la puerta de servicio (mangueras, bomba y tubos)
+      { nombre: 'Puerta de servicio (bisagra a la derecha)', y0: W.yPuertaFregadero, y1: W.yPuertaFregaderoFin, color: '#b3e5fc', marcoBajo: 'Frente agua - plancha fija bajo la puerta de servicio' },
     ],
   });
 
@@ -421,9 +420,8 @@ export function trasero(ctx, G) {
   const bt = (nombre, x, y, z) => ctx.boton({ grupo: G, nombre, eje: 'z-', x, y, z });
   const centro = (h) => (h.x0 + h.x1) / 2;
   bt(`Frente ${K.cajon.nombre.toLowerCase()}`, centro(hueco.K), (K.cajon.y0 + K.cajon.y1) / 2, zF);
-  // La puerta de los bidones tiene la bisagra a la derecha (del lado de la van): el botón va cerca del borde izquierdo
-  bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
-  bt('Puerta bajo el fregadero (bisagra a la derecha)', hueco.W.x0 + 2 + 45, (W.yPuertaFregadero + W.yPuertaFregaderoFin) / 2, zF);
+  // La puerta de servicio tiene la bisagra a la derecha (del lado de la van): el botón va cerca del borde izquierdo
+  bt('Puerta de servicio (bisagra a la derecha)', hueco.W.x0 + 2 + 45, (W.yPuertaFregadero + W.yPuertaFregaderoFin) / 2, zF);
 
   // Tapa de secado: una sola plancha que sale de la muesca de la tapa (TRA-13) y queda a ras con ella. Cuelga de una bisagra continua en el
   // borde de atrás, sobre la cara de arriba, y se levanta por el frente con el dedo, por la agarradera: abierta queda parada (90°) contra la
@@ -570,7 +568,7 @@ export function trasero(ctx, G) {
     nombre: 'Bomba de agua 12 V',
     ...W.bomba,
     color: '#26a69a',
-    nota: 'Bajo el fregadero, sobre el estante de los bidones y fija al costado derecho',
+    nota: 'Bajo el fregadero, colgada del costado derecho, sobre el calado de la tapa abatible',
   });
   E_({
     id: 'canilla',

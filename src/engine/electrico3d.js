@@ -198,7 +198,7 @@ export function electrico3d(cfg) {
   // La heladera va pegada al frente y casi del ancho de la sección: los cables que suben (luces, lámpara, bomba) lo hacen por la franja que
   // queda entre su costado derecho y el divisor, cada uno por su pasacables en los dos estantes y en la tapa. k = 0 a 5
   const xFranja = E.xNevera + eq.nevera.x;
-  const yBombaCable = bomba.y + 40; // el cable de la bomba cruza los divisores por atrás, bajo el estante del anafe y bajo el fondo del fregadero
+  const yBombaCable = bomba.y + bomba.sy / 2; // el cable de la bomba cruza los divisores por atrás, bajo el estante del anafe y bajo el fondo del fregadero
   const xSube = (k) => xFranja + 4 + k * 2.6;
   const zSube = (k) => E.zIn + 40 + k * 9;
   const yBajo = iv.y + iv.sy + 1; // por encima de los equipos de la fila del frente
@@ -632,7 +632,7 @@ export function electrico3d(cfg) {
   const bl = W.bidones[0]; // bidón de agua limpia, atrás y cerca de la bomba
   const cuello = [bl.x + bl.sx - 30, bl.y + bl.sy, bl.z + bl.sz / 2]; // boca del bidón, del lado de la pared derecha
   const xBombaC = W.xBomba + W.bomba.sx / 2; // centro de la bomba
-  const yMang = W.bomba.y + 40; // las mangueras llegan a la bomba a media altura
+  const yMang = W.bomba.y + W.bomba.sy / 2; // las mangueras llegan a la bomba a media altura
   const zB = zb;
   const mangueras = [
     {
@@ -644,11 +644,11 @@ export function electrico3d(cfg) {
       video: 'bomba',
       puntos: [
         [cuello[0], cuello[1], cuello[2]],
-        [cuello[0], yMang, cuello[2]], // sube por un agujero del estante
+        [cuello[0], yMang, cuello[2]], // sube libre por el espacio sobre los bidones
         [xBombaC, yMang, cuello[2]],
         [xBombaC, yMang, W.bomba.z + W.bomba.sz + 1], // entra a la bomba por atrás
       ],
-      nota: 'Manguera de grado alimenticio, con conexión rápida para soltarla antes de tirar el cajón. Sube por un agujero del estante.',
+      nota: 'Manguera de grado alimenticio, con conexión rápida para soltarla antes de sacar el bidón. Sube libre por el espacio sobre los bidones y se alcanza por la puerta de servicio del frente.',
     },
     {
       id: 'm_bomba_canilla',
@@ -663,7 +663,7 @@ export function electrico3d(cfg) {
         [W.xCanilla + 15, yMang + 15, W.zCanilla + 15],
         [W.xCanilla + 15, W.fregaderoY - 1, W.zCanilla + 15], // se conecta por debajo del fregadero a la canilla integrada
       ],
-      nota: 'Va por debajo del fregadero, sobre el estante de los bidones, y se conecta por abajo a la canilla integrada del fregadero.',
+      nota: 'Va por debajo del fregadero, sobre los bidones, y se conecta por abajo a la canilla integrada del fregadero. Se alcanza por la puerta de servicio del frente.',
     },
   ];
 

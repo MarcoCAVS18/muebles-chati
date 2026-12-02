@@ -195,7 +195,7 @@ for (const e of interiores) {
   const t15 = cfgI.materiales.estructura.t;
   const t12 = cfgI.materiales.medio.t;
   const L0 = disposicionTrasero(cfgI);
-  const tops = { 'Estante que cierra el compartimento eléctrico': L0.E.yEstante, 'Estante del anafe': L0.K.yEstante, 'Estante sobre los bidones': L0.W.yEstante };
+  const tops = { 'Estante que cierra el compartimento eléctrico': L0.E.yEstante, 'Estante del anafe': L0.K.yEstante };
   for (const [nombre, yAbajo] of Object.entries(tops)) {
     const e = tra.find((q) => q.nombre.startsWith(nombre));
     exigir(e && e.mat === 'medio' && e.sy === t12, `${nombre} debería ser de 12 mm`);
@@ -241,14 +241,16 @@ if (!(cfgI.trasero.respaldoAlto > 0)) {
   const fg = data.equipos.find((q) => q.id === 'fregadero');
   exigir(cn.z + cn.sz <= rs.z, 'la canilla debería quedar delante de la tabla de respaldo');
   exigir(cn.x >= fg.x && cn.x + cn.sx <= fg.x + fg.sx && cn.z >= fg.z && cn.z + cn.sz <= fg.z + fg.sz, 'la canilla integrada debería quedar sobre el borde del fregadero, dentro de su planta');
-  // La bomba va debajo del fregadero (no se ve), sobre el estante de los bidones y contra el costado derecho
+  // La bomba va debajo del fregadero (no se ve), colgada del costado derecho: sobre el calado de la tapa abatible y bajo el fondo de la cubeta
   const bm = data.equipos.find((q) => q.id === 'bomba');
-  const est = tra.find((q) => /^Estante sobre los bidones/.test(q.nombre));
   const cd = tra.find((q) => q.nombre === 'Costado derecho');
+  const Lw = disposicionTrasero(cfgI);
   exigir(bm.x >= fg.x && bm.x + bm.sx <= fg.x + fg.sx && bm.z >= fg.z && bm.z + bm.sz <= fg.z + fg.sz, 'la bomba debería quedar debajo del fregadero (dentro de su planta)');
   exigir(bm.y + bm.sy <= fg.y - 3, `la bomba (tope a ${bm.y + bm.sy} mm) debería quedar bajo el fondo de la cubeta (${fg.y} mm) con aire`);
-  exigir(Math.abs(bm.y - (est.y + est.sy)) <= 3, 'la bomba debería apoyar sobre el estante de los bidones');
+  exigir(bm.y >= Lw.W.tapa.y1 + 5, 'la bomba debería ir sobre el calado de la tapa abatible, en la madera del costado');
+  exigir(bm.y >= Lw.W.yTopeBidones + 5, 'la bomba debería quedar sobre los bidones');
   exigir(cd.x - (bm.x + bm.sx) >= 0 && cd.x - (bm.x + bm.sx) <= 6, 'la bomba debería quedar contra el costado derecho (a menos de 6 mm), para fijarla a esa pared');
+  exigir(!tra.some((q) => /^Estante sobre los bidones/.test(q.nombre)), 'sobre los bidones no debería haber estante');
   // El vinilo cubre toda la cara de adelante
   const vin = data.decos.find((d) => /^Vinilo de mosaico/.test(d.nombre));
   exigir(vin && vin.x === rs.x && vin.sx === rs.sx && vin.sy === rs.sy && vin.z < rs.z, 'el vinilo debería cubrir la cara de adelante de la tabla de respaldo');
@@ -388,19 +390,27 @@ const Kd = dispo.K;
   exigir(!tra.some((p) => /^Puerta de la batería/.test(p.nombre)), 'la puerta de la batería por debajo de la cama ya no existe');
   exigir(tra.some((p) => /^Frente fijo del eléctrico/.test(p.nombre)), 'falta el frente fijo del eléctrico');
 }
-// Frente eléctrico: una sola plancha de montante a montante (TRA-16), sin puertas ni cajones y sin enlace a la ficha de un equipo
+// Frente eléctrico: una sola plancha de montante a montante (TRA-15), sin puertas ni cajones y sin enlace a la ficha de un equipo
 {
   const planchas = tra.filter((p) => /^Frente fijo del eléctrico/.test(p.nombre));
-  exigir(planchas.length === 1 && planchas[0].id === 'TRA-16' && !planchas[0].abre, 'el frente eléctrico debería ser una sola plancha (TRA-16)');
+  exigir(planchas.length === 1 && planchas[0].id === 'TRA-15' && !planchas[0].abre, 'el frente eléctrico debería ser una sola plancha (TRA-15)');
   exigir(!tra.some((p) => /^(Tablero del panel|Frente fijo de la heladera|Frente de la heladera)/.test(p.nombre)), 'ya no deberían quedar el tablero, el frente de la heladera ni su travesaño como piezas aparte');
   const LE = disposicionTrasero(cfgI);
   exigir(planchas[0] && Math.abs(planchas[0].y - LE.yBase) < 0.01 && Math.abs(planchas[0].y + planchas[0].sy - LE.yTapa) < 0.01, 'la plancha del frente eléctrico debería ir de la base a la tapa');
 }
-// La puerta de los bidones y la tapa de los bidones se eligen como madera (TRA-xx), no abren la ficha de un equipo
-exigir(tra.filter((p) => /^(Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre)).length === 2 && !tra.some((p) => /^(Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre) && p.abre), 'la puerta de los bidones y la tapa deberían ser maderas comunes (sin abrir la ficha de un equipo)');
-// El cajón de bidones llega hasta el piso, queda bajo la cama y los frentes altos sobre ella
-const frBid = tra.find((p) => p.nombre === 'Puerta de los bidones (bisagra a la derecha)');
-exigir(frBid && frBid.y < 30, 'la puerta de los bidones debería llegar al piso');
+// La puerta de servicio y la tapa de los bidones se eligen como madera (TRA-xx), no abren la ficha de un equipo
+exigir(tra.filter((p) => /^(Puerta de servicio|Tapa abatible de los bidones)/.test(p.nombre)).length === 2 && !tra.some((p) => /^(Puerta de servicio|Tapa abatible de los bidones)/.test(p.nombre) && p.abre), 'la puerta de servicio y la tapa deberían ser maderas comunes (sin abrir la ficha de un equipo)');
+// Frente del agua: una plancha fija de la base a la puerta de servicio, que queda justo sobre los bidones, y un travesaño arriba
+{
+  const Lf = disposicionTrasero(cfgI);
+  const pl = tra.find((p) => /^Frente agua - plancha fija/.test(p.nombre));
+  const ps = tra.find((p) => /^Puerta de servicio/.test(p.nombre));
+  exigir(pl && ps && !tra.some((p) => /^Puerta de los bidones|^Puerta bajo el fregadero/.test(p.nombre)), 'el frente del agua debería tener una plancha fija y una sola puerta, la de servicio');
+  exigir(pl.y <= Lf.yBase + 0.01 && Math.abs(pl.y + pl.sy - Lf.W.yPuertaFregadero) < 0.01, 'la plancha fija debería ir de la base al borde de abajo de la puerta de servicio');
+  exigir(ps.y >= Lf.W.yTopeBidones && ps.y - (Lf.W.yTopeBidones) <= 8, 'la puerta de servicio debería empezar justo sobre los bidones (hasta 8 mm)');
+  exigir(ps.y + ps.sy <= Lf.yTapa - 30, 'la puerta de servicio debería dejar un travesaño bajo la tapa');
+  exigir(ps.sy >= 200, `la puerta de servicio debería dar acceso a las mangueras y la bomba (mide ${ps.sy} mm)`);
+}
 exigir(!tra.some((p) => /Cajón de bidones|Frente cajón de bidones/.test(p.nombre)), 'ya no debería haber cajón de bidones');
 // Sección eléctrica: todo al piso y bajo el plano de la cama; el tablero con interruptores y enchufes, sobre la cama
 for (const id of ['bateria', 'inversor', 'dcdc', 'fusibles', 'fusiblePrincipal']) {
@@ -449,7 +459,7 @@ exigir(ele.caminos.some((c) => /lámpara/.test(c.nombre)) && ele.caminos.some((c
 // Botones push: uno por frente, sobre la cara del frente, sin pisar otras piezas
 const cuentaB = {};
 for (const b of data.botones) cuentaB[b.grupo] = (cuentaB[b.grupo] || 0) + 1;
-exigir(cuentaB['Mueble trasero'] === 5 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
+exigir(cuentaB['Mueble trasero'] === 4 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
 const botonesDeco = data.decos.filter((d) => d.forma === 'boton');
 exigir(botonesDeco.length === data.botones.length, 'cada botón debería dibujarse en el 3D');
 for (const b of data.botones) {
@@ -744,8 +754,8 @@ function L_E() {
   // Piezas que se cortan a medida, contra lo armado: solo lo que depende de cómo quedó la estructura, con su medida en bruto en el plano
   const amed = data.partes.filter((p) => p.aMedida);
   exigir(amed.length === 9 && amed.every((p) => p.grupo === 'Mueble trasero'), `deberían ir a medida 9 piezas del mueble trasero, hay ${amed.length}`);
-  const esperadas = [/^Tapa \(un solo tablero\)$/, /^Tapa de secado \(/, /^Tabla de respaldo/, /^Frente fijo del eléctrico/, /^Frente cocina - plancha fija/, /^Frente cajón de cubiertos/, /^Puerta bajo el fregadero/, /^Puerta de los bidones/, /^Puerta lateral/];
-  exigir(esperadas.every((re) => amed.filter((p) => re.test(p.nombre)).length === 1), 'deberían ir a medida la tapa, la tapa de secado, el respaldo, las dos planchas fijas, el frente del cajón y las tres puertas');
+  const esperadas = [/^Tapa \(un solo tablero\)$/, /^Tapa de secado \(/, /^Tabla de respaldo/, /^Frente fijo del eléctrico/, /^Frente cocina - plancha fija/, /^Frente cajón de cubiertos/, /^Frente agua - plancha fija/, /^Puerta de servicio/, /^Puerta lateral/];
+  exigir(esperadas.every((re) => amed.filter((p) => re.test(p.nombre)).length === 1), 'deberían ir a medida la tapa, la tapa de secado, el respaldo, las tres planchas fijas, el frente del cajón y las dos puertas');
   exigir(!data.partes.some((p) => p.aMedida && /^(Costado|Divisor|Base|Estante|Zócalo|Apoyo|Fondo|Frente [a-zé]+ - (montante|travesaño))/.test(p.nombre)), 'la estructura (costados, divisores, bases, estantes, marcos) no va a medida: se corta primero');
   exigir(amed.every((p) => ['frentes', 'van'].includes(p.aMedida.momento) && /El modelo da/.test(p.aMedida.medir) && p.aMedida.margen.length === 2), 'cada pieza a medida debería traer el momento, el margen y qué medir');
   const itemsPlan = Object.values(plan.planPlacas).flatMap((res) => res.hojas.flatMap((h) => h.tiras.flatMap((t) => t.items)));
@@ -772,8 +782,8 @@ function L_E() {
 {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
-    'TRA-01': 'lateral', 'TRA-16': 'frente', 'TRA-19': 'frente', 'TRA-43': 'frente', 'TRA-28': 'interior', 'TRA-29': 'interior', 'TRA-41': 'liston', 'TRA-13': 'horizontal',
-    'TRA-36': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
+    'TRA-01': 'lateral', 'TRA-15': 'frente', 'TRA-18': 'frente', 'TRA-41': 'frente', 'TRA-26': 'interior', 'TRA-27': 'interior', 'TRA-39': 'liston', 'TRA-12': 'horizontal',
+    'TRA-34': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
     'DER-02': 'lateral', 'DER-01': 'interior', 'DER-34': 'interior', 'DER-38': 'horizontal', 'DER-40': 'frente',
   };
   for (const [id, r] of Object.entries(esperado)) exigir(rol(id) === r, `${id} debería ser ${r} y es ${rol(id)}`);
@@ -801,7 +811,7 @@ function L_E() {
   const cajones = new Set(Object.values(ab.porParte).filter((m) => m.tipo === 'cajon'));
   const puertas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'puerta');
   exigir(cajones.size === 3, `deberían abrirse 3 cajones y se abren ${cajones.size}`);
-  exigir(puertas.length === 5, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
+  exigir(puertas.length === 4, `deberían abrirse 4 puertas y se abren ${puertas.length}`);
   // Con las puertas abiertas (giran 100 grados sobre su bisagra) ninguna hoja puede cruzarse con la hoja de otra puerta
   {
     const hoja = (q, m) => {
@@ -848,14 +858,14 @@ function L_E() {
   // Todos los cajones llevan su frente y su caja: el frente y los laterales de cada cajón son el mismo cajón
   exigir(llaveCajon('Frente cajón de cubiertos') === llaveCajon('Cajón de cubiertos - lateral'), 'el frente de un cajón y su caja deberían ser el mismo cajón');
   for (const m of cajones) exigir(Math.abs(m.v[0]) + Math.abs(m.v[2]) > 0 && m.v[1] === 0, 'un cajón debería deslizar en horizontal');
-  // Las bisagras están del lado contrario al botón. La puerta de los bidones gira sobre su borde derecho (hueco 995..1545 del agua)
+  // Las bisagras están del lado contrario al botón. La puerta de servicio gira sobre su borde derecho (hueco 995..1545 del agua)
   const bidonesP = ab.porParte['TRA-24'];
   const pBid = data.partes.find((q) => q.id === 'TRA-24');
-  exigir(pBid && /^Puerta de los bidones/.test(pBid.nombre) && bidonesP && Math.abs(bidonesP.pivote[0] - (pBid.x + pBid.sx)) < 1.5, 'la puerta de los bidones debería girar sobre su borde derecho');
+  exigir(pBid && /^Puerta de servicio/.test(pBid.nombre) && bidonesP && Math.abs(bidonesP.pivote[0] - (pBid.x + pBid.sx)) < 1.5, 'la puerta de servicio debería girar sobre su borde derecho');
   // La puerta lateral gira sobre el borde del lado del mamparo y se abre hacia el pasillo de la van
-  const lateralP = ab.porParte['TRA-43'];
-  const lat = data.partes.find((q) => q.id === 'TRA-43');
-  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-43 debería ser la puerta lateral del compartimento eléctrico');
+  const lateralP = ab.porParte['TRA-41'];
+  const lat = data.partes.find((q) => q.id === 'TRA-41');
+  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-41 debería ser la puerta lateral del compartimento eléctrico');
   exigir(lateralP && Math.abs(lateralP.pivote[1] - (lat.z + lat.sz)) < 3, 'la puerta lateral debería girar sobre su borde del lado del mamparo');
 }
 
