@@ -236,11 +236,18 @@ export function describirPieza(p, cfg) {
         tipo: 'recto',
         texto: `El borde de atrás va inclinado ${fmt(s.grados)}° para seguir el fondo inclinado: mide ${fmt(s.uAb)} mm abajo y ${fmt(s.uAr)} mm arriba (medidas desde el borde del frente). Marcá los dos puntos, uní con una regla larga y cortá con sierra circular guiada. Los demás bordes quedan a 90°`,
       });
-    } else if (c.silueta) {
+    } else if (c.silueta && c.silueta.tipo === 'portal') {
       const s = c.silueta;
       lineas.push({
         tipo: 'arco',
         texto: `Calado abierto hacia abajo de ${fmt(s.n1 - s.n0)} mm de ancho y ${fmt(s.a1)} mm de alto, que empieza a ${fmt(s.n0)} mm del borde del frente: quedan dos patas de ${fmt(s.n0)} y ${fmt(s.w - s.n1)} mm de ancho y un travesaño de ${fmt(s.h - s.a1)} mm arriba (taladro en las esquinas, caladora y lija)`,
+      });
+    }
+    if (c.silueta && c.silueta.muesca) {
+      const m = c.silueta.muesca;
+      lineas.push({
+        tipo: 'recto',
+        texto: `Muesca abierta al frente (la tapa de secado): ${fmt(m.u1 - m.u0)} mm de ancho y ${fmt(m.fondo)} mm de fondo, a ${fmt(m.u0)} mm del borde izquierdo. Calá primero un agujero de 12 mm en cada esquina de atrás y cortá con la caladora (o sierra circular guiada hasta las esquinas). La pieza que sale se corta al medio y se achica 2 mm por lado: son las dos alas.`,
       });
     }
     if (c.peine) {
@@ -287,7 +294,11 @@ export function describirPieza(p, cfg) {
       } else if (h.tipo === 'agarradera') {
         lineas.push({
           tipo: 'arco',
-          texto: `Agarradera calada de ${fmt(largo)} x ${fmt(ancho)} mm con esquinas R${fmt(h.r)}, a ${fmt(c.plano === 'zy' ? c.h - h.a1 : c.h - h.b1)} mm del borde de arriba y centrada a lo ancho: es donde se mete el dedo para abrir la puerta (taladro, caladora y lija)`,
+          texto:
+            c.plano === 'xz'
+              ? // Ala de la tapa de secado (plano xz): a es la distancia al borde izquierdo y b al borde del frente
+                `Agarradera calada de ${fmt(largo)} x ${fmt(ancho)} mm con esquinas R${fmt(h.r)}, a ${fmt(Math.min(h.a0, c.w - h.a1))} mm del borde que da al otro ala (el del medio) y a ${fmt(h.b0)} mm del borde del frente: es donde se mete el dedo para levantar el ala (taladro, caladora y lija)`
+              : `Agarradera calada de ${fmt(largo)} x ${fmt(ancho)} mm con esquinas R${fmt(h.r)}, a ${fmt(c.plano === 'zy' ? c.h - h.a1 : c.h - h.b1)} mm del borde de arriba y centrada a lo ancho: es donde se mete el dedo para abrir la puerta (taladro, caladora y lija)`,
         });
       } else if (h.tipo === 'calado') {
         // Calado de un aparato en una tapa (plano xz): a es la distancia al borde izquierdo y b al borde del frente
@@ -534,7 +545,7 @@ export function anotarPieza(p, cam) {
       const cotaS = (ini, fin, valor, nom) => cotas.push({ ini, fin, ext: [], valor, nombre: nom, tipo: 'arco' });
       cotaS(U(0, 40), U(s.uAb, 40), s.uAb, 'Largo abajo');
       cotaS(U(0, s.h - 40), U(s.uAr, s.h - 40), s.uAr, 'Largo arriba');
-    } else if (c.silueta) {
+    } else if (c.silueta && c.silueta.tipo === 'portal') {
       // Ancho del calado, lo que lo separa del borde del frente y su altura
       const s = c.silueta;
       const vAncho = s.a1 - 40;
@@ -546,6 +557,18 @@ export function anotarPieza(p, cam) {
       cotaS(U(s.n0, vAncho), U(s.n1, vAncho), s.n1 - s.n0, 'Calado');
       if (s.n0 > 12) cotaS(U(0, vAncho), U(s.n0, vAncho), s.n0, 'Del borde del frente');
       cotaS(U(s.n1 + 30, 0), U(s.n1 + 30, s.a1), s.a1, 'Alto del calado');
+    }
+    if (c.silueta && c.silueta.muesca) {
+      // Muesca de la tapa de secado: ancho, fondo y distancia al borde izquierdo (el frente queda en v = 0 y el fondo hacia v negativo)
+      const m = c.silueta.muesca;
+      const U = (u, v) => {
+        const [a, b] = aMarco(c.silueta.plano, u, v);
+        return V(a, b);
+      };
+      const cotaM = (ini, fin, valor, nom) => cotas.push({ ini, fin, ext: [], valor, nombre: nom, tipo: 'arco' });
+      cotaM(U(m.u0, -m.fondo + 40), U(m.u1, -m.fondo + 40), m.u1 - m.u0, 'Ancho de la muesca');
+      cotaM(U(m.u0 + 40, 0), U(m.u0 + 40, -m.fondo), m.fondo, 'Fondo de la muesca');
+      cotaM(U(0, -m.fondo + 40), U(m.u0, -m.fondo + 40), m.u0, 'Del borde izquierdo');
     }
     for (const g of gruposDeHuecos(c)) {
       const h = g.primero;

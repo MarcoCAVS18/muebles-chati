@@ -9,7 +9,7 @@
 //     Vista desde la puerta trasera, de izquierda a derecha:
 //       izquierda: electricidad al piso (batería, inversor, DC-DC, fusibles) y arriba interruptores,
 //                  enchufes y la heladera, con la tapa asomando de la mesada; esta sección llegaba a 570 mm (la L); con la cama colocada quedó en 500 mm, igual que las otras
-//       centro:    dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
+//       centro:    el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado (dos alas) y un cajón de cubiertos con los dos cartuchos
 //       derecha:   grifo y fregadero, con dos bidones al piso (uno de agua limpia y uno de aguas grises) que salen por una tapa abatible del costado
 //   - Cama extensible (71 a 120 cm) de plywood: dos módulos (120 y 60) con ventanas y dos placas en peine cuyas varillas salen al pasillo
 //   - Mueble derecho con cajones, puerta bajo la mesa plegable y alacena alta
@@ -141,12 +141,12 @@ export const CONFIG_INICIAL = {
     // arriba (la tapa y el panel táctil) sobre la tapa del mueble; ESTIMADO, medirlo con la heladera real
     nevera: { x: 585, y: 350, z: 335, luz: 2, sobresale: 20 },
     fregadero: { x: 340, y: 130, z: 400 }, // los 400 mm son el fondo; el ancho es ESTIMADO
-    // Anafe portátil de 2 hornallas a cartucho (sin gas fijo). Se usa suelto sobre la tapa y se guarda de canto en el compartimento
-    // de la cocina, detrás de su puerta. ESTIMADO, a elegir: con el fondo de 12 mm el guardado mide 473 mm de fondo, así que el anafe
-    // tiene que medir hasta 470 de largo (un Primus Kinjia mide unos 475 x 295 x 79 mm, dato sin confirmar: así no entra).
-    // Medidas de canto: x grosor, y alto, z largo
+    // Anafe portátil de 2 hornallas a cartucho (sin gas fijo). Va fijo y acostado en el nido de la cocina, bajo la tapa de secado.
+    // ESTIMADO, a elegir: a la altura de su cara de arriba el nido mide 473 mm de fondo y 300 mm entre los montantes, así que el anafe
+    // tiene que medir hasta 470 de largo y 295 de ancho (un Primus Kinjia mide unos 475 x 295 x 79 mm, dato sin confirmar: así no entra).
+    // Medidas del anafe: x grosor (queda de alto al acostarlo), y ancho, z largo
     anafe: { x: 80, y: 295, z: 470 },
-    // Cartucho de gas CV 300 Plus: 90 mm de diámetro y 105 de alto (dato de Reimo). Van dos parados junto al anafe: uno conectado y uno de repuesto
+    // Cartucho de gas CV 300 Plus: 90 mm de diámetro y 105 de alto (dato de Reimo). Van dos parados en el cajón de cubiertos: uno para conectar y uno de repuesto
     cartucho: { x: 90, y: 105, z: 90 },
     bateriaAuto: { x: 278, y: 190, z: 175 },
     anl: { x: 60, y: 40, z: 40 },

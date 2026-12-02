@@ -6,7 +6,8 @@
 //   E  eléctrico (hoy 500 mm de fondo, como las otras; antes era una L de 570 mm): al piso la batería acostada, el inversor, el DC-DC y los
 //      fusibles, bajo el plano de la cama; sobre la cama, el tablero con interruptores y enchufes
 //      y la heladera de tapa arriba, con la tapa y el panel táctil asomando sobre la mesada
-//   K  cocina (500 mm, angosta): dos cajones de cocina y, al piso, un guardado con puerta para el anafe portátil a cartucho y dos cartuchos
+//   K  cocina (500 mm, angosta): el anafe portátil a cartucho fijo en un nido abierto al pasillo, bajo la tapa de secado (dos alas que se abren
+//      hacia arriba), y debajo un cajón de cubiertos
 //   W  agua (500 mm): fregadero arriba, cajón bajo el fregadero y los bidones al piso (salen de costado, por una tapa abatible)
 //
 // La cama (superficie a 400 mm, 1800 mm de largo) termina contra el frente de la sección E. Al compartimento eléctrico se
@@ -137,39 +138,51 @@ export function disposicionTrasero(cfg) {
   E.puertaLateral = { y0: yPiso + 5, y1: E.yEstante - 5, z0: zInE + 20, z1: zFondo - 20 };
 
   // --- Sección K: cocina ---
+  // Sin guardado ni puerta: el anafe va fijo (enganchado) en un nido abierto al pasillo, un poco por debajo del tope del mueble, acostado sobre
+  // un estante. Lo cubre la tapa de secado: dos alas que salen de la tapa (TRA-14) y se abren hacia arriba, de modo que cerradas son mesada
+  // para secar los platos y abiertas dejan cocinar. El frente del nido queda a la vista (sin tapa ni puerta), así que el anafe se ve por
+  // debajo de la tapa de secado. Debajo del nido queda un cajón de cubiertos y, más abajo, un volumen cerrado con una plancha fija.
   const ana = eq.anafe;
   const cart = eq.cartucho;
+  const incK = tr.fondoInclinado ? planoFondo(cfg) : null;
+  const zFinK = (yTop) => (incK ? Math.floor(incK.zFrente(yTop)) : zFondo); // hasta dónde llega una pieza horizontal cuya cara de arriba está a yTop
   const K = {};
-  // Al piso hay un guardado detrás de una puerta con la bisagra a la derecha: el anafe portátil de canto y dos cartuchos parados.
-  // La puerta arranca después del borde de la cama: al abrirse, el borde libre gira hacia la derecha y nunca pasa bajo la cama.
-  const xBordeCama = ca.x0 + ca.ancho;
-  K.yAsiento = yBase; // base del guardado
-  K.yEstante = K.yAsiento + 405; // estante sobre el guardado: deja 390 mm útiles para el anafe de canto
-  K.puerta = { x0: Math.max(hueco.K.x0, xBordeCama + 4), x1: hueco.K.x1 };
+  K.xCentro = (sec.K.x0 + sec.K.x1) / 2;
   K.anchoCajon = hueco.K.x1 - hueco.K.x0 - 26;
   K.xCajon = hueco.K.x0 + 13;
-  K.xCentro = (sec.K.x0 + sec.K.x1) / 2;
-  // El anafe entra de canto, pegado a la izquierda de la puerta, y los dos cartuchos quedan parados a su lado, uno detrás del otro
-  const xAna = K.puerta.x0 + 6;
-  const xCart = xAna + ana.x + 10;
-  K.guardado = {
-    anafe: { x: xAna, y: yPiso, z: zIn },
-    cartuchos: [
-      { x: xCart, y: yPiso, z: zIn + 10 },
-      { x: xCart, y: yPiso, z: zIn + 10 + cart.z + 10 },
-    ],
-    fondo: zFondo - zIn, // lo que mide el guardado en profundidad
-  };
-  // Dos cajones de cocina entre el estante del guardado y el travesaño de arriba (80 mm bajo la tapa)
-  const yCajIni = K.yEstante + t + 12;
-  K.yCajIni = yCajIni;
-  const yCajFin = yTapa - 80;
-  const altoCaj = (yCajFin - yCajIni - 15) / 2;
-  K.cajones = [
-    { nombre: 'Cajón de cocina 1', y0: yCajIni, y1: yCajIni + altoCaj },
-    { nombre: 'Cajón de cocina 2', y0: yCajIni + altoCaj + 15, y1: yCajFin },
-  ];
-  K.fondoCajonCocina = 340; // cortos: los cajones no llegan al fondo
+  // Estante del anafe: la cara de arriba queda a 680 mm del piso de la van (el anafe acostado llega a 760 mm y deja 75 mm de aire bajo la tapa)
+  K.yEstante = 665; // como los demás estantes, la altura de la placa de 15 mm: la de 12 mm sube su cara de abajo y la de arriba queda en 680
+  K.yAnafe = K.yEstante + t;
+  K.yTopeAnafe = K.yAnafe + ana.x; // el anafe acostado: su grosor pasa a ser el alto
+  K.aireSobreAnafe = yTapa - K.yTopeAnafe;
+  // El anafe acostado se apoya contra el fondo, medido a la altura de su cara de arriba (ahí el fondo inclinado deja menos lugar), con 3 mm de aire
+  K.fondoNido = zFinK(K.yTopeAnafe) - zIn; // profundidad útil del nido a esa altura
+  K.anafe = { x: K.xCentro - ana.y / 2, y: K.yAnafe, z: zFinK(K.yTopeAnafe) - ana.z - 3, sx: ana.y, sy: ana.x, sz: ana.z };
+  // Cajón de cubiertos bajo el nido y travesaño (el frente de 25 mm entre el cajón y el estante: frena el anafe y tapa el canto del estante)
+  K.ySilla = K.yAnafe - 25;
+  K.yPlancha = 452; // arriba de la plancha fija que cierra el volumen de abajo: ahí empieza el frente del cajón
+  K.cajon = { nombre: 'Cajón de cubiertos', y0: K.yPlancha, y1: K.ySilla };
+  K.fondoCajonCocina = 340; // corto: no llega al fondo
+  // Los dos cartuchos viajan dentro del cajón de cubiertos (se conectan al anafe al cocinar): parados contra la trasera del cajón
+  const yPisoCaj = K.cajon.y0 + 5 + tb; // cara de arriba del piso del cajón
+  const zTrasCaj = zIn + tb + K.fondoCajonCocina - tb; // cara de adelante de la trasera del cajón
+  K.cartuchos = [0, 1].map((i) => ({ x: K.xCajon + tb + 8 + i * (cart.x + 10), y: yPisoCaj, z: zTrasCaj - 6 - cart.z }));
+  // Tapa de secado: una muesca de la tapa, abierta al frente, entre los montantes. De ahí salen las dos alas, con bisagra en el borde de afuera
+  // (una a cada lado), que suben hacia arriba. Cerradas quedan a ras de la tapa; 2 mm de luz a los lados y atrás
+  const luzAla = 2;
+  const zFinMuesca = zFinK(yTapa) - luzAla; // la muesca llega hasta 2 mm antes del fondo
+  K.muesca = { x0: hueco.K.x0, x1: hueco.K.x1, z0: zFL, z1: zFinMuesca };
+  const anchoAla = (K.muesca.x1 - K.muesca.x0 - 2 * luzAla - luzAla) / 2;
+  K.alas = [
+    { nombre: 'Tapa de secado, ala izquierda (bisagra a la izquierda)', lado: 'izq', x: K.muesca.x0 + luzAla, sx: anchoAla },
+    { nombre: 'Tapa de secado, ala derecha (bisagra a la derecha)', lado: 'der', x: K.muesca.x1 - luzAla - anchoAla, sx: anchoAla },
+  ].map((a) => ({ ...a, z: zFL, sz: zFinMuesca - luzAla - zFL }));
+  K.alaAltoAbierta = anchoAla; // cuánto sube el ala abierta sobre la tapa (sin contar la inclinación hacia afuera)
+  // Listones que sostienen el borde de afuera de cada ala, debajo de la tapa: 15 mm van contra la tapa y 15 sobresalen hacia la muesca
+  K.listones = [
+    { nombre: 'Listón de apoyo de la tapa de secado (izquierdo)', x: sec.K.x0, sx: 30 },
+    { nombre: 'Listón de apoyo de la tapa de secado (derecho)', x: sec.K.x1 - 30, sx: 30 },
+  ].map((l) => ({ ...l, y: yTapa - t, sy: t, z: zIn, sz: zFinMuesca - zIn }));
 
   // --- Sección W: agua ---
   // Los bidones no van en cajón (con unos 40 kg se manejaban mal): apoyan sobre un piso deslizante de 12 mm y salen de costado, por una

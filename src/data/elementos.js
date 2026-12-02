@@ -260,20 +260,20 @@ export const ELEMENTOS = {
     busqueda: 'instalar depósito de aguas grises camper',
   },
   anafe: {
-    descripcion: 'Anafe portátil de 2 hornallas que funciona con cartuchos de gas. No va fijo: se usa suelto sobre la tapa de la cocina y se guarda de canto, detrás de la puerta del mueble.',
-    ubicacion: 'Se guarda en la sección de la cocina, al piso, detrás de la puerta con la bisagra a la derecha, junto a los dos cartuchos. Arriba tiene dos cajones de cocina.',
+    descripcion: 'Anafe portátil de 2 hornallas que funciona con cartuchos de gas. Va fijo en el nido de la cocina, acostado sobre su estante y a la vista por debajo de la tapa de secado; para cocinar se abren las dos alas de la tapa.',
+    ubicacion: 'Sección de la cocina, en un nido abierto al pasillo un poco por debajo de la tapa del mueble (con la cara de arriba del anafe a 760 mm del piso de la van). Debajo tiene el cajón de cubiertos, donde viajan los dos cartuchos.',
     consejos: [
-      'El guardado mide 473 mm de fondo: el anafe tiene que medir hasta 470 de largo. El 3D usa 470 x 295 x 79 mm como medida a elegir; un anafe de 475 mm (como el Primus Kinjia, según un dato sin confirmar) no entra. Medí el real antes de cortar el estante y la puerta.',
-      'Antes de guardarlo tiene que estar apagado, frío y con el cartucho desconectado.',
-      'Para cocinar se saca por la puerta y se apoya plano sobre la tapa, con una base debajo que aguante el calor.',
-      'Cocinar siempre con la claraboya abierta.',
+      'El nido mide 473 mm de fondo a la altura de la cara de arriba del anafe y 300 mm entre los montantes: el anafe tiene que medir hasta 470 de largo y 295 de ancho. El 3D usa 470 x 295 x 80 mm como medida a elegir; un anafe de 475 mm (como el Primus Kinjia, según un dato sin confirmar) no entra. Medí el real antes de cortar el estante.',
+      'Va sujeto al estante con una cinta con hebilla (o ganchos): se suelta para sacarlo a limpiar. Antes de sacarlo tiene que estar apagado, frío y con el cartucho desconectado.',
+      'Cocinar siempre con las dos alas de la tapa abiertas y trabadas, y con la claraboya abierta.',
+      'Queda a 3 mm del fondo de madera: forrar el fondo del nido, el estante y la cara de adentro de las alas con chapa de acero inoxidable o aluminio, con aire detrás.',
       'Dejar libre alrededor del anafe: nada de cortinas ni telas cerca.',
     ],
     busqueda: 'anafe portátil 2 hornallas cartucho camper',
   },
   cartucho: {
-    descripcion: 'Cartucho de gas para el anafe portátil. Van dos en el guardado de la cocina: uno conectado al anafe cuando se cocina y uno de repuesto.',
-    ubicacion: 'Guardado de la cocina, al piso y detrás de la puerta, parados al lado del anafe.',
+    descripcion: 'Cartucho de gas para el anafe portátil. Van dos en el cajón de cubiertos de la cocina: uno para conectar al anafe cuando se cocina y uno de repuesto.',
+    ubicacion: 'Cajón de cubiertos de la cocina, parados contra la trasera del cajón, debajo del nido del anafe.',
     consejos: [
       'El 3D usa uno tipo CV 300: unos 90 mm de diámetro y 105 de alto. Hay que comprar el tipo que pida el anafe elegido.',
       'Guardarlos siempre parados y desconectados, lejos del calor y del sol.',

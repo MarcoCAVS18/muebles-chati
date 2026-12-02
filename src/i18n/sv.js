@@ -462,7 +462,7 @@ export default {
         z: 'Vattendunk 20 L: tjocklek (längs möbeln)',
         canilla: 'Vattendunk 20 L: hur mycket kranen sticker ut',
       },
-      anafe: { x: 'Häll: höjd (dess tjocklek på högkant)', y: 'Häll: bredd (dess höjd på högkant)', z: 'Häll: längd' },
+      anafe: { x: 'Häll: höjd (dess tjocklek)', y: 'Häll: bredd', z: 'Häll: längd' },
     },
     led: {
       wPorM: 'LED-slinga: W per meter',

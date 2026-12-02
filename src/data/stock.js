@@ -10,7 +10,9 @@ export const STOCK_VERSION = 3;
 // 3: el cajón de bidones se reemplaza por el piso deslizante, los topes y la tapa abatible (TRA-45 a 48 son piezas nuevas, TRA-62 desaparece
 //    y las tres maderas de después se corren un lugar).
 // 4: el frente de la sección eléctrica pasa a ser una sola plancha (TRA-17): se van TRA-18, 19 y 20 y las maderas de después se corren tres lugares.
-export const IDS_VERSION = 4;
+// 5: el guardado del anafe y los dos cajones de cocina se reemplazan por el nido abierto del anafe: un solo cajón de cubiertos, una plancha fija
+//    y un travesaño en el frente, más las dos alas de la tapa de secado y sus dos listones (TRA-51 a 54, antes de la tabla de respaldo).
+export const IDS_VERSION = 5;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -38,6 +40,19 @@ export function idMigrado(id, desde = 1) {
     if (desde < 4) {
       if (n >= 18 && n <= 20) return null;
       if (n > 20) n -= 3;
+    }
+    // 4 a 5: el frente de la cocina pasa de 10 piezas (guardado con su puerta y dos cajones) a 5 (montantes, plancha fija, frente del cajón de
+    // cubiertos y travesaño del anafe), el segundo cajón de cocina se va con su caja y su delantera, y entran las alas y los listones antes de la tabla de respaldo
+    if (desde < 5) {
+      if (n >= 20 && n <= 23) return null; // puerta y travesaño del guardado, montantes de la cocina
+      if (n === 24) n = 21; // el frente del cajón de abajo es el del cajón de cubiertos
+      else if (n >= 25 && n <= 27) return null; // travesaño, frente del segundo cajón y travesaño de arriba
+      else if (n >= 28 && n <= 37) n -= 5; // marco del agua, tapa de los bidones... y la caja del cajón de abajo
+      else if (n >= 38 && n <= 41) return null; // la caja del segundo cajón de cocina
+      else if (n >= 42 && n <= 57) n -= 9; // bidones, cajón del fregadero, fondo, apoyos y delantera del cajón de abajo
+      else if (n === 58) return null; // delantera del segundo cajón
+      else if (n === 61) n = 55; // la tabla de respaldo sube a TRA-55: las alas y los listones van antes
+      else if (n >= 59) n -= 10; // delantera del fregadero y puerta lateral
     }
     return con('TRA', n);
   }

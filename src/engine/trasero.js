@@ -1,7 +1,8 @@
 // Mueble cruzado detrás de los asientos, de pared a pared, con frentes planos y puertas a ras.
 // Origen: x = 0 es la pared izquierda, el fondo apoya contra el mamparo (z = largo).
 // Las secciones (ver disposicion.js), de izquierda a derecha: E eléctrico (la L, más profunda, con la
-// heladera arriba), K cocina (angosta, con el guardado del anafe portátil detrás de una puerta) y W agua.
+// heladera arriba), K cocina (angosta, con el anafe portátil fijo en un nido abierto al pasillo bajo la tapa de secado, y un cajón de
+// cubiertos debajo) y W agua.
 // Los equipos eléctricos se alcanzan por una puerta en el costado izquierdo (la que se ve al abrir la puerta lateral
 // de la van), no por debajo de la cama: el frente de la sección eléctrica queda cerrado, contra la tapa de la cama.
 import { cajon } from './cajon.js';
@@ -82,16 +83,19 @@ export function trasero(ctx, G) {
   if (finBidonAtras > W.zPuertaFin - 3) {
     ctx.aviso(`El bidón de atrás llega hasta z ${Math.round(finBidonAtras)} mm y la abertura de la puerta corrediza de la van termina en ${Math.round(W.zPuertaFin)} mm: no pasa por la tapa abatible (se pasa ${Math.round(finBidonAtras - W.zPuertaFin + 3)} mm con 3 mm de luz).`);
   }
-  // El anafe entra de canto por el hueco de su puerta y cabe en el guardado, sin rozar los montantes
-  const fondoGuardado = zFinHasta(yPiso + eq.anafe.y) - zIn;
-  if (eq.anafe.x + 6 > K.puerta.x1 - K.puerta.x0) {
-    ctx.aviso(`El anafe de canto (${eq.anafe.x} mm de grosor) no pasa por el hueco de su puerta (${Math.round(K.puerta.x1 - K.puerta.x0)} mm): la puerta arranca después del borde de la cama.`);
+  // El anafe va acostado y fijo en el nido: entra por el frente entre los montantes, cabe de largo contra el fondo (que a la altura de su cara
+  // de arriba deja menos lugar) y deja aire bajo la tapa de secado
+  if (eq.anafe.y + 4 > hueco.K.x1 - hueco.K.x0) {
+    ctx.aviso(`El anafe (${eq.anafe.y} mm de ancho) no pasa por el frente del nido (${Math.round(hueco.K.x1 - hueco.K.x0)} mm entre los montantes).`);
   }
-  if (eq.anafe.z > fondoGuardado) {
-    ctx.aviso(`El anafe (${eq.anafe.z} mm de largo) no entra en el guardado (${Math.round(fondoGuardado)} mm de fondo).`);
+  if (K.anafe.z < zF) {
+    ctx.aviso(`El anafe (${eq.anafe.z} mm de largo) no entra en el nido: a la altura de su cara de arriba (${Math.round(K.yTopeAnafe)} mm) hay ${Math.round(K.fondoNido)} mm de fondo desde el frente interior y el anafe asoma ${Math.round(zF - K.anafe.z)} mm del plano del frente.`);
   }
-  if (eq.anafe.y + 15 > K.yEstante - yPiso) {
-    ctx.aviso(`El anafe parado de canto (${eq.anafe.y} mm de alto) no entra bajo el estante del guardado (${Math.round(K.yEstante - yPiso)} mm).`);
+  if (K.aireSobreAnafe < 40) {
+    ctx.aviso(`Sobre el anafe quedan ${Math.round(K.aireSobreAnafe)} mm hasta la tapa de secado: no alcanza para los mandos ni para ver la llama.`);
+  }
+  if (eq.cartucho.y > K.cajon.y1 - K.cajon.y0 - 25 - 12 - 4) {
+    ctx.aviso(`El cartucho de gas (${eq.cartucho.y} mm de alto) no entra parado en el cajón de cubiertos.`);
   }
 
   const P = (nombre, x, y, z, sx, sy, sz, mat = 'estructura') => ctx.parte({ grupo: G, nombre, mat, x, y, z, sx, sy, sz });
@@ -144,14 +148,14 @@ export function trasero(ctx, G) {
     P('Divisor cocina y agua', d2, yPiso, zIn, t, altoDiv, largoInt);
   }
 
-  // Estantes. Los tres sueltos (el que cierra el eléctrico, el del guardado y el de los bidones) no cargan peso y salen de los retazos de
+  // Estantes. Los tres sueltos (el que cierra el eléctrico, el del anafe y el de los bidones) no cargan peso y salen de los retazos de
   // 12 mm: la cara de arriba queda a la altura de siempre y se sube la de abajo. El de la heladera carga unos 35 kg: sigue de 15 mm
   const dEst = t - tb;
   const Pe = (nombre, x, y, z, sx, sz) => P(nombre, x, y + dEst, z, sx, tb, sz, 'medio');
   Pe('Estante que cierra el compartimento eléctrico', sec.E.x0, E.yEstante, E.zIn, sec.E.x1 - sec.E.x0, largoHasta(E.zIn, E.yEstante + t, largoIntE));
   // El estante de la heladera empieza 10 mm antes que ella: delante queda libre para que bajen los cables del tablero
   P('Estante de la heladera', sec.E.x0, E.yEstanteNevera, E.zNevera - 10, sec.E.x1 - sec.E.x0, t, largoHasta(E.zNevera - 10, E.yEstanteNevera + t, largoIntE - (E.zNevera - 10 - E.zIn)));
-  Pe('Estante sobre el guardado del anafe (bajo los cajones de cocina)', sec.K.x0, K.yEstante, zIn, sec.K.x1 - sec.K.x0, largoHasta(zIn, K.yEstante + t, largoInt));
+  Pe('Estante del anafe (sobre el cajón de cubiertos)', sec.K.x0, K.yEstante, zIn, sec.K.x1 - sec.K.x0, largoHasta(zIn, K.yEstante + t, largoInt));
   Pe('Estante sobre los bidones', sec.W.x0, W.yEstante, zIn, sec.W.x1 - sec.W.x0, largoHasta(zIn, W.yEstante + t, largoInt));
 
   // Tapa: un solo tablero de pared a pared, atornillado desde arriba a los costados, divisores y marcos. Sobre la sección eléctrica
@@ -184,26 +188,31 @@ export function trasero(ctx, G) {
         r: 8,
       },
     ],
-    ...(escalon > 0.5 ? { silueta: {
+    silueta: {
       plano: 'xz',
-      tipo: 'escalonL',
+      tipo: escalon > 0.5 ? 'escalonL' : 'muescaNido',
       w: x1,
       h: profL,
       uEscalon,
       escalon,
+      // Muesca abierta al frente sobre la cocina: de ella salen las dos alas de la tapa de secado
+      muesca: { u0: K.muesca.x0, u1: K.muesca.x1, fondo: K.muesca.z1 - zF },
       esquinas: 0,
       radio: 0,
       // En el plano xz la forma se dibuja con v hacia atrás (v negativo): el frente de la L queda en v = 0
       cmds: [
         { t: 'M', u: 0, v: 0 },
-        { t: 'L', u: uEscalon, v: 0 },
-        { t: 'L', u: uEscalon, v: -escalon },
-        { t: 'L', u: x1, v: -escalon },
+        ...(escalon > 0.5 ? [{ t: 'L', u: uEscalon, v: 0 }, { t: 'L', u: uEscalon, v: -escalon }] : []),
+        { t: 'L', u: K.muesca.x0, v: escalon > 0.5 ? -escalon : 0 },
+        { t: 'L', u: K.muesca.x0, v: -(zF - zFL) - (K.muesca.z1 - zF) },
+        { t: 'L', u: K.muesca.x1, v: -(zF - zFL) - (K.muesca.z1 - zF) },
+        { t: 'L', u: K.muesca.x1, v: escalon > 0.5 ? -escalon : 0 },
+        { t: 'L', u: x1, v: escalon > 0.5 ? -escalon : 0 },
         { t: 'L', u: x1, v: -profL },
         { t: 'L', u: 0, v: -profL },
         { t: 'L', u: 0, v: 0 },
       ],
-    } } : {}),
+    },
   });
 
   // Frente de la sección eléctrica: una sola plancha de montante a montante, de la base a la tapa. No lleva puertas ni cajones: tapa los
@@ -223,28 +232,19 @@ export function trasero(ctx, G) {
     huecos: [],
   });
   const f = { grupo: G, zf: zF, ya: yBase, yb: yTapa };
-  // Puerta del guardado del anafe: sube hasta el estante y arranca después del borde de la cama, con la bisagra a la derecha
+  // Frente de la cocina: dos montantes que suben hasta la tapa, una plancha fija abajo, el frente del cajón de cubiertos y un travesaño.
+  // Arriba del travesaño no hay nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado
   frenteZ(ctx, {
     ...f,
-    yb: K.yCajIni,
-    xa: d1 + t,
-    xb: d2,
-    hx0: K.puerta.x0,
-    hx1: K.puerta.x1,
-    marco: 'Frente cocina (guardado)',
-    tope: 'Frente cocina (guardado) - travesaño',
-    huecos: [{ nombre: 'Puerta del guardado del anafe (bisagra a la derecha)', y0: yBase, y1: K.yEstante - 3, color: '#ffcc80' }],
-  });
-  frenteZ(ctx, {
-    ...f,
-    ya: K.yCajIni,
     xa: d1 + t,
     xb: d2,
     hx0: hueco.K.x0,
     hx1: hueco.K.x1,
     marco: 'Frente cocina',
-    huecos: K.cajones.map((c) => ({ nombre: `Frente ${c.nombre.toLowerCase()}`, y0: c.y0, y1: c.y1 })),
+    sinTope: true,
+    huecos: [{ nombre: `Frente ${K.cajon.nombre.toLowerCase()}`, y0: K.cajon.y0, y1: K.cajon.y1, marcoBajo: 'Frente cocina - plancha fija bajo el cajón de cubiertos' }],
   });
+  P('Frente cocina - travesaño del anafe', hueco.K.x0, K.ySilla, zF, hueco.K.x1 - hueco.K.x0, K.yAnafe - K.ySilla, t);
   frenteZ(ctx, {
     ...f,
     xa: d2,
@@ -259,20 +259,18 @@ export function trasero(ctx, G) {
   });
 
   // Cajones (se tiran hacia el pasillo)
-  for (const c of K.cajones) {
-    cajon(ctx, {
-      grupo: G,
-      nombre: c.nombre,
-      x: K.xCajon,
-      y: c.y0 + 5,
-      z: zIn + tb,
-      ancho: K.anchoCajon,
-      alto: c.y1 - c.y0 - 25,
-      fondo: K.fondoCajonCocina, // cortos: no llegan al fondo
-      dir: 'z-',
-      fino: true,
-    });
-  }
+  cajon(ctx, {
+    grupo: G,
+    nombre: K.cajon.nombre,
+    x: K.xCajon,
+    y: K.cajon.y0 + 5,
+    z: zIn + tb,
+    ancho: K.anchoCajon,
+    alto: K.cajon.y1 - K.cajon.y0 - 25,
+    fondo: K.fondoCajonCocina, // corto: no llega al fondo
+    dir: 'z-',
+    fino: true,
+  });
   // Bidones: sin cajón. La tapa abatible sale del calado del costado derecho (bisagra abajo, por la cara de afuera: abierta queda horizontal, a
   // la altura del piso, y sirve de rellano para apoyar el bidón al sacarlo). El piso deslizante es una placa de 12 mm con laminado liso;
   // detrás de cada bidón, del lado del divisor, va un tope de 12 mm para que no se corran al viajar. Estas cuatro piezas ocupan los
@@ -355,7 +353,7 @@ export function trasero(ctx, G) {
   // Panel delantero de cada cajón (12 mm): la caja arranca detrás de él (zIn + 12) justamente para que entre este panel.
   // Va delante de los laterales, ancho completo; el frente (que cierra a ras del marco) se atornilla a él desde adentro.
   const delantera = (nombre, x, y, ancho, alto) => P(`${nombre} - delantera`, x, y, zIn, ancho, alto, tb, 'medio');
-  for (const c of K.cajones) delantera(c.nombre, K.xCajon, c.y0 + 5, K.anchoCajon, c.y1 - c.y0 - 25);
+  delantera(K.cajon.nombre, K.xCajon, K.cajon.y0 + 5, K.anchoCajon, K.cajon.y1 - K.cajon.y0 - 25);
   delantera('Cajón bajo el fregadero', W.xCajon, W.yCajonFregadero, W.anchoCajon, W.altoCajonFregadero);
   // Puerta del costado izquierdo: es la pieza que sale del calado del costado, con 2 mm de luz. Se ve al abrir la puerta lateral
   // de la van y deja a la vista la batería y todos los equipos. Abre hacia afuera, con la bisagra del lado del mamparo.
@@ -385,13 +383,34 @@ export function trasero(ctx, G) {
   // los cajones lo llevan al centro.
   const bt = (nombre, x, y, z) => ctx.boton({ grupo: G, nombre, eje: 'z-', x, y, z });
   const centro = (h) => (h.x0 + h.x1) / 2;
-  // La puerta del guardado tiene la bisagra a la derecha: el botón va cerca del borde izquierdo
-  bt('Puerta del guardado del anafe (bisagra a la derecha)', K.puerta.x0 + 2 + 45, K.yEstante - 3 - 60, zF);
-  for (const c of K.cajones) bt(`Frente ${c.nombre.toLowerCase()}`, centro(hueco.K), (c.y0 + c.y1) / 2, zF);
-  // La puerta de los bidones tiene la bisagra a la derecha (del lado de la van, lejos de la puerta del anafe, que también la tiene a la
-  // derecha pero en el otro extremo del divisor: con las dos bisagras juntas las hojas se cruzan al abrir): el botón va cerca del borde izquierdo
+  bt(`Frente ${K.cajon.nombre.toLowerCase()}`, centro(hueco.K), (K.cajon.y0 + K.cajon.y1) / 2, zF);
+  // La puerta de los bidones tiene la bisagra a la derecha (del lado de la van): el botón va cerca del borde izquierdo
   bt('Puerta de los bidones (bisagra a la derecha)', hueco.W.x0 + 2 + 45, W.yEstante - 3 - 60, zF);
   bt('Frente cajón bajo el fregadero', centro(hueco.W), (W.yCajonFregadero + 760) / 2, zF);
+
+  // Tapa de secado: las dos alas salen de la muesca de la tapa (TRA-14) y quedan a ras con ella. Cada una cuelga de una bisagra continua en
+  // el borde de afuera, sobre la cara de arriba, y se levanta con el dedo por la agarradera: abierta (unos 100°, hacia afuera) deja cocinar,
+  // cerrada es mesada para secar los platos. Se apoyan en un listón por debajo de la tapa (sin él la bisagra cargaría sola con los platos).
+  // Van antes de la tabla de respaldo, que sigue siendo la última pieza.
+  for (const a of K.alas) {
+    const izq = a.lado === 'izq';
+    ctx.parte({
+      grupo: G,
+      nombre: a.nombre,
+      mat: 'estructura',
+      x: a.x,
+      y: yTapa,
+      z: a.z,
+      sx: a.sx,
+      sy: t,
+      sz: a.sz,
+      color: '#ffcc80',
+      bisagraTecho: izq ? 'x-' : 'x+',
+      // Agarradera cerca del borde que da al otro ala (el del medio), pegada al frente
+      huecos: [{ tipo: 'agarradera', a0: izq ? a.sx - 12 - 24 : 12, a1: izq ? a.sx - 12 : 12 + 24, b0: 40, b1: 140, r: 11 }],
+    });
+  }
+  for (const l of K.listones) P(l.nombre, l.x, l.y, l.z, l.sx, l.sy, l.sz);
 
   // Tabla de respaldo: de pie sobre la tapa, del divisor 1 a la pared derecha (la cocina y el agua; detrás de la heladera no va). Separa
   // la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Es la última pieza del
@@ -445,13 +464,16 @@ export function trasero(ctx, G) {
   );
 
   // Herrajes
-  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 6, 'Dos en la puerta del guardado del anafe (bisagra a la derecha), dos en la puerta de los bidones (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra de cazoleta 35 mm (puertas a ras)', 4, 'Dos en la puerta de los bidones (bisagra a la derecha) y dos en la puerta lateral del compartimento eléctrico');
+  ctx.herraje(G, 'Bisagra continua (de piano) de 450 mm', 2, 'Tapa de secado: una por ala, en el borde de afuera y sobre la cara de arriba (a ras con la tapa, fresada 1 mm si querés que no sobresalga). Abierta pasa de 90°');
+  ctx.herraje(G, 'Compás o brazo limitador para ala de tapa', 2, 'Traba cada ala de la tapa de secado abierta a unos 100°: sin él se cierra sola sobre las ollas');
+  ctx.herraje(G, 'Cinta con hebilla (o ganchos) para fijar el anafe', 2, 'Sujeta el anafe al estante del nido: se suelta para sacarlo a limpiar');
   ctx.herraje(G, 'Bisagra continua (de piano) de 400 mm', 1, 'Tapa abatible de los bidones: va en el canto de abajo, por la cara de afuera del costado derecho. Tiene que aguantar un bidón de 20 kg al sacarlo');
   ctx.herraje(G, 'Cadena o cinta limitadora (la tapa queda horizontal)', 2, 'Sostienen la tapa abatible de los bidones abierta, a la altura del piso, para apoyar el bidón al sacarlo');
   ctx.herraje(G, 'Laminado liso (melamina o HPL) de 550 x 400 mm', 1, 'Se pega sobre el piso deslizante de los bidones, con el lado liso arriba, para que resbalen');
   ctx.herrajeBotones(G); // un botón push por frente: reemplaza al tirador y al imán
   ctx.herraje(G, 'Conector rápido para manguera de agua (macho y hembra)', 2, 'Uno en la manguera de cada bidón: se sueltan para sacar el bidón por la tapa abatible');
-  ctx.herraje(G, 'Soporte regulable de estante', 12, 'Estantes sueltos: el que cierra el eléctrico, el de la cocina y el del agua. El de la heladera es fijo (cola y tornillos)');
+  ctx.herraje(G, 'Soporte regulable de estante', 12, 'Estantes sueltos: el que cierra el eléctrico, el del anafe y el del agua. El de la heladera es fijo (cola y tornillos)');
   ctx.herraje(G, 'Sifón y desagüe para fregadero', 1, 'Con la salida hacia un bidón de aguas grises o al piso');
   ctx.herraje(G, 'Detector de monóxido de carbono', 1, 'Cocinar con un anafe a cartucho dentro de la van produce monóxido: se usa con ventilación y con el detector instalado');
   ctx.herraje(G, 'Extintor de polvo ABC de 1 kg', 1, 'Cerca de la puerta, lejos de la cocina');
@@ -463,7 +485,6 @@ export function trasero(ctx, G) {
   const fri = eq.nevera;
   const freg = eq.fregadero;
   const bid = eq.bidon;
-  const ana = eq.anafe;
   const cart = eq.cartucho;
 
   // Agua (derecha)
@@ -546,24 +567,24 @@ export function trasero(ctx, G) {
     nota: `Sección eléctrica, arriba, apoyada en su estante fijo; la tapa y el panel táctil asoman ${fri.sobresale ?? 0} mm por el calado de la tapa del mueble (izquierda)`,
   });
 
-  // Cocina (centro): dos cajones de cocina y, al piso, el guardado con puerta. El anafe se usa suelto sobre la tapa
+  // Cocina (centro): el anafe fijo en el nido, acostado sobre su estante, a la vista por debajo de la tapa de secado; un cajón de cubiertos debajo
   E_({
     id: 'anafe',
     nombre: 'Anafe portátil de 2 hornallas a cartucho',
-    x: K.guardado.anafe.x,
-    y: K.guardado.anafe.y,
-    z: K.guardado.anafe.z,
-    sx: ana.x,
-    sy: ana.y,
-    sz: ana.z,
+    x: K.anafe.x,
+    y: K.anafe.y,
+    z: K.anafe.z,
+    sx: K.anafe.sx,
+    sy: K.anafe.sy,
+    sz: K.anafe.sz,
     color: '#78909c',
     estado: 'A comprar: confirmar medidas',
-    nota: 'Guardado de canto detrás de la puerta de la cocina. Se saca y se usa suelto sobre la tapa, con el cartucho conectado',
+    nota: 'Fijo en el nido de la cocina, acostado sobre el estante y a la vista por debajo de la tapa de secado. Para cocinar se abren las dos alas de la tapa',
   });
-  K.guardado.cartuchos.forEach((c, i) => {
+  K.cartuchos.forEach((c, i) => {
     E_({
       id: i === 0 ? 'cartucho' : 'cartucho2',
-      nombre: i === 0 ? 'Cartucho de gas CV 300 (conectado)' : 'Cartucho de gas CV 300 (repuesto)',
+      nombre: i === 0 ? 'Cartucho de gas CV 300 (para conectar)' : 'Cartucho de gas CV 300 (repuesto)',
       x: c.x,
       y: c.y,
       z: c.z,
@@ -572,7 +593,8 @@ export function trasero(ctx, G) {
       sz: cart.z,
       color: '#ef6c00',
       estado: 'A comprar',
-      nota: 'Parado en el guardado, al lado del anafe',
+      nota: 'Parado en el cajón de cubiertos, contra la trasera',
+      cajon: K.cajon.nombre.toLowerCase(), // sale con el cajón al abrir
     });
   });
 }

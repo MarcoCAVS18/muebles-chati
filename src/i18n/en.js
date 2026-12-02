@@ -462,7 +462,7 @@ export default {
         z: '20 L jerrycan: thickness (along the unit)',
         canilla: '20 L jerrycan: how far the tap sticks out',
       },
-      anafe: { x: 'Hob: height (its thickness on edge)', y: 'Hob: width (its height on edge)', z: 'Hob: length' },
+      anafe: { x: 'Hob: height (its thickness)', y: 'Hob: width', z: 'Hob: length' },
     },
     led: {
       wPorM: 'LED strip: W per metre',

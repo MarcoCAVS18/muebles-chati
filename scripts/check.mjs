@@ -179,7 +179,7 @@ for (const e of interiores) {
   const eh = tra.find((q) => /^Estante de la heladera/.test(q.nombre));
   exigir(eh && Math.abs(eh.y + eh.sy - nv.y) < 1e-6, 'el estante de la heladera debería apoyar justo bajo ella');
   // El calado cae sobre el eléctrico, dentro de la parte de la tapa que llega hasta la L
-  exigir(!tp.silueta || h.a1 <= tp.silueta.uEscalon, 'el calado de la heladera debería caer en la parte de la tapa sobre el eléctrico');
+  exigir(!tp.silueta || tp.silueta.tipo !== 'escalonL' || h.a1 <= tp.silueta.uEscalon, 'el calado de la heladera debería caer en la parte de la tapa sobre el eléctrico');
 }
 // Cintas del perfil que se dibujan en el 3D: la chapa (hasta ALTO_METAL) y los asientos (desde ALTO_ASIENTO), con z = mamparo + profundidad libre
 {
@@ -195,7 +195,7 @@ for (const e of interiores) {
   const t15 = cfgI.materiales.estructura.t;
   const t12 = cfgI.materiales.medio.t;
   const L0 = disposicionTrasero(cfgI);
-  const tops = { 'Estante que cierra el compartimento eléctrico': L0.E.yEstante, 'Estante sobre el guardado del anafe': L0.K.yEstante, 'Estante sobre los bidones': L0.W.yEstante };
+  const tops = { 'Estante que cierra el compartimento eléctrico': L0.E.yEstante, 'Estante del anafe': L0.K.yEstante, 'Estante sobre los bidones': L0.W.yEstante };
   for (const [nombre, yAbajo] of Object.entries(tops)) {
     const e = tra.find((q) => q.nombre.startsWith(nombre));
     exigir(e && e.mat === 'medio' && e.sy === t12, `${nombre} debería ser de 12 mm`);
@@ -269,36 +269,84 @@ function freg_dist(e) {
   const f = data.equipos.find((q) => q.id === 'fregadero');
   return f.x - (e.x + e.sx);
 }
-// Guardado del anafe portátil (sin gas fijo): la puerta con la bisagra a la derecha empieza después del borde de la cama, el anafe
-// entra de canto con dos cartuchos parados al lado, y nada de la cama se cruza con el barrido de la puerta.
+// Nido del anafe portátil (sin gas fijo): el anafe va fijo y acostado sobre un estante, abierto al pasillo y bajo la tapa de secado (dos alas
+// que salen de la tapa y suben); debajo, un cajón de cubiertos con los dos cartuchos y una plancha fija.
 const dispo = disposicionTrasero(cfgI);
 const Kd = dispo.K;
-exigir(Kd.puerta.x0 >= data.layout.cama.x1 + 4 - 0.01, 'la puerta del guardado del anafe debería empezar después del borde de la cama (con 4 mm de aire)');
-exigir(Kd.puerta.x1 <= Kd.puerta.x0 + 260 && Kd.puerta.x1 - Kd.puerta.x0 >= data.equipos.find((e) => e.id === 'anafe').sx + 5, 'el hueco de la puerta debería dejar pasar el anafe de canto');
 {
   const ana = data.equipos.find((e) => e.id === 'anafe');
   const car = data.equipos.filter((e) => /^cartucho/.test(e.id));
-  exigir(car.length === 2, 'debería haber dos cartuchos: uno conectado y uno de repuesto');
-  // Todo el guardado queda dentro del hueco de la puerta, sobre la base y bajo el estante
-  for (const e of [ana, ...car]) {
-    exigir(e.x >= Kd.puerta.x0 && e.x + e.sx <= Kd.puerta.x1, `${e.id} debería quedar dentro del hueco de la puerta`);
-    exigir(e.y >= dispo.yPiso - 0.01 && e.y + e.sy <= Kd.yEstante - 5, `${e.id} debería quedar sobre la base y bajo el estante del guardado`);
-    exigir(e.z >= dispo.zIn - 0.01 && e.z + e.sz <= dispo.zFondo + 0.01, `${e.id} debería quedar entre el frente y el fondo`);
+  exigir(car.length === 2, 'debería haber dos cartuchos: uno para conectar y uno de repuesto');
+  // El anafe va acostado con las medidas de la configuración: ancho (y), grosor (x) y largo (z)
+  exigir(Math.abs(ana.sx - cfgI.equipos.anafe.y) < 0.01 && Math.abs(ana.sy - cfgI.equipos.anafe.x) < 0.01 && Math.abs(ana.sz - cfgI.equipos.anafe.z) < 0.01, 'el anafe va acostado con las medidas de la configuración (ancho, grosor y largo)');
+  exigir(ana.x >= dispo.hueco.K.x0 - 0.01 && ana.x + ana.sx <= dispo.hueco.K.x1 + 0.01, 'el anafe debería pasar entre los montantes del frente');
+  exigir(Math.abs(ana.y - Kd.yAnafe) < 0.01, 'el anafe debería apoyar sobre el estante');
+  exigir(ana.y + ana.sy <= dispo.yTapa - 40, 'el anafe debería dejar al menos 40 mm de aire bajo la tapa');
+  exigir(ana.z >= dispo.zF - 0.01 && ana.z + ana.sz <= dispo.zFondo + 0.01, 'el anafe debería quedar entre el plano del frente y el fondo');
+  // Contra el fondo inclinado: el fondo, medido a la altura de la cara de arriba del anafe, no lo toca
+  exigir(ana.z + ana.sz <= planoFondo(cfgI).zFrente(ana.y + ana.sy) + 0.01, 'el anafe no debería tocar el fondo inclinado a la altura de su cara de arriba');
+  // Los cartuchos viajan parados dentro del cajón de cubiertos y salen con él
+  const piso = tra.find((p) => p.nombre === 'Cajón de cubiertos - piso del cajón');
+  const latI = tra.filter((p) => p.nombre === 'Cajón de cubiertos - lateral');
+  const trasera = tra.find((p) => p.nombre === 'Cajón de cubiertos - trasera');
+  exigir(piso && latI.length === 2 && trasera, 'falta la caja del cajón de cubiertos');
+  for (const c of car) {
+    exigir(c.cajon === 'cajón de cubiertos', `${c.id} debería ir dentro del cajón de cubiertos`);
+    exigir(Math.abs(c.y - (piso.y + piso.sy)) < 0.01 && c.y + c.sy <= latI[0].y + latI[0].sy, `${c.id} debería apoyar en el piso del cajón y no pasar de sus laterales`);
+    exigir(c.x >= Math.min(...latI.map((l) => l.x + l.sx)) && c.x + c.sx <= Math.max(...latI.map((l) => l.x)) + 0.01, `${c.id} debería quedar entre los laterales del cajón`);
+    exigir(c.z >= piso.z && c.z + c.sz <= trasera.z + 0.01, `${c.id} debería quedar entre la delantera y la trasera del cajón`);
   }
-  exigir(car.every((c) => !solapan(c, ana)) && !solapan(car[0], car[1]), 'el anafe y los cartuchos no pueden pisarse');
-  exigir(Math.abs(ana.sx - cfgI.equipos.anafe.x) < 0.01 && Math.abs(ana.sy - cfgI.equipos.anafe.y) < 0.01 && Math.abs(ana.sz - cfgI.equipos.anafe.z) < 0.01, 'el anafe se guarda de canto con las medidas de la configuración');
+  exigir(!solapan(car[0], car[1]), 'los dos cartuchos no pueden pisarse');
   // Sin gas fijo: ni garrafa, ni regulador, ni llave de corte, ni detector de GLP, ni asiento redondo en la base
   exigir(!data.equipos.some((e) => /garrafa|regulador|valvulaGas|detectorGas/.test(e.id)), 'ya no debería haber equipos de gas fijo');
   exigir(!e3.mangueras.some((m) => m.tipo === 'gas'), 'ya no debería haber mangueras de gas');
   const baseK = tra.find((p) => p.nombre === 'Base (cocina y agua)');
   exigir(baseK && !(baseK.huecos || []).some((h) => h.tipo === 'asiento'), 'la base de la cocina ya no lleva el círculo del asiento');
   exigir(!tra.some((p) => /garrafa/i.test(p.nombre)), 'ninguna pieza del mueble debería nombrar la garrafa');
-  const puerta = tra.find((p) => /^Puerta del guardado del anafe/.test(p.nombre));
-  exigir(puerta && !puerta.abre && Math.abs(puerta.x - (Kd.puerta.x0 + 2)) < 0.01, 'falta la puerta del guardado del anafe o está mal ubicada');
-  exigir(puerta.y + puerta.sy <= Kd.yEstante, 'la puerta del guardado no puede pasar del estante');
   exigir(!tra.some((p) => /Cajón de la garrafa|cajón del gas/i.test(p.nombre)), 'ya no debería haber un cajón de la garrafa');
-  // Los dos cajones de cocina quedan igual que antes: 755 mm es donde terminaba el segundo, 80 mm bajo la tapa
-  exigir(Math.abs(Kd.cajones[1].y1 - (dispo.yTapa - 80)) < 0.01, 'el segundo cajón de cocina debería terminar 80 mm bajo la tapa');
+  // Ya no hay guardado ni puerta del anafe, ni los dos cajones de cocina
+  exigir(!tra.some((p) => /guardado|^Puerta del anafe|Cajón de cocina|cajón de cocina/i.test(p.nombre)), 'ya no debería haber guardado del anafe ni cajones de cocina');
+  // El frente del nido queda abierto: ninguna pieza cubre el hueco entre los montantes arriba del travesaño, en el plano del frente
+  const tapaNido = tra.filter((p) => p.z < dispo.zIn - 0.01 && p.z + p.sz > dispo.zF + 0.01 && p.x < dispo.hueco.K.x1 - 0.01 && p.x + p.sx > dispo.hueco.K.x0 + 0.01 && p.y + p.sy > Kd.yAnafe + 0.01 && p.y < dispo.yTapa - 0.01);
+  exigir(tapaNido.length === 0, `el frente del nido debería quedar abierto, y lo tapa ${tapaNido.map((p) => p.id)}`);
+  // Travesaño bajo el anafe, frente del cajón de cubiertos y plancha fija de abajo: cada uno en su altura, sin pisarse
+  const sill = tra.find((p) => p.nombre === 'Frente cocina - travesaño del anafe');
+  const frC = tra.find((p) => p.nombre === 'Frente cajón de cubiertos');
+  const plancha = tra.find((p) => /^Frente cocina - plancha fija/.test(p.nombre));
+  exigir(sill && frC && plancha, 'faltan el travesaño del anafe, el frente del cajón o la plancha fija');
+  exigir(Math.abs(sill.y + sill.sy - Kd.yAnafe) < 0.01 && frC.y + frC.sy <= sill.y && plancha.y + plancha.sy <= frC.y, 'el travesaño, el frente del cajón y la plancha fija deberían ir uno sobre otro sin pisarse');
+  exigir(Math.abs(plancha.y - dispo.yBase) < 0.01 && plancha.sy > 400, 'la plancha fija debería ir de la base hasta el cajón');
+  exigir(!frC.abre && !plancha.abre, 'ni el frente del cajón ni la plancha deberían abrir la ficha de un equipo');
+  // Tapa de secado: la tapa lleva una muesca abierta al frente y de ella salen dos alas a ras, con 2 mm de luz, que cuelgan del borde de afuera
+  const tapaT = tra.find((p) => p.nombre === 'Tapa (un solo tablero)');
+  const mu = tapaT.silueta && tapaT.silueta.muesca;
+  exigir(mu && Math.abs(mu.u0 - Kd.muesca.x0) < 0.01 && Math.abs(mu.u1 - Kd.muesca.x1) < 0.01, 'la tapa debería llevar la muesca de la cocina (entre los montantes)');
+  exigir(tapaT.silueta.cmds.length >= 9 && tapaT.silueta.cmds.some((c) => Math.abs(c.u - Kd.muesca.x0) < 0.01), 'el contorno de la tapa debería dar la vuelta a la muesca');
+  const alas = tra.filter((p) => p.bisagraTecho);
+  exigir(alas.length === 2 && alas.map((a) => a.bisagraTecho).sort().join() === 'x+,x-', 'debería haber dos alas, una con la bisagra a cada lado');
+  for (const a of alas) {
+    exigir(Math.abs(a.y - tapaT.y) < 0.01 && Math.abs(a.sy - tapaT.sy) < 0.01, `${a.id} debería quedar a ras de la tapa`);
+    exigir(a.x >= Kd.muesca.x0 + 1.9 && a.x + a.sx <= Kd.muesca.x1 - 1.9 && a.z >= tapaT.z - 0.01 && a.z + a.sz <= Kd.muesca.z1 - 1.9, `${a.id} debería entrar en la muesca con 2 mm de luz`);
+    exigir(a.huecos && a.huecos.length === 1 && a.huecos[0].tipo === 'agarradera', `${a.id} debería llevar su agarradera`);
+    exigir(!a.abre, `${a.id} no debería abrir la ficha de un equipo`);
+  }
+  exigir(alas[0].x + alas[0].sx <= alas[1].x - 1.9, 'las dos alas deberían dejar 2 mm entre sí');
+  const lis = tra.filter((p) => /^Listón de apoyo de la tapa de secado/.test(p.nombre));
+  exigir(lis.length === 2 && lis.every((l) => Math.abs(l.y + l.sy - dispo.yTapa) < 0.01), 'debería haber dos listones de apoyo pegados bajo la tapa');
+  for (const a of alas) exigir(lis.some((l) => a.x >= l.x - 0.01 && a.x < l.x + l.sx - 5 && a.x + a.sx > l.x + l.sx - 25 || a.x + a.sx <= l.x + l.sx + 0.01 && a.x + a.sx > l.x + 5 && a.x < l.x + 25), `${a.id} debería apoyar en uno de los listones`);
+  // Abiertas, las alas suben y no pasan del techo de la van (ni tocan la heladera ni el divisor del agua)
+  const abNido = planAbrir(data);
+  for (const a of alas) {
+    const m = abNido.porParte[a.id];
+    exigir(m && m.tipo === 'tapa' && Math.abs(Math.abs(m.giro) - (100 * Math.PI) / 180) < 1e-6, `${a.id} debería girar 100 grados sobre el borde de afuera`);
+    exigir(Math.abs(m.pivote[0] - (a.bisagraTecho === 'x-' ? a.x : a.x + a.sx)) < 0.01 && Math.abs(m.pivote[1] - (a.y + a.sy)) < 0.01, `${a.id} debería girar sobre el borde de afuera, por la cara de arriba`);
+    exigir(a.y + a.sy + a.sx * Math.sin(m.giro > 0 ? m.giro : -m.giro) < cfgI.van.alto - 150, `${a.id} abierta debería dejar 150 mm bajo el techo de la van`);
+    const puntaX = m.pivote[0] + (m.giro > 0 ? 1 : -1) * 0 + (a.bisagraTecho === 'x-' ? 1 : -1) * a.sx * Math.cos(Math.abs(m.giro));
+    const heladera = data.equipos.find((e) => e.id === 'nevera');
+    exigir(a.bisagraTecho === 'x+' || puntaX > heladera.x + heladera.sx + 10, `${a.id} abierta no debería tocar la heladera`);
+  }
+  // Los cartuchos salen con el cajón de cubiertos al abrir
+  for (const c of car) exigir(abNido.porEquipo[c.id] && abNido.porEquipo[c.id].tipo === 'cajon', `${c.id} debería salir con el cajón al abrir`);
 }
 // Compartimento eléctrico: se entra por una puerta en el costado izquierdo (la que se ve al abrir la puerta corrediza), no por debajo de la cama
 {
@@ -320,9 +368,8 @@ exigir(Kd.puerta.x1 <= Kd.puerta.x0 + 260 && Kd.puerta.x1 - Kd.puerta.x0 >= data
   const LE = disposicionTrasero(cfgI);
   exigir(planchas[0] && Math.abs(planchas[0].y - LE.yBase) < 0.01 && Math.abs(planchas[0].y + planchas[0].sy - LE.yTapa) < 0.01, 'la plancha del frente eléctrico debería ir de la base a la tapa');
 }
-exigir(tra.some((p) => /^Puerta del guardado del anafe/.test(p.nombre)), 'falta la puerta del guardado del anafe');
-// Las puertas del anafe y de los bidones y la tapa de los bidones se eligen como madera (TRA-xx), no abren la ficha de un equipo
-exigir(tra.filter((p) => /^(Puerta del guardado del anafe|Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre)).length === 3 && !tra.some((p) => /^(Puerta del guardado del anafe|Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre) && p.abre), 'las puertas del anafe y de los bidones y la tapa deberían ser maderas comunes (sin abrir la ficha de un equipo)');
+// La puerta de los bidones y la tapa de los bidones se eligen como madera (TRA-xx), no abren la ficha de un equipo
+exigir(tra.filter((p) => /^(Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre)).length === 2 && !tra.some((p) => /^(Puerta de los bidones|Tapa abatible de los bidones)/.test(p.nombre) && p.abre), 'la puerta de los bidones y la tapa deberían ser maderas comunes (sin abrir la ficha de un equipo)');
 // El cajón de bidones llega hasta el piso, queda bajo la cama y los frentes altos sobre ella
 const frBid = tra.find((p) => p.nombre === 'Puerta de los bidones (bisagra a la derecha)');
 exigir(frBid && frBid.y < 30, 'la puerta de los bidones debería llegar al piso');
@@ -336,9 +383,9 @@ for (const id of ['panelSwitches', 'enchufe1', 'enchufe2']) {
   const e = eqE(id);
   exigir(e.y >= cfgI.cama.plataforma && e.x + e.sx <= xDiv1, `${id} debería estar en el tablero, sobre la cama y en la sección eléctrica`);
 }
-// La cama termina contra el frente de la L, y el cajón de cocina de la L queda sobre la cama
+// La cama termina contra el frente de la L, y el cajón de cubiertos queda sobre la cama
 exigir(Math.abs(data.layout.cama.zCab - (vn.largo - cfgI.trasero.profundidadL)) < 0.5, 'la cama debería terminar contra el frente de la L del mueble trasero');
-exigir(tra.find((p) => p.nombre === 'Frente cajón de cocina 1').y > cfgI.cama.plataforma, 'los cajones de cocina de la L deberían quedar sobre la cama');
+exigir(tra.find((p) => p.nombre === 'Frente cajón de cubiertos').y > cfgI.cama.plataforma, 'el cajón de cubiertos debería quedar sobre la cama');
 // Cuatro tiras LED con el mismo inicio y fin (dos centrales junto a la claraboya, dos laterales cerca de las paredes) y extractor sin conexión
 const tiras = ['ledA', 'ledB', 'ledC', 'ledD'].map((id) => e3.equipos.find((e) => e.id === id));
 exigir(tiras.every(Boolean), 'faltan las cuatro tiras LED');
@@ -374,7 +421,7 @@ exigir(ele.caminos.some((c) => /lámpara/.test(c.nombre)) && ele.caminos.some((c
 // Botones push: uno por frente, sobre la cara del frente, sin pisar otras piezas
 const cuentaB = {};
 for (const b of data.botones) cuentaB[b.grupo] = (cuentaB[b.grupo] || 0) + 1;
-exigir(cuentaB['Mueble trasero'] === 7 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
+exigir(cuentaB['Mueble trasero'] === 5 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
 const botonesDeco = data.decos.filter((d) => d.forma === 'boton');
 exigir(botonesDeco.length === data.botones.length, 'cada botón debería dibujarse en el 3D');
 for (const b of data.botones) {
@@ -431,8 +478,8 @@ exigir(e3.cables.some((c) => c.hasta === 'bomba') && CARGAS_INICIALES.some((c) =
 // ---- Modo pieza: contorno, descripción de cortes, cámara y cotas ----
 const conContorno = data.partes.filter((p) => contorno(p));
 // Con el fondo inclinado se suman 3: el costado derecho y los dos divisores, que llevan el borde de atrás inclinado
-const contornosEsperados = cfgI.trasero.fondoInclinado ? 17 : 14;
-exigir(conContorno.length === contornosEsperados, `deberían tener contorno propio ${contornosEsperados} piezas (2 placas, 2 juegos de varillas, el frente del pie con su puerta, 2 costados fijos, 2 portales, 2 puertas de los módulos, el costado izquierdo con su puerta y la tapa con su escalón${cfgI.trasero.fondoInclinado ? ', más el costado derecho y los 2 divisores inclinados' : ''}), hay ${conContorno.length}`);
+const contornosEsperados = cfgI.trasero.fondoInclinado ? 19 : 16;
+exigir(conContorno.length === contornosEsperados, `deberían tener contorno propio ${contornosEsperados} piezas (2 placas, 2 juegos de varillas, el frente del pie con su puerta, 2 costados fijos, 2 portales, 2 puertas de los módulos, el costado izquierdo con su puerta, la tapa con su muesca y las 2 alas de la tapa de secado${cfgI.trasero.fondoInclinado ? ', más el costado derecho y los 2 divisores inclinados' : ''}), hay ${conContorno.length}`);
 const cab = data.partes.find((p) => /^Placa de la cabecera/.test(p.nombre));
 const pie = data.partes.find((p) => /^Placa del pie/.test(p.nombre));
 exigir(contorno(cab).esquinas === 4 && contorno(cab).peine && !contorno(cab).recorte, 'la placa de la cabecera debería ser un peine de 4 esquinas redondeadas, sin recorte');
@@ -637,7 +684,7 @@ function L_E() {
   const apoyos = tra.filter((p) => /^Apoyo bajo la base/.test(p.nombre));
   exigir(apoyos.length === 6 && apoyos.every((p) => p.y === 0 && Math.abs(p.sy - L.yBase) < 0.5), 'deberían ser 6 apoyos que llenan el hueco entre el piso y la base');
   const delanteras = tra.filter((p) => / - delantera$/.test(p.nombre));
-  exigir(delanteras.length === 3, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
+  exigir(delanteras.length === 2, `cada cajón del mueble trasero debería tener su delantera, hay ${delanteras.length}`);
   for (const d of delanteras) {
     const nom = d.nombre.replace(/ - delantera$/, '');
     const lat = tra.find((p) => p.nombre === `${nom} - lateral`);
@@ -672,8 +719,8 @@ function L_E() {
 {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
-    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-20': 'frente', 'TRA-60': 'frente', 'TRA-34': 'interior', 'TRA-35': 'interior', 'TRA-52': 'liston', 'TRA-14': 'horizontal',
-    'TRA-56': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
+    'TRA-01': 'lateral', 'TRA-17': 'frente', 'TRA-20': 'frente', 'TRA-50': 'frente', 'TRA-29': 'interior', 'TRA-30': 'interior', 'TRA-43': 'liston', 'TRA-14': 'horizontal',
+    'TRA-47': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-25': 'frente',
     'DER-02': 'lateral', 'DER-01': 'interior', 'DER-34': 'interior', 'DER-38': 'horizontal', 'DER-40': 'frente',
   };
   for (const [id, r] of Object.entries(esperado)) exigir(rol(id) === r, `${id} debería ser ${r} y es ${rol(id)}`);
@@ -700,8 +747,8 @@ function L_E() {
   const ab = planAbrir(data);
   const cajones = new Set(Object.values(ab.porParte).filter((m) => m.tipo === 'cajon'));
   const puertas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'puerta');
-  exigir(cajones.size === 5, `deberían abrirse 5 cajones y se abren ${cajones.size}`);
-  exigir(puertas.length === 5, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
+  exigir(cajones.size === 4, `deberían abrirse 5 cajones y se abren ${cajones.size}`);
+  exigir(puertas.length === 4, `deberían abrirse 5 puertas y se abren ${puertas.length}`);
   // Con las puertas abiertas (giran 100 grados sobre su bisagra) ninguna hoja puede cruzarse con la hoja de otra puerta
   {
     const hoja = (q, m) => {
@@ -736,7 +783,8 @@ function L_E() {
       }
     }
   }
-  const tapas = Object.entries(ab.porParte).filter(([, m]) => m.tipo === 'tapa' || m.tipo === 'tapaX');
+  const idsAlas = new Set(data.partes.filter((q) => q.bisagraTecho).map((q) => q.id)); // las alas de la tapa de secado suben, no bajan: van aparte
+  const tapas = Object.entries(ab.porParte).filter(([id, m]) => (m.tipo === 'tapa' || m.tipo === 'tapaX') && !idsAlas.has(id));
   exigir(tapas.length === 4 && tapas.every(([, m]) => Math.abs(Math.abs(m.giro) - Math.PI / 2) < 1e-6), 'las tres puertas de la cama y la tapa de los bidones deberían bajar 90 grados sobre su borde de abajo');
   exigir(tapas.filter(([, m]) => m.tipo === 'tapa').length === 3 && tapas.filter(([, m]) => m.tipo === 'tapaX').length === 1, 'dos puertas de la cama y la tapa de los bidones bajan hacia un costado (eje en z) y la del frente del pie hacia la puerta trasera (eje en x)');
   // Las puertas de los costados giran sobre su borde de abajo, por la cara de afuera: la esquina de abajo no baja y no roza el zócalo
@@ -745,15 +793,16 @@ function L_E() {
   const tapaPie = ab.porParte['CAM-14'];
   exigir(tapaPie && tapaPie.tipo === 'tapaX' && Math.abs(tapaPie.pivote[0] - 45) < 0.01, 'la puerta del frente del pie debería girar sobre su borde de abajo (a 45 mm del piso)');
   // Todos los cajones llevan su frente y su caja: el frente y los laterales de cada cajón son el mismo cajón
-  exigir(llaveCajon('Frente cajón de cocina 1') === llaveCajon('Cajón de cocina 1 - lateral'), 'el frente de un cajón y su caja deberían ser el mismo cajón');
+  exigir(llaveCajon('Frente cajón de cubiertos') === llaveCajon('Cajón de cubiertos - lateral'), 'el frente de un cajón y su caja deberían ser el mismo cajón');
   for (const m of cajones) exigir(Math.abs(m.v[0]) + Math.abs(m.v[2]) > 0 && m.v[1] === 0, 'un cajón debería deslizar en horizontal');
-  // Las bisagras están del lado contrario al botón. La puerta del guardado del anafe gira sobre su borde derecho (hueco 724 a 965)
-  const guardadoP = ab.porParte['TRA-20'];
-  exigir(guardadoP && Math.abs(guardadoP.pivote[0] - 963) < 1.5, 'la puerta del guardado del anafe debería girar sobre su borde derecho');
+  // Las bisagras están del lado contrario al botón. La puerta de los bidones gira sobre su borde derecho (hueco 995..1545 del agua)
+  const bidonesP = ab.porParte['TRA-25'];
+  const pBid = data.partes.find((q) => q.id === 'TRA-25');
+  exigir(pBid && /^Puerta de los bidones/.test(pBid.nombre) && bidonesP && Math.abs(bidonesP.pivote[0] - (pBid.x + pBid.sx)) < 1.5, 'la puerta de los bidones debería girar sobre su borde derecho');
   // La puerta lateral gira sobre el borde del lado del mamparo y se abre hacia el pasillo de la van
-  const lateralP = ab.porParte['TRA-60'];
-  const lat = data.partes.find((q) => q.id === 'TRA-60');
-  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-60 debería ser la puerta lateral del compartimento eléctrico');
+  const lateralP = ab.porParte['TRA-50'];
+  const lat = data.partes.find((q) => q.id === 'TRA-50');
+  exigir(lat && /^Puerta lateral/.test(lat.nombre), 'TRA-50 debería ser la puerta lateral del compartimento eléctrico');
   exigir(lateralP && Math.abs(lateralP.pivote[1] - (lat.z + lat.sz)) < 3, 'la puerta lateral debería girar sobre su borde del lado del mamparo');
 }
 
@@ -769,7 +818,7 @@ function L_E() {
     const canto = porId.get(j.canto);
     exigir(cara && canto && cara !== canto, `la unión ${j.id} une piezas que no existen`);
     // Las piezas que se mueven o cuelgan de bisagras no se atornillan entre sí
-    exigir(!cara.salidaDe && !canto.salidaDe && !!cara.ext === !!canto.ext && !cara.bisagraAbajo && !canto.bisagraAbajo, `la unión ${j.id} (${j.cara} con ${j.canto}) no debería existir: una de las dos se mueve o cuelga de bisagras`);
+    exigir(!cara.salidaDe && !canto.salidaDe && !!cara.ext === !!canto.ext && !cara.bisagraAbajo && !canto.bisagraAbajo && !cara.bisagraTecho && !canto.bisagraTecho, `la unión ${j.id} (${j.cara} con ${j.canto}) no debería existir: una de las dos se mueve o cuelga de bisagras`);
     exigir(cara.grupo === canto.grupo, `la unión ${j.id} no debería cruzar de un mueble a otro`);
     // El tornillo entra por la cara externa de la pieza que se atraviesa y su punta queda dentro del canto
     const e = j.eje;
@@ -901,7 +950,7 @@ function L_E() {
   const pasa = e3v.decos.find((d) => d.clave === 'pasacables');
   exigir(pasa && pasa.z >= plano.zFrente(pasa.y + pasa.sy / 2) - 8 && pasa.z + pasa.sz >= plano.zAtras(pasa.y + pasa.sy / 2) - 2, 'el pasacables debería quedar en el espesor del fondo inclinado');
   // El resto del mueble no cambia: mismas piezas de los frentes, tapas y cajones
-  for (const re of [/^Tapa /, /^Frente /, /^Zócalo/, /^Cajón /]) {
+  for (const re of [/^Tapa (?!de secado)/, /^Frente /, /^Zócalo/, /^Cajón /]) {
     const a = tv.filter((p) => re.test(p.nombre)).map((p) => [p.nombre, p.x, p.y, p.z, p.sx, p.sy, p.sz].join());
     const b = base0.partes.filter((p) => p.grupo === 'Mueble trasero' && re.test(p.nombre)).map((p) => [p.nombre, p.x, p.y, p.z, p.sx, p.sy, p.sz].join());
     exigir(a.join('|') === b.join('|'), `con el fondo inclinado no deberían cambiar ${re}`);

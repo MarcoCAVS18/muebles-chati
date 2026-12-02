@@ -493,11 +493,12 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ojo: [
       'La altura es desde el piso de la van, no desde la base del mueble (la base queda a 35 mm del piso con su apoyo): afuera, medila desde abajo del apoyo de la base.',
       'Con 12 mm la cara de arriba de cada estante queda donde estaría con 15 y la de abajo sube 3 mm. Aguantan unos 20 kg repartidos (cuenta rápida: flecha de 1 mm); si en alguno vas a guardar algo más pesado, hacelo de 15 mm.',
+      'El estante del anafe carga el anafe (unos 3 kg) y la olla que apoyes encima: está bien de 12 mm, pero ese poné los 4 soportes y probalo con la olla llena antes de confiar.',
     ],
   });
 
   const marcoE = por(/^Frente eléctrico - montante|^Frente fijo del eléctrico/);
-  const marcoK = por(/^Frente cocina( \(guardado\))? - /);
+  const marcoK = por(/^Frente cocina - /);
   const marcoW = por(/^Frente agua - /);
   pasos.push({
     id: 'tra-6',
@@ -505,6 +506,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     intro: `Los frentes son planos y las puertas van a ras, metidas en el hueco con 2 mm de luz. El marco (montantes y travesaños de ${t} mm) cierra la cara de adelante del mueble.`,
     hacer: [
       'Armá cada marco sobre el banco: travesaño entre montantes, cola y dos tornillos 4x25 por unión, pretaladrando el canto del travesaño.',
+      `Frente de la cocina: dos montantes que suben hasta la tapa, una plancha fija abajo (de la base al cajón de cubiertos, ${r0(L.K.yPlancha - L.yBase)} mm de alto) y un travesaño de 25 mm sobre el cajón. Arriba del travesaño no va nada: el nido del anafe queda abierto al pasillo y el anafe se ve por debajo de la tapa de secado.`,
       'Llevalo al módulo, que está sobre el banco: cola en los cantos de la base y de los divisores, y 4x25 desde adentro del costado o del divisor hacia el montante.',
       'Medí cada hueco con una regla antes de cortar o colocar una puerta: tiene que dar el ancho de la puerta más 4 mm.',
       `La plancha del frente eléctrico (${por(/^Frente fijo del eléctrico/)[0]?.id || 'TRA'}) es una sola pieza de montante a montante, de la base a la tapa: no lleva puertas ni cajones. Se saca para llegar al compresor: sujetala con tornillos a tacos de 15x15 pegados detrás de los montantes. Los huecos del panel, de los enchufes y de las dos rejillas se marcan con las piezas en la mano (medidas en la tabla de calados).`,
@@ -529,7 +531,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     piezas: cajones.flatMap((c) => filas(c.piezas, cortes)),
     tablas: [tablaCajones(cajones)],
     ojo: [
-      'Los cajones de cocina miden 340 mm de fondo: respetá la medida de la tabla.',
+      'El cajón de cubiertos mide 340 mm de fondo: respetá la medida de la tabla. Adentro viajan los dos cartuchos de gas, parados contra la trasera.',
     ],
   });
 
@@ -565,22 +567,17 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ],
   });
 
-  const puertaG = por(/^Puerta del guardado del anafe/)[0];
   const tapa = por(/^Tapa \(un solo tablero\)/)[0];
-  const luzAnafe = inc ? null : Math.round(L.K.guardado.fondo - cfg.equipos.anafe.z);
   const puertaL = por(/^Puerta lateral/)[0];
   const puertaB = por(/^Puerta de los bidones/)[0];
   pasos.push({
     id: 'tra-8',
     titulo: 'Puertas, frentes y botones push',
-    intro: 'Hay tres puertas con bisagras de cazoleta: la del guardado del anafe (bisagra a la derecha), la de los bidones (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores.',
+    intro: 'Hay dos puertas con bisagras de cazoleta: la de los bidones (bisagra a la derecha) y la lateral del compartimento eléctrico, en el costado izquierdo. Los cajones y la tapa abatible de los bidones abren con botones push redondos: no hay tiradores. El nido del anafe no lleva puerta.',
     hacer: [
       'Cazoletas: broca Forstner de 35 mm, 12 mm de profundidad (con tope), con el centro a 22,5 mm del canto de la bisagra. Probá antes en un recorte.',
-      puertaG
-        ? `Puerta del guardado del anafe (${puertaG.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaG.sy)} mm. Ponelas a 60 mm de cada punta. El hueco de la puerta empieza después del borde de la cama, así que al abrirse no pasa por debajo de ella.`
-        : 'Puerta del guardado del anafe: dos bisagras sobre el canto de la derecha.',
       puertaB
-        ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde izquierdo. Las bisagras de esta puerta y las del anafe quedan en lados opuestos del divisor: así las dos hojas abren sin tocarse.`
+        ? `Puerta de los bidones (${puertaB.id}): dos bisagras sobre el canto de la derecha, que mide ${r0(puertaB.sy)} mm. Ponelas a 60 mm de cada punta. El botón queda cerca del borde izquierdo.`
         : 'Puerta de los bidones: dos bisagras sobre el canto de la derecha.',
       puertaL
         ? `Puerta lateral (${puertaL.id}): dos bisagras sobre el canto del lado del mamparo, que mide ${r0(puertaL.sy)} mm; el botón queda del lado de la puerta trasera. Se ve al abrir la puerta corrediza izquierda de la van.`
@@ -589,11 +586,10 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Dos rejillas de 100 mm en la puerta lateral para el inversor y el DC-DC, y dos en la plancha del frente, a la altura de la heladera (una arriba y una abajo).',
       'Para llevar el módulo a la van desenganchá las puertas de las bisagras (las de cazoleta se sacan con un clic) y se vuelven a colgar adentro.',
     ],
-    piezas: [...filas(por(/^Puerta del guardado del anafe/), cortes), ...filas(por(/^Puerta de los bidones/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo del eléctrico/), cortes)],
+    piezas: [...filas(por(/^Puerta de los bidones/), cortes), ...filas(por(/^Puerta lateral/), cortes), ...filas(por(/^Frente fijo del eléctrico/), cortes)],
     tablas: [tablaBotones(data, G)],
     ojo: [
       'Los montantes de 15 mm son muy angostos para la placa de la bisagra. Comprá la bisagra recién cuando tengas el contrachapado en la mano y probá una: puede hacer falta una placa con distanciador o un listón detrás del montante.',
-      `El anafe entra de canto con muy poca luz en el fondo del guardado${luzAnafe === null ? '' : ` (unos ${luzAnafe} mm con la medida estimada)`}: medí el anafe real antes de cortar el estante y la puerta.`,
     ],
   });
 
@@ -624,18 +620,31 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
 
   pasos.push({
     id: 'tra-10',
-    titulo: 'Tapa, tabla de respaldo y calados de los aparatos',
+    titulo: 'Tapa, tapa de secado, tabla de respaldo y calados de los aparatos',
     intro: tapa
       ? `La tapa es un solo tablero de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm que va de pared a pared y se atornilla desde arriba a los costados, divisores y marcos de los dos módulos, ya unidos adentro de la van. Por eso se pone al final y los une por arriba. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.`
       : 'La tapa se atornilla desde arriba a los costados, divisores y marcos. Los calados del fregadero y la heladera se hacen con el aparato real en la mano.',
     hacer: [
-      tapa && tapa.silueta
+      tapa && tapa.silueta && tapa.silueta.tipo === 'escalonL'
         ? `Forma: un rectángulo de ${r0(tapa.sx)} x ${r0(tapa.sz)} mm al que se le saca un escalón en el lado del frente: ${r0(tapa.silueta.escalon)} mm de fondo por ${r0(tapa.sx - tapa.silueta.uEscalon)} mm de largo, de la derecha hasta ${r0(tapa.silueta.uEscalon)} mm de la pared izquierda. La parte de ${r0(tapa.sz)} mm cubre el compartimento eléctrico (la L) y el resto llega a ${r0(tapa.sz - tapa.silueta.escalon)} mm. Cortala con sierra circular guiada y redondeá la esquina interior del escalón con la caladora.`
         : 'La tapa es un rectángulo del ancho del mueble.',
+      (() => {
+        const m = tapa && tapa.silueta && tapa.silueta.muesca;
+        const alasT = por(/^Tapa de secado, ala/);
+        if (!m || !alasT.length) return 'La tapa de secado no está activa en este diseño.';
+        return `Muesca de la cocina: sobre la sección de la cocina la tapa lleva una muesca abierta al frente de ${r0(m.u1 - m.u0)} mm de ancho (entre los montantes) y ${r0(m.fondo)} mm de fondo, que empieza a ${r0(m.u0)} mm del borde izquierdo (el contorno completo está en la ficha de la tapa). Con la tapa acostada en el taller, marcala, calá un agujero de 12 mm en cada esquina de atrás y cortá con la caladora. La pieza que sale se corta al medio y se achica 2 mm por lado: son las dos alas (${alasT.map((a) => a.id).join(' y ')}), de ${r0(alasT[0].sx)} x ${r0(alasT[0].sz)} mm.`;
+      })(),
+      (() => {
+        const lis = por(/^Listón de apoyo de la tapa de secado/);
+        if (!lis.length) return '';
+        return `Listones de apoyo (${lis.map((l) => l.id).join(' y ')}): dos tiras de ${r0(lis[0].sx)} x ${r0(lis[0].sz)} mm y ${r0(lis[0].sy)} mm de espesor, una a cada lado de la muesca. Pegalas y atornillalas desde arriba a la cara de abajo de la tapa, con la tapa dada vuelta: la mitad queda bajo la tapa y la otra mitad sobresale hacia la muesca, y ahí apoya el borde de afuera de cada ala. Empiezan a 15 mm del borde del frente, detrás de los montantes.`;
+      })(),
+      'Bisagras de las alas: una bisagra continua de 450 mm por ala, sobre la cara de arriba y en el borde de afuera (el ala izquierda en su borde izquierdo y la derecha en el derecho). Abiertas pasan de 90°: usá una bisagra de piano que abra 180° y, si querés que no sobresalga, fresá 1 mm el alojamiento. Un compás o brazo limitador por ala las traba a unos 100° (inclinadas un poco hacia afuera, para que las ollas no las rocen).',
+      'Agarradera de cada ala: un calado de 100 x 24 mm cerca del borde del medio y pegado al frente (medidas en la ficha de cada ala). Es donde se mete el dedo para levantarla.',
       'Antes de poner la tapa, pasá lo que va por abajo: mangueras, cables y la batería. Probá antes que el tablero entra: se mete de canto por la puerta trasera, a lo largo de la van, y se gira adentro.',
       'Apoyá la tapa, marcá con cinta de enmascarar el contorno del aparato y dejá 3 a 5 mm de luz. Las medidas de la tabla son del modelo, no del catálogo.',
       'Calá con la caladora (primero un agujero de 10 mm en una esquina), lijá y sellá el canto. Sellá bien el del fregadero: ahí cae agua.',
-      `Sobre el compartimento eléctrico (a la izquierda) va la heladera con su calado: la tapa y el panel táctil asoman ${r0(cfg.equipos.nevera.sobresale ?? 0)} mm sobre la tapa (medida estimada: verificala con la heladera real, con la tapa abierta y el panel a la vista); en el centro, sobre la cocina, no hay calado: el anafe se apoya suelto encima; a la derecha va el fregadero.`,
+      `Sobre el compartimento eléctrico (a la izquierda) va la heladera con su calado: la tapa y el panel táctil asoman ${r0(cfg.equipos.nevera.sobresale ?? 0)} mm sobre la tapa (medida estimada: verificala con la heladera real, con la tapa abierta y el panel a la vista); en el centro, sobre la cocina, la tapa tiene la muesca de la tapa de secado y el anafe queda abajo, fijo en el nido; a la derecha va el fregadero.`,
       'Atornillá desde arriba cada 150 mm, a 15 mm del borde, con avellanado y masilla, y también al divisor 1 y al divisor 2.',
       (() => {
         const tb_ = por(/^Tabla de respaldo/)[0];
@@ -644,7 +653,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
           : 'La tabla de respaldo no está activa en este diseño.';
       })(),
     ],
-    piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
+    piezas: [...filas(por(/^Tapa \(un solo tablero\)/), cortes), ...filas(por(/^Tapa de secado, ala/), cortes), ...filas(por(/^Listón de apoyo de la tapa de secado/), cortes), ...filas(por(/^Tabla de respaldo/), cortes)],
     tablas: [
       {
         titulo: 'Calados (esperá al aparato real)',
@@ -654,7 +663,8 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
     ],
     ojo: [
       'El fregadero todavía no está elegido, y la medida de los enchufes y del panel es estimada. No cortes nada de esta tabla hasta tener el aparato.',
-      'Cuidado con el fuego: la madera se quema y el vinilo (PVC) se derrite y larga humo tóxico. Cociná con el anafe a más de 150 mm de la tabla, o pegá detrás de las hornallas una chapa de acero inoxidable o azulejos de verdad en vez de vinilo.',
+      'Cuidado con el fuego: la madera se quema y el vinilo (PVC) se derrite y larga humo tóxico. El anafe queda a 3 mm del fondo de madera del nido y, con las alas abiertas, a unos 130 mm de ellas: forrá el fondo del nido, el estante y la cara de adentro de las alas con chapa de acero inoxidable o aluminio (con 5 mm de aire detrás) o con placa de fibrocemento, y no uses vinilo ahí. Pegá detrás de las hornallas, sobre la tabla de respaldo, una chapa de acero inoxidable o azulejos de verdad.',
+      'Las alas son mesada para secar los platos: por las luces de 2 mm baja un poco de agua hacia el anafe. Sellá los cantos de las alas con barniz y, si molesta, pegá un burlete fino en el canto del medio. Cociná siempre con las dos alas abiertas y trabadas.',
       `Con la tabla puesta, la tapa mide ${tapa ? r0(tapa.sx) : '1560'} x ${tapa ? r0(tapa.sz) : '500'} mm de planta y ${r0(tapa ? tapa.sy + (por(/^Tabla de respaldo/)[0]?.sy || 0) : 15)} mm de alto: antes de armar, probá que pasa por la puerta trasera y que se puede girar adentro. Si no, se fija la tabla ya en la van, con listones pegados y atornillados a la tapa por delante.`,
     ],
   });
@@ -667,7 +677,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Eléctrica: la hace o la revisa el técnico. Los cables ya van en la pestaña Eléctrica, con calibres, fusibles y largos. La batería se conecta al final.',
       'Agua: bidón de agua limpia atrás, bomba a la derecha del mueble, manguera de grado alimenticio con abrazaderas hasta la canilla. El bidón de aguas grises va adelante. Las mangueras llevan un conector rápido del lado del bidón, así se sueltan para sacarlo por la tapa abatible.',
       'Fregadero: sifón con la salida hacia el bidón de aguas grises. Probalo con agua antes de tapar.',
-      'Cocina: no hay gas fijo. El anafe a cartucho se guarda de canto detrás de su puerta, con los dos cartuchos parados a su lado, y se usa suelto sobre la tapa, en la sección de la cocina. Probá que entra y sale por la puerta antes de cerrar el mueble.',
+      'Cocina: no hay gas fijo. El anafe a cartucho va fijo en el nido, acostado sobre su estante y sujeto con una cinta con hebilla (o ganchos). Los dos cartuchos viajan parados en el cajón de cubiertos y uno se conecta al anafe para cocinar. Probá que el anafe entra y sale por el frente del nido y que con las alas abiertas la olla no las toca.',
       'Detector de monóxido y extintor: el detector junto a la cocina, el extintor cerca de la puerta, lejos de la hornalla.',
     ],
     piezas: [],
@@ -703,7 +713,7 @@ function trasero(data, plan, cfg, e3, cortes, indice) {
       'Altura real del listón del piso y posición de los 4 listones (decide el largo de los tornillos al piso).',
       'Si el ancho de 1560 mm vale para toda la van o solo para este mueble.',
       'Fregadero elegido (para calar la tapa).',
-      'Anafe a cartucho elegido y medido de canto (largo, ancho y grueso reales) antes de cortar el estante y la puerta de su guardado.',
+      `Anafe a cartucho elegido y medido acostado (ancho, grosor y largo reales) antes de cortar el estante: tiene que pasar por los ${r0(L.hueco.K.x1 - L.hueco.K.x0)} mm entre los montantes y entrar en ${r0(L.K.fondoNido)} mm de fondo a la altura de su cara de arriba.`,
       'Heladera comprada (para calar la tapa y hacer las rejillas).',
       'Bisagras y botones push comprados y probados contra el contrachapado.',
     ],

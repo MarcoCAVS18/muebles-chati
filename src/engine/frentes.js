@@ -1,10 +1,10 @@
 // Frentes planos con puertas a ras, como en la foto: marco de montantes y travesaños
 // alrededor de cada hueco y la puerta metida en el hueco con 2 mm de luz.
-// Un hueco puede llevar color (para distinguir la heladera o el guardado del anafe) y abre (id del equipo que
+// Un hueco puede llevar color (para distinguir las puertas) y abre (id del equipo que
 // se muestra al tocar la puerta en el 3D).
 
 // Frente en un plano perpendicular a z (frente del mueble trasero)
-export function frenteZ(ctx, { grupo, zf, xa, xb, ya, yb, hx0, hx1, huecos, marco, tope }) {
+export function frenteZ(ctx, { grupo, zf, xa, xb, ya, yb, hx0, hx1, huecos, marco, tope, sinTope = false }) {
   const t = ctx.t;
   const luz = 2;
   const par = (nombre, x0, x1, y0, y1) => {
@@ -31,7 +31,8 @@ export function frenteZ(ctx, { grupo, zf, xa, xb, ya, yb, hx0, hx1, huecos, marc
     });
     y = h.y1;
   }
-  par(tope || `${marco} - travesaño`, hx0, hx1, y, yb);
+  // sinTope: el frente queda abierto arriba del último hueco (el nido del anafe): solo los montantes llegan hasta yb
+  if (!sinTope) par(tope || `${marco} - travesaño`, hx0, hx1, y, yb);
 }
 
 // Frente en un plano perpendicular a x (frentes del mueble derecho)

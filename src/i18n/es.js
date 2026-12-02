@@ -462,7 +462,7 @@ export default {
         z: 'Bidón 20 L: grosor (a lo largo del mueble)',
         canilla: 'Bidón 20 L: lo que sobresale la canilla',
       },
-      anafe: { x: 'Anafe: alto (su grosor de canto)', y: 'Anafe: ancho (su alto de canto)', z: 'Anafe: largo' },
+      anafe: { x: 'Anafe: alto (su grosor)', y: 'Anafe: ancho', z: 'Anafe: largo' },
     },
     led: {
       wPorM: 'Tira LED: W por metro',

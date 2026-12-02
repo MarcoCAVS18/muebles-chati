@@ -3,7 +3,7 @@
 Proyecto React + three.js para diseñar los 3 muebles de la Citroën Jumpy y su sistema eléctrico,
 con la distribución de la foto de referencia: mueble trasero cruzado de pared a pared detrás de los asientos
 (de izquierda a derecha: eléctrico al piso con la batería, inversor, DC-DC y fusibles, y sobre la cama el
-panel y los enchufes con dos cajones de cocina arriba; cocina con dos cajones y, al piso, el guardado del anafe portátil a cartucho, al centro; y agua con
+panel y los enchufes arriba; cocina con el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado y un cajón de cubiertos debajo, al centro; y agua con
 fregadero y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
 esquinas redondeadas y ranuras en peine, varillas sobre correderas, costados fijos con una puerta que baja y portales en U que salen con la extensión), y mueble
 derecho con cajones, alacena y mesa plegable.
@@ -68,8 +68,8 @@ Abrir la dirección que muestra Vite (normalmente http://localhost:5173).
 - Botones push: cada puerta y cada cajón de los tres muebles lleva un botón negro redondo en el 3D, para ver dónde va.
 - Lo que tenemos y lo que falta: el botón de la tilde en la barra del 3D pinta la madera de dos colores (verde, ya la tenemos; ámbar, falta) y cuenta las piezas de cada una. La lista inicial está en `src/data/stock.js` (toda la cama, CAM-01 a 32; falta solo la madera de 5 mm sobre el pasarruedas, CAM-33) y se cambia con la casilla «Ya la tenemos» de la tarjeta de cada pieza (doble clic en la madera); se guarda en la nube. Las varillas móviles cuentan como que están si la placa de la que salen está.
   Las varillas de la cama conservan un tirador embutido porque el canto de 15 mm es muy fino para el botón.
-- Cocina sin gas fijo: anafe portátil de 2 hornallas a cartucho, guardado de canto al piso de la cocina detrás de una puerta, con dos
-  cartuchos parados al lado (uno conectado y uno de repuesto). Se usa suelto sobre la tapa, en la sección de la cocina, sin calado.
+- Cocina sin gas fijo: anafe portátil de 2 hornallas a cartucho, fijo y acostado en un nido abierto al pasillo, un poco por debajo de la tapa
+  del mueble (ver más abajo), con los dos cartuchos (uno para conectar y uno de repuesto) parados en el cajón de cubiertos de abajo.
 - Al hacer clic en cualquier equipo, cable o manguera (en el 3D o en la pestaña Eléctrica) se abre un panel con qué
   es, dónde va, cómo se conecta y un video de YouTube recomendado.
 - Modo pieza: doble clic en una madera (en el 3D, en la lista de despiece o en el plano de cortes) y las demás se desvanecen:
@@ -162,15 +162,15 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   1560 x 500 mm, sin escalón: la sección eléctrica tiene la misma profundidad que las otras), que une los dos módulos por arriba. La base queda 20 mm sobre el
   piso y apoya en 6 tiras de canto (adelante, al medio y atrás de cada base). Los fondos, los pisos, los laterales, las traseras
   y las delanteras de los cajones son de la placa de 12 mm (`materiales.medio`, sale de los retazos), igual que los tres estantes sueltos
-  (el que cierra el eléctrico, el del guardado y el de los bidones, con la cara de arriba a la altura de siempre); solo el estante de la
+  (el que cierra el eléctrico, el del anafe y el de los bidones, con la cara de arriba a la altura de siempre); solo el estante de la
   heladera, que carga peso, queda de 15 mm. Cada cajón lleva una delantera de 12 mm a la que se atornilla el frente, que cierra a ras del marco.
 - Bidones del mueble trasero: ya no van en cajón (cargado se manejaba mal). Apoyan sobre un piso deslizante de 12 mm con laminado liso
-  (TRA-43), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-44 y 45). Salen de
-  costado por una tapa abatible (TRA-42, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
-  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Por delante queda una puerta común (TRA-30, bisagra a la
-  derecha, para que no choque con la del anafe, que también la tiene a la derecha pero del otro lado del divisor) para llegar a las mangueras. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
+  (TRA-34), girados (el largo a lo ancho del mueble) y uno detrás del otro, con un tope de 12 mm del lado del divisor (TRA-35 y 36). Salen de
+  costado por una tapa abatible (TRA-33, bisagra continua abajo, abierta queda horizontal) que sale de un calado del costado derecho
+  (TRA-02) y da a la puerta corrediza de la van: solo se abre con esa puerta abierta. Por delante queda una puerta común (TRA-25, bisagra a la
+  derecha) para llegar a las mangueras. El grosor del bidón es 190 mm (medido por Marco); con eso los dos suman 380 mm y entran en la
   abertura de la puerta de la van (z 1925 a 2320), con unos 8 mm de sobra: hay que medir esa abertura al nivel del piso. Si el bidón de
-  atrás no pasa, el modelo avisa. Un guardado viejo pasa solo a la numeración nueva (`idMigrado`, `IDS_VERSION`).
+  atrás no pasa, el modelo avisa. Un guardado viejo pasa solo a la numeración nueva (`idMigrado`, `IDS_VERSION`; la 5 es la del nido del anafe).
   Los marcos se unen cara contra cara de 15 mm, por eso llevan tornillos 4x25 y no 4x40.
 - Heladera del mueble trasero: Alpicool K25 de 25 L (585 x 335 x 350 mm), a la izquierda sobre el eléctrico y a la vista en el 3D (azul).
   Apoya en un estante fijo (pegado y atornillado al costado y al divisor 1, no en soportes) y su tapa con el panel táctil asoma 20 mm sobre
@@ -179,7 +179,7 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Frente de la sección eléctrica: una sola plancha de montante a montante y de la base a la tapa (TRA-17, 590 x 815 x 15 mm), sin puertas ni
   cajones. Reemplaza a los dos frentes fijos, al tablero y al travesaño de arriba, que eran piezas aparte. Lleva los huecos del panel, de los
   enchufes y de las dos rejillas (se marcan con las piezas en la mano) y se saca con tornillos para llegar al compresor.
-- Tabla de respaldo (TRA-61, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
+- Tabla de respaldo (TRA-55, 910 x 200 x 15 mm): de pie sobre la tapa, desde la cara derecha del divisor 1 hasta el borde derecho (cocina y
   agua, no detrás de la heladera), con la cara de atrás a 10 mm de los asientos (`trasero.respaldoAlto` y `trasero.respaldoAire`; con alto 0
   no hay tabla). Separa la mesada de los asientos, lleva el vinilo de mosaico en la cara de adelante y tapa el fuego del anafe. Va pegada y
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
@@ -187,12 +187,21 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   trasero, así que no corrió ningún id.
 - Mueble derecho: se apoya sobre el pasarruedas derecho. Bajo 43 cm solo queda libre la franja del frente (cerrada con un
   frente ciego) y los dos cajones se acomodan arriba, a partir de los 45 cm.
-- El frente de la cocina y del agua está en z = 1910, 70 mm detrás del frente de la L (z = 1840), donde termina la cama. El anafe
-  se guarda de canto en un compartimento al piso, detrás de una puerta con la bisagra a la derecha que arranca después del borde de
-  la cama (x 724 a 965), así que al abrirse nunca pasa por debajo de ella. `npm run check` verifica que el anafe y los dos cartuchos
-  entren en el guardado y que la puerta quede fuera de la cama. Con el fondo de 12 mm el guardado queda de 473 mm de fondo: el anafe
-  (470 x 295 x 80 mm como máximo) entra con 3 mm de luz, y un Primus Kinjia de unos 475 mm no entra. Medir el real antes de cortar el
-  estante y la puerta.
+- El frente de la cocina y del agua está en z = 1910, 70 mm detrás del frente de la L (z = 1840), donde termina la cama.
+- Nido del anafe (sección de la cocina): el anafe va fijo (con una cinta con hebilla) y acostado sobre un estante (TRA-12, cara de arriba a
+  680 mm del piso de la van), con su cara de arriba a 760 mm y 75 mm de aire bajo la tapa. El frente del nido queda abierto al pasillo, sin
+  puerta ni tapa: arriba del travesaño de 25 mm (TRA-22) se ve el anafe por debajo de la tapa. Con el fondo inclinado, a 760 mm de altura hay
+  473 mm de fondo: el anafe (470 x 295 x 80 mm como máximo) entra con 3 mm de luz, y un Primus Kinjia de unos 475 mm no entra. Medir el real
+  antes de cortar el estante. Entre los montantes hay 300 mm: el anafe mide 295.
+  La tapa de secado son dos alas (TRA-51 y 52, de 147 x 470 mm) que salen de una muesca de la tapa (TRA-14), abierta al frente, entre los
+  montantes. Cada una cuelga de una bisagra continua en el borde de afuera, sobre la cara de arriba, y apoya en un listón pegado bajo la
+  tapa (TRA-53 y 54). Cerradas son mesada para secar los platos; abiertas (100°, con un compás) suben unos 145 mm sobre la tapa y dejan
+  cocinar (no pasan del techo de la van, 1265 mm: una sola tapa con bisagra atrás, de unos 450 mm, abierta a 90° llegaría a 1301). No llevan botón: se levantan con el
+  dedo por una agarradera. Debajo del nido, un cajón de cubiertos (TRA-21, 29 a 32 y 48; por ahí viajan los cartuchos) y una plancha fija
+  (TRA-20, de la base al cajón). `npm run check` verifica que el anafe entre entre los montantes, sobre el estante y contra el fondo, que
+  el frente del nido quede abierto y que las alas entren en la muesca con 2 mm de luz y abiertas no toquen la heladera ni el techo.
+  Cuidado con el calor: el anafe queda a 3 mm del fondo de madera; hay que forrar el fondo, el estante y la cara de adentro de las alas
+  con chapa de acero inoxidable o aluminio.
   La sección de agua tapa parte de la puerta lateral derecha (z 1340 a 2320).
 - Medidas estimadas de la cocina: anafe portátil de hasta 470 x 295 x 80 mm, cartucho CV 300 de 90 mm de diámetro y 105 de alto, heladera Alpicool K25 585 x 335 x 350 mm,
   fregadero 340 de ancho x 400 de fondo, bidones de 20 L de 416 x 190 x 408 mm (el grosor está medido).

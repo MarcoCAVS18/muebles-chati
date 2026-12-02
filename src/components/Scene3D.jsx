@@ -690,7 +690,10 @@ function Escena(props) {
         (equiposT || data.equipos)
           .filter((e) => visibles[e.grupo])
           .map((e) => {
-            const q = desplazar(e, e.grupo);
+            const q0 = desplazar(e, e.grupo);
+            // Lo que va guardado en un cajón sale con él al abrir
+            const mvE = abrir.porEquipo[e.id];
+            const q = mvE ? { ...q0, x: q0.x + mvE.v[0] * abierto, z: q0.z + mvE.v[2] * abierto } : q0;
             return (
               <Caja
                 key={e.id}

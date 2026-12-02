@@ -27,7 +27,7 @@ const fin = (p, e) => p[e] + tam(p, e);
 const fmt = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',');
 
 // Qué papel tiene cada pieza en las uniones
-const esBisagra = (p) => !!p.bisagraAbajo || /^(Puerta|Alacena - puerta|Tapa de la mesa plegable)/i.test(p.nombre);
+const esBisagra = (p) => !!p.bisagraAbajo || !!p.bisagraTecho || /^(Puerta|Alacena - puerta|Tapa de la mesa plegable)/i.test(p.nombre);
 const esVista = (p) => /^(Frente|Puerta|Tapa|Costado)/i.test(p.nombre);
 const esDesmontable = (p) => /^Placa (de la|del)/i.test(p.nombre);
 const esApoyoArco = (p) => /^Madera sobre el pasarruedas/i.test(p.nombre);

@@ -20,9 +20,9 @@ export default {
       nota: 'Electrical section, on top, resting on its fixed shelf; its lid and touch panel stick out through a cut-out in the top panel (Tapa), on the left',
       estado: 'To buy: Alpicool K25, 25 L (about 2,000 kr)',
     },
-    anafe: { nombre: 'Portable 2-burner cartridge hob', nota: 'Stored on its edge behind the kitchen door. Taken out and used loose on the top panel, with the cartridge connected', estado: 'To buy: confirm dimensions' },
-    cartucho: { nombre: 'Gas cartridge CV 300 (connected)', nota: 'Standing in the storage space, next to the hob', estado: 'To buy' },
-    cartucho2: { nombre: 'Gas cartridge CV 300 (spare)', nota: 'Standing in the storage space, next to the hob', estado: 'To buy' },
+    anafe: { nombre: 'Portable 2-burner cartridge hob', nota: 'Fixed in the kitchen nook, lying flat on its shelf and visible under the drying lid. To cook, open the two wings of the lid', estado: 'To buy: confirm dimensions' },
+    cartucho: { nombre: 'Gas cartridge CV 300 (to connect)', nota: 'Standing in the cutlery drawer, against the back', estado: 'To buy' },
+    cartucho2: { nombre: 'Gas cartridge CV 300 (spare)', nota: 'Standing in the cutlery drawer, against the back', estado: 'To buy' },
     bateria: { nombre: '150 Ah lithium battery', nota: 'Electrical section (left), on the floor, against the back and under the bed plane' },
     fusibles: {
       nombre: 'Fuse box',
@@ -524,20 +524,20 @@ export default {
       busqueda: 'install grey water tank campervan',
     },
     anafe: {
-      descripcion: 'Portable 2-burner hob that runs on gas cartridges. It is not fixed: it is used loose on the kitchen top panel and stored on its edge behind the unit door.',
-      ubicacion: 'Stored in the kitchen section, on the floor, behind the door hinged on the right, next to the two cartridges. Above it are two kitchen drawers.',
+      descripcion: 'Portable 2-burner hob that runs on gas cartridges. It is fixed in the kitchen nook, lying flat on its shelf and visible under the drying lid; to cook, the two wings of the lid are opened.',
+      ubicacion: 'Kitchen section, in a nook open to the aisle a little below the top of the unit (top face of the hob at 760 mm from the van floor). Below it is the cutlery drawer, where the two cartridges are carried.',
       consejos: [
-        'The storage space is 473 mm deep: the hob has to be up to 470 mm long. The 3D uses 470 x 295 x 79 mm as the size to choose; a 475 mm hob (like the Primus Kinjia, according to an unconfirmed figure) does not fit. Measure the real one before cutting the shelf and the door.',
-        'Before storing it, it has to be off, cold and with the cartridge disconnected.',
-        'To cook, take it out through the door and put it flat on the top panel, with a heat-resistant base underneath.',
-        'Always cook with the skylight open.',
+        'The nook is 473 mm deep at the height of the top face of the hob and 300 mm between the uprights: the hob has to be up to 470 mm long and 295 mm wide. The 3D uses 470 x 295 x 80 mm as the size to choose; a 475 mm hob (like the Primus Kinjia, according to an unconfirmed figure) does not fit. Measure the real one before cutting the shelf.',
+        'It is held to the shelf with a buckle strap (or hooks): undo it to take the hob out for cleaning. Before taking it out it has to be off, cold and with the cartridge disconnected.',
+        'Always cook with both wings of the lid open and locked, and with the skylight open.',
+        'It sits 3 mm from the wooden back: line the back of the nook, the shelf and the inner face of the wings with stainless steel or aluminium sheet, with an air gap behind.',
         'Keep the area around the hob clear: no curtains or fabric nearby.',
       ],
       busqueda: 'portable 2 burner cartridge stove campervan',
     },
     cartucho: {
-      descripcion: 'Gas cartridge for the portable hob. There are two in the kitchen storage space: one connected to the hob when cooking and one spare.',
-      ubicacion: 'Kitchen storage space, on the floor behind the door, standing next to the hob.',
+      descripcion: 'Gas cartridge for the portable hob. There are two in the kitchen cutlery drawer: one to connect to the hob when cooking and one spare.',
+      ubicacion: 'Kitchen cutlery drawer, standing against the back of the drawer, below the hob nook.',
       consejos: [
         'The 3D uses a CV 300 type: about 90 mm in diameter and 105 high. Buy the type the chosen hob asks for.',
         'Always store them standing and disconnected, away from heat and sun.',
@@ -547,8 +547,8 @@ export default {
       busqueda: 'gas cartridge portable stove campervan safety',
     },
     cartucho2: {
-      descripcion: 'Gas cartridge for the portable hob. There are two in the kitchen storage space: one connected to the hob when cooking and one spare.',
-      ubicacion: 'Kitchen storage space, on the floor behind the door, standing next to the hob.',
+      descripcion: 'Gas cartridge for the portable hob. There are two in the kitchen cutlery drawer: one to connect to the hob when cooking and one spare.',
+      ubicacion: 'Kitchen cutlery drawer, standing against the back of the drawer, below the hob nook.',
       consejos: [
         'The 3D uses a CV 300 type: about 90 mm in diameter and 105 high. Buy the type the chosen hob asks for.',
         'Always store them standing and disconnected, away from heat and sun.',

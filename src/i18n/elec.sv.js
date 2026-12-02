@@ -20,9 +20,9 @@ export default {
       nota: 'Elavsnittet, högst upp, vilar på sin fasta hylla; locket och pekpanelen sticker upp genom ett urtag i toppskivan (Tapa), till vänster',
       estado: 'Ska köpas: Alpicool K25 på 25 L (ungefär 2 000 kr)',
     },
-    anafe: { nombre: 'Bärbar gasolhäll med 2 brännare (patron)', nota: 'Förvaras på högkant bakom köksdörren. Tas ut och används löst på toppskivan, med patronen ansluten', estado: 'Ska köpas: bekräfta måtten' },
-    cartucho: { nombre: 'Gasolpatron CV 300 (ansluten)', nota: 'Stående i förvaringsutrymmet, bredvid hällen', estado: 'Ska köpas' },
-    cartucho2: { nombre: 'Gasolpatron CV 300 (reserv)', nota: 'Stående i förvaringsutrymmet, bredvid hällen', estado: 'Ska köpas' },
+    anafe: { nombre: 'Bärbar gasolhäll med 2 brännare (patron)', nota: 'Fast i köksnischen, liggande på sin hylla och synlig under torkluckan. För att laga mat öppnas luckans två vingar', estado: 'Ska köpas: bekräfta måtten' },
+    cartucho: { nombre: 'Gasolpatron CV 300 (att ansluta)', nota: 'Stående i bestickslådan, mot baksidan', estado: 'Ska köpas' },
+    cartucho2: { nombre: 'Gasolpatron CV 300 (reserv)', nota: 'Stående i bestickslådan, mot baksidan', estado: 'Ska köpas' },
     bateria: { nombre: 'Litiumbatteri 150 Ah', nota: 'Elavsnittet (vänster), på golvet, mot ryggen och under sängplanet' },
     fusibles: {
       nombre: 'Säkringsbox',
@@ -524,20 +524,20 @@ export default {
       busqueda: 'installera gråvattentank husbil',
     },
     anafe: {
-      descripcion: 'Bärbar gasolhäll med 2 brännare som går på gasolpatroner. Den är inte fast: den används löst på kökets toppskiva och förvaras på högkant bakom möbelns dörr.',
-      ubicacion: 'Förvaras i köksavsnittet, på golvet, bakom dörren med gångjärn till höger, bredvid de två patronerna. Ovanför finns två kökslådor.',
+      descripcion: 'Bärbar gasolhäll med 2 brännare som går på gasolpatroner. Den sitter fast i köksnischen, liggande på sin hylla och synlig under torkluckan; för att laga mat öppnas luckans två vingar.',
+      ubicacion: 'Köksavsnittet, i en nisch öppen mot gången en bit under möbelns topp (hällens ovansida 760 mm från bilens golv). Under den finns bestickslådan, där de två patronerna förvaras.',
       consejos: [
-        'Förvaringsutrymmet är 473 mm djupt: hällen får vara högst 470 mm lång. 3D använder 470 x 295 x 79 mm som mått att välja; en häll på 475 mm (som Primus Kinjia, enligt ett obekräftat mått) får inte plats. Mät den riktiga innan du sågar hyllan och dörren.',
-        'Innan den förvaras ska den vara avstängd, kall och med patronen frånkopplad.',
-        'För att laga mat tar du ut den genom dörren och ställer den platt på toppskivan, med ett värmetåligt underlag under.',
-        'Laga alltid mat med takluckan öppen.',
+        'Nischen är 473 mm djup i höjd med hällens ovansida och 300 mm mellan stolparna: hällen får vara högst 470 mm lång och 295 mm bred. 3D använder 470 x 295 x 80 mm som mått att välja; en häll på 475 mm (som Primus Kinjia, enligt ett obekräftat mått) får inte plats. Mät den riktiga innan du sågar hyllan.',
+        'Den hålls fast på hyllan med ett spännband (eller hakar): lossa det för att ta ut hällen och rengöra. Innan den tas ut ska den vara avstängd, kall och med patronen frånkopplad.',
+        'Laga alltid mat med luckans båda vingar öppna och låsta, och med takluckan öppen.',
+        'Den sitter 3 mm från träbaksidan: klä nischens baksida, hyllan och vingarnas insida med rostfri plåt eller aluminium, med luftspalt bakom.',
         'Håll utrymmet runt hällen fritt: inga gardiner eller tyger i närheten.',
       ],
       busqueda: 'bärbar gasolhäll 2 brännare patron husbil',
     },
     cartucho: {
-      descripcion: 'Gasolpatron för den bärbara hällen. Det finns två i köksförvaringen: en ansluten till hällen när man lagar mat och en reserv.',
-      ubicacion: 'Köksförvaringen, på golvet bakom dörren, stående bredvid hällen.',
+      descripcion: 'Gasolpatron för den bärbara hällen. Det finns två i köksets bestickslåda: en att ansluta till hällen när man lagar mat och en reserv.',
+      ubicacion: 'Köksets bestickslåda, stående mot lådans baksida, under häll-nischen.',
       consejos: [
         '3D använder en av typ CV 300: cirka 90 mm i diameter och 105 hög. Köp den typ som den valda hällen kräver.',
         'Förvara dem alltid stående och frånkopplade, långt från värme och sol.',
@@ -547,8 +547,8 @@ export default {
       busqueda: 'gasolpatron bärbar häll husbil säkerhet',
     },
     cartucho2: {
-      descripcion: 'Gasolpatron för den bärbara hällen. Det finns två i köksförvaringen: en ansluten till hällen när man lagar mat och en reserv.',
-      ubicacion: 'Köksförvaringen, på golvet bakom dörren, stående bredvid hällen.',
+      descripcion: 'Gasolpatron för den bärbara hällen. Det finns två i köksets bestickslåda: en att ansluta till hällen när man lagar mat och en reserv.',
+      ubicacion: 'Köksets bestickslåda, stående mot lådans baksida, under häll-nischen.',
       consejos: [
         '3D använder en av typ CV 300: cirka 90 mm i diameter och 105 hög. Köp den typ som den valda hällen kräver.',
         'Förvara dem alltid stående och frånkopplade, långt från värme och sol.',
