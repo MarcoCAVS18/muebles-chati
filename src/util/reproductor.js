@@ -19,7 +19,8 @@ export function crearReproductor() {
     t = Math.min(est.rango[1], Math.max(est.rango[0], s));
     emitir({ indice: eventoEn(seq, t), fin: false, ...extra });
   };
-  const piezas = () => est.seq.eventos.filter((e) => e.tipo === 'pieza');
+  // Los saltos: cada madera en el armado de los muebles, y cada acción que empieza algo nuevo en el cableado
+  const piezas = () => est.seq.eventos.filter((e) => e.tipo === 'pieza' || e.salto);
 
   return {
     get t() {

@@ -21,6 +21,7 @@ import { Despiece, Placas, Herrajes, Electrica, Compras } from './components/Pan
 import { Armado } from './components/Armado.jsx';
 import { armarTutorial } from './engine/tutorial.js';
 import { armarSecuencia } from './engine/secuencia.js';
+import { armarCableado, GRUPO_CABLEADO } from './engine/cableado.js';
 import { crearReproductor, useReproductor } from './util/reproductor.js';
 import BarraArmado from './components/BarraArmado.jsx';
 import { useEsMovil, TACTIL } from './util/pantalla.js';
@@ -261,16 +262,24 @@ export default function App() {
   const elec3dT = useMemo(() => traducirElec3d(elec3d, tx, cfg), [elec3d, tx, cfg]);
   const resElecT = useMemo(() => traducirResultado(resElec, tx, elec3dT), [resElec, tx, elec3dT]);
   const equiposT = useMemo(() => data.equipos.map((e) => equipoT(tx, e)), [data, tx]);
-  const tutorial = useMemo(() => armarTutorial(data, plan, cfg, elec3d), [data, plan, cfg, elec3d]);
-  // Armado animado: la secuencia de cada mueble sale de los pasos del tutorial y de las uniones
-  const secuencias = useMemo(() => Object.fromEntries(tutorial.muebles.map((mu) => [mu.grupo, armarSecuencia(data, mu)])), [data, tutorial]);
+  // Instalación eléctrica paso a paso (con cada acción de las manos): sale del recorrido 3D y de las secciones calculadas
+  const cableado = useMemo(() => armarCableado(cfg, elec3d, resElec), [cfg, elec3d, resElec]);
+  const tutorialMuebles = useMemo(() => armarTutorial(data, plan, cfg, elec3d), [data, plan, cfg, elec3d]);
+  const tutorial = useMemo(() => ({ ...tutorialMuebles, muebles: [...tutorialMuebles.muebles, cableado.mueble] }), [tutorialMuebles, cableado]);
+  // Armado animado: la secuencia de cada mueble sale de los pasos del tutorial y de las uniones; la del cableado, de cableado.js
+  const secuencias = useMemo(
+    () => ({ ...Object.fromEntries(tutorialMuebles.muebles.map((mu) => [mu.grupo, armarSecuencia(data, mu)])), [GRUPO_CABLEADO]: cableado.seq }),
+    [data, tutorialMuebles, cableado]
+  );
   const reproductor = useMemo(() => crearReproductor(), []);
+  // Para probar el armado desde la consola en desarrollo
+  if (import.meta.env && import.meta.env.DEV && typeof window !== 'undefined') window.__chata = { reproductor, secuencias };
   const armado = useReproductor(reproductor);
   useEffect(() => {
     // Si cambia una medida mientras se reproduce, la secuencia vieja ya no sirve
     reproductor.cerrar();
   }, [secuencias, reproductor]);
-  const compras = useMemo(() => listaDeCompras(data, plan, cfg, resElec, elec3d), [data, plan, cfg, resElec, elec3d]);
+  const compras = useMemo(() => listaDeCompras(data, plan, cfg, resElec, elec3d, cableado.mueble.lista.herrajes), [data, plan, cfg, resElec, elec3d, cableado]);
   const elementos = useMemo(
     () => [...elec3dT.equipos, ...equiposT].map((e) => ({ id: e.id, nombre: e.nombre, nota: e.nota })),
     [elec3dT, equiposT]

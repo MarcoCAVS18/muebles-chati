@@ -21,13 +21,15 @@ export default function BarraArmado({ rep, data }) {
   if (!est.activo || !seq) return null;
 
   const ev = seq.eventos[est.indice];
+  const cable = seq.tipo === 'cableado';
   const nombre = (id) => (partes.get(id) ? partes.get(id).nombre.replace(/\s*\(.*$/, '') : '');
-  const piezasHechas = seq.eventos.slice(0, est.indice + 1).filter((e) => e.tipo === 'pieza').length;
+  const piezasHechas = seq.eventos.slice(0, est.indice + 1).filter((e) => (cable ? e.salto : e.tipo === 'pieza')).length;
   const paso = seq.pasos.find((p) => p.paso === ev.paso);
   const numeroPaso = paso ? paso.paso + 1 : 0;
 
   let texto = '';
-  if (ev.tipo === 'pieza') {
+  if (cable) texto = ev.texto || '';
+  else if (ev.tipo === 'pieza') {
     const base = { id: ev.id, nombre: nombre(ev.id) };
     if (ev.modo === 'flota') texto = t('armadoAnim.flota', base);
     else if (ev.con.length) texto = t('armadoAnim.llega', { ...base, con: ev.con.map((c) => `${c} ${nombre(c)}`).slice(0, 2).join(', ') });
@@ -49,12 +51,13 @@ export default function BarraArmado({ rep, data }) {
     <div className="arm-barra" role="region" aria-label={t('armadoAnim.region')}>
       <div className="arm-texto">
         <span className="arm-chip">{t('armadoAnim.paso', { n: numeroPaso, total: seq.totalPasos })}</span>
-        <span className="arm-chip claro">{t('armadoAnim.pieza', { n: piezasHechas, total: seq.piezas })}</span>
+        <span className="arm-chip claro">{t(cable ? 'armadoAnim.accion' : 'armadoAnim.pieza', { n: piezasHechas, total: seq.piezas })}</span>
         {aMedida && !est.fin && <span className="arm-chip medida">{t('armadoAnim.aMedida')}</span>}
         <p>
-          {est.fin ? t(est.pasoId ? 'armadoAnim.finPaso' : 'armadoAnim.finMueble') : texto.charAt(0).toUpperCase() + texto.slice(1)}
+          {est.fin ? t(est.pasoId ? 'armadoAnim.finPaso' : cable ? 'armadoAnim.finCableado' : 'armadoAnim.finMueble') : texto.charAt(0).toUpperCase() + texto.slice(1)}
           {aMedida && !est.fin ? ` ${t(`armadoAnim.aMedidaTexto.${aMedida.momento}`)}` : ''}
         </p>
+        {cable && !est.fin && ev.detalle && <p className="arm-detalle">{ev.detalle}</p>}
       </div>
 
       <input
@@ -75,13 +78,13 @@ export default function BarraArmado({ rep, data }) {
               <Icono n="pasoIzq" />
             </button>
           )}
-          <button className="arm-boton" onClick={() => rep.anteriorPieza()} aria-label={t('armadoAnim.piezaAnterior')} title={t('armadoAnim.piezaAnterior')}>
+          <button className="arm-boton" onClick={() => rep.anteriorPieza()} aria-label={t(cable ? 'armadoAnim.accionAnterior' : 'armadoAnim.piezaAnterior')} title={t(cable ? 'armadoAnim.accionAnterior' : 'armadoAnim.piezaAnterior')}>
             <Icono n="saltoIzq" />
           </button>
           <button className="arm-boton principal" onClick={() => rep.alternar()} aria-label={est.playing ? t('armadoAnim.pausa') : t('armadoAnim.jugar')}>
             <Icono n={est.playing ? 'pausa' : est.fin ? 'repetir' : 'play'} />
           </button>
-          <button className="arm-boton" onClick={() => rep.siguientePieza()} aria-label={t('armadoAnim.piezaSiguiente')} title={t('armadoAnim.piezaSiguiente')}>
+          <button className="arm-boton" onClick={() => rep.siguientePieza()} aria-label={t(cable ? 'armadoAnim.accionSiguiente' : 'armadoAnim.piezaSiguiente')} title={t(cable ? 'armadoAnim.accionSiguiente' : 'armadoAnim.piezaSiguiente')}>
             <Icono n="saltoDer" />
           </button>
           {!est.pasoId && (

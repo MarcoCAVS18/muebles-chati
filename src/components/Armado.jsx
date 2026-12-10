@@ -177,7 +177,7 @@ function Tabla({ tabla }) {
 }
 
 /* ---------- Un paso abierto ---------- */
-function PasoAbierto({ paso, numero, total, tareas, alternarTarea, hecho, hacerYSeguir, anterior, hayAnterior, alMapa, deshacer, seleccion, setSeleccion, enfocar, ver3D, esMovil, tieneAnim, animarPaso }) {
+function PasoAbierto({ paso, numero, total, tareas, alternarTarea, hecho, hacerYSeguir, anterior, hayAnterior, alMapa, deshacer, seleccion, setSeleccion, enfocar, ver3D, esMovil, tieneAnim, animarPaso, esCable }) {
   const { t } = useTranslation();
   const tildadas = paso.hacer.filter((_, i) => tareas.has(`${paso.id}:${i}`)).length;
   return (
@@ -204,8 +204,8 @@ function PasoAbierto({ paso, numero, total, tareas, alternarTarea, hecho, hacerY
         <button className="a-animar" onClick={animarPaso}>
           <Icono n="play" />
           <span>
-            <b>{t('armadoAnim.boton')}</b>
-            <small>{t('armadoAnim.botonAyuda')}</small>
+            <b>{t(esCable ? 'armadoAnim.botonCable' : 'armadoAnim.boton')}</b>
+            <small>{t(esCable ? 'armadoAnim.botonCableAyuda' : 'armadoAnim.botonAyuda')}</small>
           </span>
         </button>
       )}
@@ -281,7 +281,7 @@ function PasoAbierto({ paso, numero, total, tareas, alternarTarea, hecho, hacerY
           </button>
         )}
         <button className="a-principal" onClick={hacerYSeguir}>
-          {hecho ? t('armado.siguiente') : numero === total ? t('armado.terminar') : t('armado.hechoSiguiente')}
+          {hecho ? t('armado.siguiente') : numero === total ? (esCable ? t('armadoAnim.finCableado') : t('armado.terminar')) : t('armado.hechoSiguiente')}
           <Icono n="der" />
         </button>
       </footer>
@@ -290,10 +290,10 @@ function PasoAbierto({ paso, numero, total, tareas, alternarTarea, hecho, hacerY
 }
 
 /* ---------- Antes de empezar: herramientas tildables, reglas, seguridad y orden ---------- */
-function Taller({ generales, herramientas, alternarHerramienta }) {
+function Taller({ generales, herramientas, alternarHerramienta, prefijo = 'h' }) {
   const { t } = useTranslation();
   const [vista, setVista] = useState('herramientas');
-  const tildadas = generales.herramientas.filter((_, i) => herramientas.has(`h${i}`)).length;
+  const tildadas = generales.herramientas.filter((_, i) => herramientas.has(`${prefijo}${i}`)).length;
   const vistas = [
     ['herramientas', t('armado.herramientas', { hechas: tildadas, total: generales.herramientas.length })],
     ['reglas', t('armado.reglas')],
@@ -317,13 +317,13 @@ function Taller({ generales, herramientas, alternarHerramienta }) {
       {vista === 'herramientas' && (
         <ul className="a-lista-tilde">
           {generales.herramientas.map((x, i) => {
-            const ok = herramientas.has(`h${i}`);
+            const ok = herramientas.has(`${prefijo}${i}`);
             return (
               <li key={i} className={ok ? 'ok' : ''}>
-                <button className="a-check" role="checkbox" aria-checked={ok} aria-label={t('armado.yaLaTengo')} onClick={() => alternarHerramienta(`h${i}`)}>
+                <button className="a-check" role="checkbox" aria-checked={ok} aria-label={t('armado.yaLaTengo')} onClick={() => alternarHerramienta(`${prefijo}${i}`)}>
                   <Icono n="check" />
                 </button>
-                <span onClick={() => alternarHerramienta(`h${i}`)}>{x}</span>
+                <span onClick={() => alternarHerramienta(`${prefijo}${i}`)}>{x}</span>
               </li>
             );
           })}
@@ -442,7 +442,7 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
                 setAbierto('');
               }}
             >
-              {t(`armado.muebleCorto.${x.grupo}`, { defaultValue: x.titulo.replace('Mueble ', '').replace(/^./, (c) => c.toUpperCase()) })}
+              {x.corto ? t('armado.cableado') : t(`armado.muebleCorto.${x.grupo}`, { defaultValue: x.titulo.replace('Mueble ', '').replace(/^./, (c) => c.toUpperCase()) })}
               <small>
                 {n}/{x.pasos.length}
               </small>
@@ -471,6 +471,7 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
           esMovil={esMovil}
           tieneAnim={!!(secuencias && secuencias[m.grupo] && secuencias[m.grupo].pasos.some((q) => q.id === paso.id))}
           animarPaso={() => animar(m.grupo, paso.id)}
+          esCable={!!m.corto}
         />
       ) : (
         <>
@@ -484,11 +485,11 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
                   <dd>{pasos.length}</dd>
                 </div>
                 <div>
-                  <dt>{t('armado.maderas')}</dt>
+                  <dt>{t(m.etiquetas ? 'armado.cables' : 'armado.maderas')}</dt>
                   <dd>{m.cantidadPiezas}</dd>
                 </div>
                 <div>
-                  <dt>{t('armado.herrajes')}</dt>
+                  <dt>{t(m.etiquetas ? 'armado.conexiones' : 'armado.herrajes')}</dt>
                   <dd>{m.cantidadHerrajes}</dd>
                 </div>
               </dl>
@@ -505,8 +506,8 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
               <button className="a-animar a-animar-mueble" onClick={() => animar(m.grupo)}>
                 <Icono n="play" />
                 <span>
-                  <b>{t('armadoAnim.botonMueble')}</b>
-                  <small>{t('armadoAnim.botonMuebleAyuda')}</small>
+                  <b>{t(m.corto ? 'armadoAnim.botonCableado' : 'armadoAnim.botonMueble')}</b>
+                  <small>{t(m.corto ? 'armadoAnim.botonCableadoAyuda' : 'armadoAnim.botonMuebleAyuda')}</small>
                 </span>
               </button>
             )}
@@ -521,7 +522,7 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
             </ul>
           </section>
 
-          <Taller generales={g} herramientas={herramientas} alternarHerramienta={alternarHerramienta} />
+          <Taller generales={m.generales || g} herramientas={herramientas} alternarHerramienta={alternarHerramienta} prefijo={m.generales ? 'e' : 'h'} />
 
           {m.esperar.length > 0 && (
             <details className="a-det a-falta">
@@ -571,7 +572,7 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
               <span className="a-cuenta">{m.lista.herrajes.length + m.lista.fijaciones.length}</span>
               <Icono n="abajo" />
             </summary>
-            <h4>{t('armado.herrajesTitulo')}</h4>
+            <h4>{t(m.corto ? 'armado.materialesCable' : 'armado.herrajesTitulo')}</h4>
             <ul className="a-cantidades">
               {m.lista.herrajes.map((h, k) => (
                 <li key={k}>
@@ -583,16 +584,20 @@ export function Armado({ tutorial, seleccion, setSeleccion, enfocar, setPasoVivo
                 </li>
               ))}
             </ul>
-            <h4>{t('armado.tornillosTitulo')}</h4>
-            <p className="nota">{t('armado.cantidadesJustas')}</p>
-            <ul className="a-cantidades">
-              {m.lista.fijaciones.map((h, k) => (
-                <li key={k}>
-                  <b>{h.cantidad}</b>
-                  <span>{h.nombre}</span>
-                </li>
-              ))}
-            </ul>
+            {m.lista.fijaciones.length > 0 && (
+              <>
+                <h4>{t('armado.tornillosTitulo')}</h4>
+                <p className="nota">{t('armado.cantidadesJustas')}</p>
+                <ul className="a-cantidades">
+                  {m.lista.fijaciones.map((h, k) => (
+                    <li key={k}>
+                      <b>{h.cantidad}</b>
+                      <span>{h.nombre}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </details>
         </>
       )}

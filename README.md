@@ -21,6 +21,7 @@ Abrir la dirección que muestra Vite (normalmente http://localhost:5173).
 - `npm run build` genera la versión para publicar.
 - `node scripts/check-i18n.mjs` comprueba que español, inglés y sueco tengan las mismas claves y que lo eléctrico cubra todos los ids del motor.
 - `node scripts/check-secuencia.mjs` comprueba el armado animado: cada madera llega una sola vez, los tornillos entran después de que estén las dos maderas y no queda ninguna unión sin cubrir.
+- `node scripts/check-cableado.mjs` comprueba el cableado paso a paso: circuitos cerrados sin cortos, terminales según la sección, orden en los pernos y orden de seguridad.
 
 ## Qué calcula
 
@@ -106,6 +107,33 @@ En la pestaña Armado, cada paso tiene el botón **Ver armado animado** y la por
   apoyo van antes que la tapa y la tapa de secado después de ella, porque sale de su muesca. Esas maderas (`aMedida` en el modelo, ver
   `src/engine/aMedida.js`) llegan celestes y la barra suma el chip «A medida» y una línea que dice qué se midió. `check-secuencia.mjs`
   vigila ese orden y que ninguna madera quede sin vía libre.
+
+## Cableado paso a paso (instalación eléctrica animada)
+
+En la pestaña Armado hay un cuarto camino, **Cableado**, con 15 pasos: de desconectar la batería del auto a la puesta en marcha. Cada paso tiene sus tareas, su tabla (cada punta con su terminal, cuánto pelar, con qué crimpar y a qué par apretar) y el botón **Ver el cableado animado**; la portada tiene **Ver toda la instalación** (unos 13 minutos a 1x, 516 acciones).
+
+En el 3D el mueble trasero queda transparente y se ven las manos haciendo cada cosa:
+
+- Fijar cada equipo (baja a su lugar y el destornillador entra tornillo por tornillo) y dejar los disyuntores abiertos.
+- Tender cada cable por su recorrido (el rojo y el negro juntos), con una mano que tira de la punta y otra que lo acompaña, y los precintos (uno a 4 cm de cada curva y uno cada 25 cm).
+- En cada punta: pelar con el pelacables (sale el retazo de aislación), pasar el termocontraíble antes del terminal, calzar el terminal, crimpar (trinquete, punteras, hexagonal de palanca o hidráulica según la sección), contraer con la pistola de calor, prueba de tirón, montar y apretar con la llave (arandela, grower y tuerca).
+- WAGO 221: levantar la palanca con el índice, meter el cable y bajarla. Empalmes a tope en la bomba (cerca del agua no van WAGO). Punteras en las borneras del DC-DC, del termostato y del 230 V (los tres hilos). Faston en el panel y RJ45 en el mando.
+- Puesta en marcha: continuidad con el multímetro (OL), conectar el negativo de la batería, volver a poner la abrazadera del auto, cerrar los disyuntores y los fusibles de a uno, midiendo.
+
+Cómo está hecho:
+
+- `src/engine/cableado.js` arma el modelo (bornes de cada equipo, WAGO, empalmes, cada cable con sus dos puntas), la secuencia y el tutorial. Sale del recorrido de `electrico3d.js` y de las secciones de `electrica.js`: si cambia un calibre, cambian solos el terminal, el largo de pelado, la herramienta y la animación (10 mm² o más: terminal de tubo con termocontraíble con adhesivo; hasta 6 mm²: terminal preaislado termocontraíble por color).
+- `src/components/CableadoAnimado.jsx` dibuja todo en milímetros y lo mueve en cada cuadro con el reloj del reproductor; `src/components/Manos3D.jsx` tiene las manos (dedos con tres falanges, pinza, puño e índice estirado) y las herramientas.
+- La barra de abajo muestra cada acción con su detalle (medida de pelado, matriz, par) y salta de acción en acción.
+- `node scripts/check-cableado.mjs` comprueba, con el fondo inclinado y con el plano: que cada consumo tenga su positivo desde la batería y su negativo hasta ella sin ningún corto, que cada terminal sirva para su sección (WAGO hasta 4 mm²), que en cada perno el terminal más grueso quede abajo, que cada punta termine apretada o cerrada y en orden, que el negativo de la batería se conecte último con los disyuntores abiertos, y que la barra negativa no choque con nada.
+- La lista exacta de terminales, WAGO, termocontraíbles, precintos y funda sale en «Qué comprar» del cableado y en la pestaña Compras.
+
+Agregado al modelo eléctrico (PROPUESTO, confirmar en la van):
+
+- Barra colectora negativa de 250 A con 4 espárragos M8, atornillada a la cara izquierda del divisor 2 en la bahía, sobre los disyuntores: espárrago 1 inversor, 2 DC-DC, 3 caja de fusibles y 4 batería.
+- Los negativos con su recorrido real (en el 3D general siguen dibujados como una copia corrida del positivo). Los negativos del tablero se juntan en dos WAGO 221-415 sobre el estante y vuelven a la caja de fusibles; los interruptores 1 y 2 reparten a sus dos tiras con WAGO 221-413.
+- Roscas de los bornes ESTIMADAS: M8 en la batería, disyuntores, ANL, inversor y barra; M6 en la entrada de la caja de fusibles y M5 en sus salidas. Los pares son orientativos: manda la ficha de cada equipo.
+- En el borne + de la batería van tres terminales: el de 35 mm² abajo (paso 4), el de 10 mm² (paso 5) y el de 6 mm² arriba (paso 6), y recién ahí la tuerca.
 
 ## Colores a mano
 

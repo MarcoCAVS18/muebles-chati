@@ -1830,6 +1830,25 @@ pre {
   color: #fff;
 }
 
+/* Cableado: la segunda línea dice el detalle (medida de pelado, matriz, apriete) */
+.arm-texto p.arm-detalle {
+  flex: 1 1 100%;
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+/* Pantalla del multímetro en el cableado animado */
+.cab-multimetro {
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #c8d8b0;
+  color: #1b2a12;
+  font: 700 15px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 2px #2b2f33;
+  white-space: nowrap;
+}
+
 /* La madera que se corta a medida, contra lo armado: el mismo celeste que en el plano de placas */
 .arm-chip.medida {
   background: #bfe0f2;

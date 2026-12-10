@@ -7,6 +7,7 @@ import { Caja, PlacaCortada, Inclinada, CintaPerfil, COLORES, aplicarFade, m, ti
 import { PiezaEnfoque, AnotacionesDe, UnionesPieza, aMundo } from './Enfoque.jsx';
 import Tornillos3D from './Tornillos3D.jsx';
 import ArmadoAnimado from './ArmadoAnimado.jsx';
+import CableadoAnimado from './CableadoAnimado.jsx';
 import { focoDe } from '../engine/secuencia.js';
 import { Piso } from './Piso3D.jsx';
 import { CotasGlobales } from './Cotas3D.jsx';
@@ -215,6 +216,8 @@ function Escena(props) {
   const activo = !!foco;
   // Armado animado: solo se ve el mueble que se está armando, con lo que ya está colocado
   const modoArmado = !!(armado && armado.activo && armado.seq);
+  // Cableado animado: el mueble trasero queda transparente de fondo y se dibujan los equipos, los cables y las manos
+  const modoCable = modoArmado && armado.seq.tipo === 'cableado';
   const resaltadas = modoArmado ? null : props.resaltadas;
 
   // Explotar, abrir los cajones y sacar las varillas se animan: los valores de la escena siguen a los de los controles
@@ -449,7 +452,7 @@ function Escena(props) {
   const toque = useRef(0);
   const vistaAntes = useRef(null);
   const focoArm = (i) => {
-    if (!focos.current.has(i)) focos.current.set(i, focoDe(data, armado.seq.eventos[i]));
+    if (!focos.current.has(i)) focos.current.set(i, armado.seq.tipo === 'cableado' ? armado.seq.eventos[i].foco : focoDe(data, armado.seq.eventos[i]));
     return focos.current.get(i);
   };
   useEffect(() => {
@@ -482,7 +485,9 @@ function Escena(props) {
       if (!vistaAntes.current) vistaAntes.current = { pos: camera.position.clone(), target: c.target.clone() };
       const f = focoArm(armado.indice);
       const tgt = new THREE.Vector3(...aMundo(f.c));
-      const dir = new THREE.Vector3(...(DIRECCION_ARMADO[armado.grupo] || DIRECCION_ARMADO['Mueble trasero'])).normalize();
+      const dir = f.dir
+        ? new THREE.Vector3(-f.dir[0], f.dir[1], f.dir[2]).normalize()
+        : new THREE.Vector3(...(DIRECCION_ARMADO[armado.grupo] || DIRECCION_ARMADO['Mueble trasero'])).normalize();
       volarA(tgt.clone().addScaledVector(dir, f.d / 1000), tgt, 1.3);
     } else if (vistaAntes.current) {
       volarA(vistaAntes.current.pos, vistaAntes.current.target, 1.0);
@@ -502,7 +507,10 @@ function Escena(props) {
     c.target.lerp(tgt, 1 - Math.exp(-Math.min(dt, 0.05) * 2.6));
     const quieto = performance.now() - toque.current > 3500;
     const nuevo = quieto ? THREE.MathUtils.lerp(largo, f.d / 1000, 1 - Math.exp(-Math.min(dt, 0.05) * 2)) : largo;
-    camera.position.copy(c.target).addScaledVector(resto.normalize(), nuevo);
+    const dirCam = resto.normalize();
+    // En el cableado cada acción dice desde dónde se mira (las manos llegan desde ese lado): la cámara gira despacio hacia ahí
+    if (f.dir && quieto) dirCam.lerp(new THREE.Vector3(-f.dir[0], f.dir[1], f.dir[2]).normalize(), 1 - Math.exp(-Math.min(dt, 0.05) * 1.4)).normalize();
+    camera.position.copy(c.target).addScaledVector(dirCam, nuevo);
     c.update();
   });
 
@@ -540,9 +548,9 @@ function Escena(props) {
 
       {mostrarArcos && data.arcos.map((a) => <Caja key={a.nombre} {...a} color="#3a2a8f" opacidad={0.8} bordes="#1d1259" />)}
 
-      {mostrarAsientos && !modoArmado &&
+      {mostrarAsientos && (!modoArmado || modoCable) &&
         elec3d.escenario.map((e) => (
-          <Caja key={e.nombre} {...e} bordes="#263238" onOver={sobre(e.nombre)} onOut={() => setHover('')} />
+          <Caja key={e.nombre} {...e} opacidad={modoCable ? Math.min(e.opacidad ?? 1, 0.14) : e.opacidad} bordes="#263238" onOver={sobre(e.nombre)} onOut={() => setHover('')} />
         ))}
       {mostrarAsientos && !modoArmado && elec3d.decos.map((d) => <Caja key={d.nombre} {...d} bordes={null} />)}
 
@@ -555,8 +563,13 @@ function Escena(props) {
       )}
 
       {data.partes
-        .filter((p) => (modoArmado ? p.grupo === armado.grupo : visibles[p.grupo]) && p.id !== foco)
+        .filter((p) => (modoCable ? p.grupo === 'Mueble trasero' : modoArmado ? p.grupo === armado.grupo : visibles[p.grupo]) && p.id !== foco)
         .map((p) => {
+          if (modoCable) {
+            // El mueble de fondo, casi transparente: se ve dónde corre cada cable sin tapar las manos
+            const fondo = <Caja key={p.id} x={p.x} y={p.y} z={p.z} sx={p.sx} sy={p.sy} sz={p.sz} color="#f3e6cf" opacidad={0.09} bordes="#cdb48a" />;
+            return p.inclinada ? <Inclinada key={p.id} inc={p.inclinada}>{fondo}</Inclinada> : fondo;
+          }
           if (modoArmado) {
             // La que está llegando la dibuja ArmadoAnimado; las que todavía faltan se ven como una sombra muy suave
             if (p.id === piezaEnVuelo) return null;
@@ -637,7 +650,9 @@ function Escena(props) {
           return tieneContorno(p) ? <PlacaCortada key={p.id} p={q} {...comun} /> : <Caja key={p.id} {...comun} />;
         })}
 
-      {modoArmado && (
+      {modoCable && <CableadoAnimado rep={reproductor} seq={armado.seq} indice={armado.indice} />}
+
+      {modoArmado && !modoCable && (
         <>
           <Tornillos3D tornillos={tornillosFijos} grupoDe={grupoDePieza} visibles={{ [armado.grupo]: true }} seleccion="" desp={null} />
           <ArmadoAnimado rep={reproductor} seq={armado.seq} indice={armado.indice} data={data} colorDe={colorDe} bordeDe={bordeDe} />

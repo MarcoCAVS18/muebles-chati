@@ -68,7 +68,8 @@ export function pesoEstimado(partes, cfg) {
   return kg;
 }
 
-export function listaDeCompras(data, plan, cfg, resElec, elec3d) {
+// instalacion: la lista exacta de terminales, WAGO y materiales que arma el cableado paso a paso (engine/cableado.js)
+export function listaDeCompras(data, plan, cfg, resElec, elec3d, instalacion = null) {
   const filas = [];
   for (const [mat, res] of Object.entries(plan.planPlacas)) {
     const m = cfg.materiales[mat];
@@ -147,9 +148,14 @@ export function listaDeCompras(data, plan, cfg, resElec, elec3d) {
       filas.push({ categoria: 'Cables y protecciones', item: 'Diferencial con protección RCBO 16 A, 30 mA, tipo A (Schneider Resi9 R9D01616)', cantidad: 1, nota: 'A la salida del inversor, antes de las tomas. Confirmar con el manual del inversor si une neutro y tierra' });
       filas.push({ categoria: 'Cables y protecciones', item: 'Caja IP65 de 5 módulos para riel DIN', cantidad: 1, nota: 'Para el diferencial. Todavía sin lugar en el 3D' });
     }
-    filas.push({ categoria: 'Cables y protecciones', item: 'Barras colectoras 250 A (M8)', cantidad: 1, nota: 'La caja de 12 salidas ya trae negativos individuales, pero el DC-DC, el inversor y la batería necesitan una barra. Todavía sin lugar en el 3D' });
+    filas.push({ categoria: 'Cables y protecciones', item: 'Barra colectora negativa 250 A (4 espárragos M8)', cantidad: 1, nota: 'Une los negativos de la batería, el inversor, el DC-DC y la caja de fusibles. Posición propuesta en la bahía (Armado, Cableado)' });
     filas.push({ categoria: 'Cables y protecciones', item: 'Cinta térmica para la sonda del termostato y bridas', cantidad: 1, nota: 'Para pegar la sonda a la batería y sujetar la almohadilla' });
-    filas.push({ categoria: 'Cables y protecciones', item: 'Terminales de ojal y termocontraíbles', cantidad: 1, nota: 'Un surtido para todos los calibres' });
+    if (instalacion && instalacion.length) {
+      // Lo exacto: cada terminal, WAGO y material, contado punta por punta en el cableado paso a paso
+      for (const h of instalacion) filas.push({ categoria: 'Terminales y conectores', item: h.nombre, cantidad: h.cantidad, nota: h.nota || 'Contado en el cableado paso a paso (Armado, Cableado)' });
+    } else {
+      filas.push({ categoria: 'Cables y protecciones', item: 'Terminales de ojal y termocontraíbles', cantidad: 1, nota: 'Un surtido para todos los calibres' });
+    }
     filas.push({ categoria: 'Cables y protecciones', item: 'Pasacables de goma 20 mm', cantidad: 13, nota: 'Estantes, divisores, tablero, fondo y mamparo' });
     filas.push({ categoria: 'Cables y protecciones', item: 'Manguera de grado alimenticio, abrazaderas y T', cantidad: 1, nota: 'Bidones, bomba y canilla' });
   }
