@@ -4,6 +4,7 @@ const PREFIJOS = {
   'Mueble trasero': 'TRA',
   Cama: 'CAM',
   'Mueble derecho': 'DER',
+  'Caja del inodoro': 'INO',
 };
 
 const BOTON = { radio: 14, alto: 12 };

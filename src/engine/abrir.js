@@ -29,6 +29,8 @@ export function planAbrir(data) {
   for (const p of data.partes) {
     if (p.bisagraTecho !== 'z+') continue;
     porParte[p.id] = { tipo: 'tapaX', pivote: [p.y + p.sy, p.z + p.sz], giro: GIRO_TAPA_SECADO };
+    // Lo que va pegado sobre la tapa (el almohadón del asiento) sube con ella
+    for (const d of data.decos) if (d.sobre === p.nombre) porDeco[d.id] = porParte[p.id];
   }
   for (const d of data.decos) {
     if (d.forma !== 'boton') continue;

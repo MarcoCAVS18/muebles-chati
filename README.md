@@ -6,7 +6,7 @@ con la distribución de la foto de referencia: mueble trasero cruzado de pared a
 panel y los enchufes arriba; cocina con el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado y un cajón de cubiertos debajo, al centro; y agua con
 fregadero arriba, una plancha fija con una puerta de servicio para las mangueras, la bomba y los tubos, y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
 esquinas redondeadas y ranuras en peine, varillas sobre correderas, costados fijos con una puerta que baja y portales en U que salen con la extensión), y mueble
-derecho con cajones, alacena y mesa plegable.
+derecho con cajones y alacena, y una caja de madera con el inodoro portátil cuya tapa es el asiento.
 
 ## Uso
 
@@ -230,6 +230,16 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   trasero, así que no corrió ningún id.
 - Mueble derecho: se apoya sobre el pasarruedas derecho. Bajo 43 cm solo queda libre la franja del frente (cerrada con un
   frente ciego) y los dos cajones se acomodan arriba, a partir de los 45 cm.
+  Por defecto va sin la sección de la mesa (`derecho.moduloMesa: false`): quedan 32 maderas (DER-01 a DER-32), termina en la cara de
+  adelante de la división (z = 770) y no lleva ni la segunda puerta ni la mesa plegable. Con `moduloMesa: true` vuelven la sección, su puerta y la mesa
+  (42 maderas). Al sacar la sección se renumeraron los ids DER: los diseños guardados se migran solos (`IDS_VERSION` 12 en `stock.js`).
+- Caja del inodoro (INO-01 a INO-06, contrachapado de 15 mm, `src/engine/inodoro.js`): una caja aparte, contra la pared derecha y pegada al final del
+  pasarruedas derecho (`inodoro.sobreArco` = 5 mm después de que termina el arco, z = 1125), de cara al hueco que deja el mueble derecho. Por
+  fuera mide 433 x 477 mm (el inodoro Thetford Porta Potti 145, de 383 x 427 x 330 mm según su caja, con `inodoro.luz` = 10 mm por lado) y
+  la tapa queda con el almohadón (`inodoro.almohadon` = 30 mm) a unos 395 mm del piso. La tapa lleva bisagra en el borde de atrás, como la tapa de
+  secado: se levanta, se traba con un compás y el inodoro se usa sentado dentro de la caja. Con la cama extendida quedan unos 60 mm de luz. La
+  sección de la mesa no entra ahí porque el pasarruedas derecho (185 mm de intrusión hasta z = 1120) ocupa ese tramo: por eso la caja va justo después del arco.
+  Medidas del inodoro a confirmar con el producto en la mano (`equipos.inodoro`); la puerta de servicio del mueble trasero queda a unos 300 mm de la caja.
 - El frente de todo el mueble está en z = 1910, a ras de donde termina la cama (ya colocada: el frente no se mueve). El fondo no llega al mamparo: sigue el costado medido
   (533 mm abajo y 388 arriba, `trasero.fondoMedido`), así que detrás queda un aire de unos 10 cm contra la separación y los asientos; la tapa sigue de 500 mm y cubre ese aire.
 - Nido del anafe (sección de la cocina): el anafe va fijo (con una cinta con hebilla) y acostado sobre un estante (TRA-11, cara de arriba a

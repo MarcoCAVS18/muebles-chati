@@ -22,7 +22,9 @@ export const STOCK_VERSION = 3;
 // 10: el frente del agua (dos montantes, plancha fija y travesaño: TRA-21 a 23 y 25) pasa a ser una sola plancha con calado (TRA-21) y la puerta de servicio es TRA-22:
 //     las maderas de después se corren tres lugares.
 // 11: la plancha fija de abajo del cajón de la cocina (TRA-18) pasa a ser angosta y entra la puerta de la bahía de cables (TRA-21): las maderas de después suben un lugar.
-export const IDS_VERSION = 11;
+// 12: se saca la sección de la mesa del mueble derecho (el módulo de la puerta, con su costado, base, estante, tapa, frente y puerta, y la mesa plegable):
+//     las maderas de después se corren hacia atrás (DER-04 a 42 pasan a ser menos). Entra la caja del inodoro, con ids propios (INO-xx).
+export const IDS_VERSION = 12;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
@@ -32,10 +34,23 @@ export const IDS_VERSION = 11;
 export const DISENO_VERSION = 6;
 // Pasa un id guardado con la numeración anterior a la actual (desde = IDS_VERSION con la que se guardó); devuelve null si esa pieza ya no existe.
 export function idMigrado(id, desde = 1) {
-  const m = /^(TRA|CAM)-(\d+)$/.exec(id);
+  const m = /^(TRA|CAM|DER)-(\d+)$/.exec(id);
   if (!m) return id;
   let n = Number(m[2]);
   const con = (pref, k) => `${pref}-${String(k).padStart(2, '0')}`;
+  if (m[1] === 'DER') {
+    // 11 a 12: se va la sección de la mesa. DER-04 (costado de pared delantero), 05 (costado delantero), 08 (base delantera), 12 (estante de la puerta),
+    // 14 (tapa del módulo), 22 a 25 (frente y puerta del módulo) y 42 (mesa plegable) desaparecen; el resto se corre
+    if (desde < 12) {
+      if ([4, 5, 8, 12, 14, 22, 23, 24, 25, 42].includes(n)) return null;
+      if (n === 6 || n === 7) n -= 2;
+      else if (n >= 9 && n <= 11) n -= 3;
+      else if (n === 13) n = 9;
+      else if (n >= 15 && n <= 21) n -= 5;
+      else if (n >= 26 && n <= 41) n -= 9;
+    }
+    return con('DER', n);
+  }
   if (m[1] === 'TRA') {
     // 1 a 2: las tres tapas pasan a ser una (se van TRA-15 y 16)
     if (desde < 2) {

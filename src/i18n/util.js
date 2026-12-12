@@ -1,5 +1,5 @@
 // Ayudas para mostrar en el idioma elegido los nombres que el motor arma en español.
-const GRUPOS = { 'Mueble trasero': 'trasero', Cama: 'cama', 'Mueble derecho': 'derecho' };
+const GRUPOS = { 'Mueble trasero': 'trasero', Cama: 'cama', 'Mueble derecho': 'derecho', 'Caja del inodoro': 'inodoro' };
 
 // Nombre del mueble (el motor usa el nombre en español como identificador)
 export const nombreGrupo = (t, g) => (GRUPOS[g] ? t(`grupos.${GRUPOS[g]}`) : g);

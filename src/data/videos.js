@@ -116,6 +116,8 @@ export const VIDEOS = {
   anafe: [],
   cartucho: [],
   cartucho2: [],
+  // El inodoro portátil tampoco tiene video propio: solo el enlace de búsqueda
+  inodoro: [],
   cableado: CABLEADO,
 };
 

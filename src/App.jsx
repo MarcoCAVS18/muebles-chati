@@ -105,6 +105,7 @@ export default function App() {
     'Mueble trasero': true,
     Cama: true,
     'Mueble derecho': true,
+    'Caja del inodoro': true,
   });
 
   const [nube, setNube] = useState(firebaseActivo ? 'cargando' : 'apagada');

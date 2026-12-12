@@ -1,5 +1,7 @@
 // Mueble derecho de la foto: módulo de cajones (atrás), módulo con puerta bajo la mesa,
 // alacena arriba de los cajones y mesa plegable que se abre hacia la cama.
+// Con derecho.moduloMesa en false se saca el módulo de la mesa (y con él la mesa plegable): el mueble termina en la división
+// que cierra el módulo de los cajones, y la caja del inodoro ocupa el lugar.
 import { cajon } from './cajon.js';
 import { frenteX } from './frentes.js';
 
@@ -10,8 +12,9 @@ export function derecho(ctx, G) {
   const xF = van.ancho - de.profundidad; // frente hacia el pasillo
   const xW = van.ancho; // pared derecha
   const zA = van.margenTrasero; // extremo trasero
-  const zZ = zA + de.largo; // extremo delantero
   const zDiv = zA + de.largoCajones; // división entre módulos
+  const conMesa = de.moduloMesa !== false; // el módulo de la puerta con su mesa plegable
+  const zZ = conMesa ? zA + de.largo : zDiv + t; // extremo delantero: sin el módulo de la mesa, la división es el frente del mueble
   const yCaj = de.altoCajones;
   const yPue = de.altoPuerta;
   const alt = de.alacena;
@@ -30,23 +33,26 @@ export function derecho(ctx, G) {
   P('Panel trasero alto', xF, 0, zA, de.profundidad, 1250, t);
   // Costado contra la pared derecha
   P('Costado de pared (trasero)', xW - t, 0, zA + t, t, yCaj, aIni - zA - t);
-  P('Costado de pared (sobre el pasarruedas)', xW - t, yArco, aIni, t, yCaj - yArco, aFin - aIni);
-  P('Costado de pared (delantero)', xW - t, 0, aFin, t, yCaj, zZ - aFin);
-  // Costado delantero del módulo de la puerta
-  P('Costado delantero', xF + t, 0, zZ - t, de.profundidad - 2 * t, yPue, t);
+  P('Costado de pared (sobre el pasarruedas)', xW - t, yArco, aIni, t, yCaj - yArco, Math.min(aFin, zZ) - aIni);
+  if (conMesa) {
+    P('Costado de pared (delantero)', xW - t, 0, aFin, t, yCaj, zZ - aFin);
+    // Costado delantero del módulo de la puerta
+    P('Costado delantero', xF + t, 0, zZ - t, de.profundidad - 2 * t, yPue, t);
+  }
   // Base y división entre módulos
   // La base llega hasta el pasarruedas; detrás de él solo hay tramos en los extremos
-  P('Base', xF + t, de.zocalo, zA + t, xA - xF - t, t, zZ - zA - 2 * t);
+  // Sin el módulo de la mesa la base termina en la cara de adelante de la división (que apoya sobre ella)
+  P('Base', xF + t, de.zocalo, zA + t, xA - xF - t, t, (conMesa ? zZ - t : zZ) - zA - t);
   P('Base (tramo trasero, detrás del pasarruedas)', xA, de.zocalo, zA + t, xW - t - xA, t, aIni - zA - t);
-  P('Base (tramo delantero, detrás del pasarruedas)', xA, de.zocalo, aFin, xW - t - xA, t, zZ - t - aFin);
+  if (conMesa) P('Base (tramo delantero, detrás del pasarruedas)', xA, de.zocalo, aFin, xW - t - xA, t, zZ - t - aFin);
   // Piso que apoya sobre el pasarruedas: sostiene los cajones y cierra la franja baja del frente
   P('Piso de los cajones (sobre el pasarruedas)', xF + t, yArco, zA + t, de.profundidad - 2 * t, t, zDiv - zA - t);
   P('División entre módulos (frente)', xF + t, de.zocalo + t, zDiv, xA - xF - t, yArco - de.zocalo - t, t);
   P('División entre módulos', xF + t, yArco, zDiv, de.profundidad - 2 * t, yCaj - yArco - 2 * t, t);
-  P('Estante del módulo de la puerta', xF + t, yArco, zDiv + t + t, de.profundidad - 2 * t, t, zZ - zDiv - 3 * t);
+  if (conMesa) P('Estante del módulo de la puerta', xF + t, yArco, zDiv + t + t, de.profundidad - 2 * t, t, zZ - zDiv - 3 * t);
   // Mesadas
   P('Mesada de cajones', xF, yCaj - t, zA + t, de.profundidad, t, zDiv - zA - t);
-  P('Tapa del módulo de la mesa', xF, yPue - t, zDiv + t, de.profundidad, t, zZ - zDiv - t);
+  if (conMesa) P('Tapa del módulo de la mesa', xF, yPue - t, zDiv + t, de.profundidad, t, zZ - zDiv - t);
 
   // Frente de cajones (módulo trasero)
   frenteX(ctx, {
@@ -65,18 +71,20 @@ export function derecho(ctx, G) {
     ],
   });
   // Frente de la puerta (módulo de la mesa)
-  frenteX(ctx, {
-    grupo: G,
-    xf: xF,
-    za: zDiv + t,
-    zb: zZ,
-    ya: de.zocalo,
-    yb: yPue - t,
-    hz0: zDiv + 2 * t + 5,
-    hz1: zZ - t,
-    marco: 'Frente del módulo de la mesa',
-    huecos: [{ nombre: 'Puerta del módulo de la mesa', y0: 100, y1: 735 }],
-  });
+  if (conMesa) {
+    frenteX(ctx, {
+      grupo: G,
+      xf: xF,
+      za: zDiv + t,
+      zb: zZ,
+      ya: de.zocalo,
+      yb: yPue - t,
+      hz0: zDiv + 2 * t + 5,
+      hz1: zZ - t,
+      marco: 'Frente del módulo de la mesa',
+      huecos: [{ nombre: 'Puerta del módulo de la mesa', y0: 100, y1: 735 }],
+    });
+  }
 
   // Cajones, se tiran hacia el pasillo (x-)
   const zCaj = zA + t + 13;
@@ -100,7 +108,7 @@ export function derecho(ctx, G) {
   const zCajC = (zA + 2 * t + zDiv - t + 2) / 2;
   bt('Frente cajón inferior', (455 + 640) / 2, zCajC);
   bt('Frente cajón superior', (655 + 840) / 2, zCajC);
-  bt('Puerta del módulo de la mesa', 735 - 80, zDiv + 2 * t + 5 + 2 + 45);
+  if (conMesa) bt('Puerta del módulo de la mesa', 735 - 80, zDiv + 2 * t + 5 + 2 + 45);
   bt('Alacena - puerta', yAl + 20 + 60, zDiv - 2 - 45, xAl);
   P('Alacena - fondo', xW - tb, yAl + t, zA + t, tb, alt.alto - 2 * t, zDiv - zA - t, 'fondo');
   P('Alacena - base', xAl, yAl, zA + t, alt.profundidad - tb, t, zDiv - zA - t);
@@ -110,16 +118,18 @@ export function derecho(ctx, G) {
   P('Alacena - estante', xAl + t, yAl + alt.alto / 2, zA + t, alt.profundidad - t - tb, t, zDiv - zA - 2 * t);
 
   // Mesa plegable: se abre hacia el centro y queda al nivel de la tapa del módulo
-  const xMesa = xF - mesa.ancho;
-  P('Tapa de la mesa plegable', xMesa, yPue - t, zDiv + t + 10, mesa.ancho, t, zZ - zDiv - t - 20);
-  ctx.herraje(G, 'Bisagra de piano 1000 mm (mesa)', 1, 'Entre la mesa y el frente del módulo');
-  ctx.herraje(G, 'Soporte plegable para mesa (par)', 1, 'Brazos que sostienen la tapa abierta');
-  ctx.herraje(G, 'Pasador o cierre para mesa plegada', 1);
+  if (conMesa) {
+    const xMesa = xF - mesa.ancho;
+    P('Tapa de la mesa plegable', xMesa, yPue - t, zDiv + t + 10, mesa.ancho, t, zZ - zDiv - t - 20);
+    ctx.herraje(G, 'Bisagra de piano 1000 mm (mesa)', 1, 'Entre la mesa y el frente del módulo');
+    ctx.herraje(G, 'Soporte plegable para mesa (par)', 1, 'Brazos que sostienen la tapa abierta');
+    ctx.herraje(G, 'Pasador o cierre para mesa plegada', 1);
+  }
 
   // Uniones
   // Los montantes miden 15 mm de ancho: un 4x40 los atraviesa, por eso los marcos llevan tornillos 4x25
-  ctx.unir(G, 'piso', de.largo + de.profundidad, 'Base del mueble al piso de la van');
-  ctx.unir(G, 'pared', yCaj + de.largo, 'Costado de pared a la pared derecha');
+  ctx.unir(G, 'piso', zZ - zA + de.profundidad, 'Base del mueble al piso de la van');
+  ctx.unir(G, 'pared', yCaj + zZ - zA, 'Costado de pared a la pared derecha');
   ctx.unir(G, 'pared', 1250, 'Panel trasero alto al cierre trasero');
   ctx.unir(G, 'pared', zDiv - zA, 'Fondo de la alacena a la pared derecha');
   ctx.anclaje(G, 'Piso de la van', 'Escuadras L en la base y tornillos al listón del piso', 6, 'Sellar los agujeros');
@@ -127,7 +137,13 @@ export function derecho(ctx, G) {
   ctx.anclaje(G, 'Cierre trasero', 'Escuadras L en el panel trasero alto', 2, '');
 
   // Herrajes
-  ctx.herraje(G, 'Bisagra de cazoleta 35 mm', 4, 'Puerta del módulo de la mesa x2, puerta de la alacena x2');
+  if (conMesa) ctx.herraje(G, 'Bisagra de cazoleta 35 mm', 4, 'Puerta del módulo de la mesa x2, puerta de la alacena x2');
+  else ctx.herraje(G, 'Bisagra de cazoleta 35 mm', 2, 'Puerta de la alacena x2');
   ctx.herrajeBotones(G); // un botón push por frente: reemplaza al tirador y al imán
-  ctx.herraje(G, 'Fieltro o goma antivibración 5 mm', 2, 'Entre el piso de los cajones y el estante de la puerta, y el pasarruedas derecho');
+  ctx.herraje(
+    G,
+    'Fieltro o goma antivibración 5 mm',
+    conMesa ? 2 : 1,
+    conMesa ? 'Entre el piso de los cajones y el estante de la puerta, y el pasarruedas derecho' : 'Entre el piso de los cajones y el pasarruedas derecho'
+  );
 }

@@ -120,9 +120,19 @@ export const CONFIG_INICIAL = {
     altoCajones: 870, // altura de la mesada de cajones
     largoCajones: 585,
     alacena: { profundidad: 300, base: 870, alto: 380 },
+    // false: se saca la sección de la mesa (la de la puerta, hacia el mueble trasero) y con ella la mesa plegable, para dejar lugar a la caja
+    // del inodoro. Con true vuelve el módulo de la puerta con su mesa
+    moduloMesa: false,
   },
 
   mesa: { ancho: 400 }, // con la cama de 71 cm cerrada quedan 600 mm de pasillo
+
+  // Caja de madera con el inodoro portátil adentro: la tapa es el asiento (con un almohadón). Va contra la pared derecha, justo donde
+  // termina el pasarruedas derecho, de cara al hueco que dejó la sección de la mesa del mueble derecho.
+  //   luz: aire entre el inodoro y las paredes de la caja, por lado (ESTIMADO)
+  //   almohadon: grosor del almohadón sobre la tapa (ESTIMADO)
+  //   sobreArco: separación entre el final del pasarruedas y el costado de la caja
+  inodoro: { luz: 10, almohadon: 30, sobreArco: 5 },
 
   // Datos del vehículo (ESTIMADOS)
   vehiculo: {
@@ -154,6 +164,9 @@ export const CONFIG_INICIAL = {
     anafe: { x: 80, y: 295, z: 385 },
     // Cartucho de gas CV 300 Plus: 90 mm de diámetro y 105 de alto (dato de Reimo). Van dos parados en el cajón de cubiertos: uno para conectar y uno de repuesto
     cartucho: { x: 90, y: 105, z: 90 },
+    // Inodoro portátil Thetford Porta Potti 145. MEDIDO de su caja: 427 de fondo, 383 de ancho y 330 de alto (3,6 kg vacío; 15 L de agua arriba y 12 L
+    // de residuos abajo). En la caja va de cara al hueco: el ancho (383) a lo ancho de la van y el fondo (427) hacia el eje z
+    inodoro: { x: 383, y: 330, z: 427 },
     bateriaAuto: { x: 278, y: 190, z: 175 },
     anl: { x: 60, y: 40, z: 40 },
     // Protección de la batería contra el frío (ESTIMADOS: confirmar con cada producto). Van debajo y al lado de la batería.

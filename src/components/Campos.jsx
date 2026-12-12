@@ -136,6 +136,19 @@ export const SECCIONES_CFG = [
       { ruta: 'derecho.alacena.base', etiqueta: 'Alacena: altura de la base' },
       { ruta: 'derecho.alacena.alto', etiqueta: 'Alacena: alto' },
       { ruta: 'mesa.ancho', etiqueta: 'Mesa plegable: ancho' },
+      { ruta: 'derecho.moduloMesa', etiqueta: 'Con la sección de la mesa (módulo de la puerta y mesa plegable)', tipo: 'check' },
+    ],
+  },
+  {
+    clave: 'inodoro',
+    titulo: 'Caja del inodoro',
+    campos: [
+      { ruta: 'inodoro.luz', etiqueta: 'Aire entre el inodoro y la caja, por lado' },
+      { ruta: 'inodoro.almohadon', etiqueta: 'Grosor del almohadón del asiento' },
+      { ruta: 'inodoro.sobreArco', etiqueta: 'Separación del final del pasarruedas' },
+      { ruta: 'equipos.inodoro.x', etiqueta: 'Inodoro: ancho' },
+      { ruta: 'equipos.inodoro.y', etiqueta: 'Inodoro: alto' },
+      { ruta: 'equipos.inodoro.z', etiqueta: 'Inodoro: fondo' },
     ],
   },
   {
