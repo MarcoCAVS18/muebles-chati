@@ -234,8 +234,9 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   tiene uso). Encima, el piso de los cajones (a 437 mm), una fila de dos cajones iguales con su botón push y la mesada (a 715 mm). Solo del lado de atrás, sobre
   la mesada, va una alacena de 585 mm con puerta de bisagras de cazoleta y botón; del lado de la cabina no hay nada arriba de la mesada. No lleva panel contra la
   pared: la pared es el fondo. La viga de la pared de la van baja unos 20 mm (de 735 a 715 mm): la mesada va nivelada a la parte más baja y las cuñas tapan la luz.
-  El mueble arranca en `derecho.zInicio` (0, la cara de atrás pegada a las puertas) y de ahí salen el hueco y el pasarruedas. Pendiente: la van tiene el pasarruedas a
-  320 mm de las puertas y el mueble lo espera a 365, así que la app avisa; hay que medir cuánto hay de verdad. El Porta Potti 145 (383 x 427 x 330 mm) no entra en el hueco.
+  El mueble arranca en `derecho.zInicio` (0, la cara de atrás pegada a las puertas) y de ahí salen el hueco y el pasarruedas: para que entre el hueco de 33,5 cm,
+  el pasarruedas de la van se corrió de 320 a 365 mm de las puertas (`van.archInicio`) y las vigas sin aislar quedaron en 175 mm (`puertaLateral.vigas`), así la puerta lateral
+  no se mueve. Si el mueble y el pasarruedas no coinciden, la app avisa. El Porta Potti 145 (383 x 427 x 330 mm) no entra en el hueco.
   Se sacaron la mesa plegable, el módulo de la puerta, el hueco abierto de 7 cm y la caja del inodoro: los ids DER-xx se renumeraron y los diseños guardados pasan
   a la config nueva solos (`IDS_VERSION` 14 y `DISENO_VERSION` 8 en `stock.js`).
 - El frente de todo el mueble está en z = 1910, a ras de donde termina la cama (ya colocada: el frente no se mueve). El fondo no llega al mamparo: sigue el costado medido

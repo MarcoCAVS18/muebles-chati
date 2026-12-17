@@ -28,8 +28,6 @@ for (const p of data.partes) porGrupo[p.grupo] = (porGrupo[p.grupo] || 0) + 1;
 
 console.log('Piezas por mueble:', porGrupo);
 console.log('Equipos:', data.equipos.map((e) => e.nombre));
-// Pendiente: la distancia real de atrás hasta el pasarruedas. Mientras no coincida con la del mueble derecho, la app avisa (dos avisos) y los demás chequeos los ignoran
-const sinPendientes = (av) => av.filter((a) => !/espera el pasarruedas|División del hueco y el pasarruedas/.test(a));
 console.log('Avisos de geometría:', data.avisos);
 console.log('Avisos de cortes:', plan.lista.avisos);
 for (const [mat, res] of Object.entries(plan.planPlacas)) {
@@ -84,7 +82,7 @@ for (const c of [...e3.cables, ...e3.mangueras]) {
     }
   }
 }
-exigir(sinPendientes(data.avisos).length === 0, 'hay avisos de geometría');
+exigir(data.avisos.length === 0, 'hay avisos de geometría');
 // La cama extendida: las varillas móviles (una por placa) tienen que existir y moverse hasta 1200 mm de ancho
 const varillasM = data.partes.filter((p) => p.ext && p.perfil && p.salidaDe);
 exigir(varillasM.length === 2, 'faltan los dos juegos de varillas móviles');
@@ -100,7 +98,7 @@ exigir(cfgI.trasero.profundidad === 500, 'el mueble trasero debería tener 500 m
 exigir(cfgI.trasero.profundidadL === 500, 'la sección eléctrica debería tener 500 mm de profundidad (medida con la cama colocada)');
 // Medidas tomadas en la van: puerta lateral de 98 cm, vigas de 22 cm, pasarruedas de 80 x 42,5 x 18,5 cm
 const vn = cfgI.van;
-exigir(vn.puertaLateral.largo === 980 && vn.puertaLateral.vigas === 220, 'la puerta lateral debería medir 980 mm y las vigas 220 mm');
+exigir(vn.puertaLateral.largo === 980 && vn.puertaLateral.vigas === 175, 'la puerta lateral debería medir 980 mm y las vigas 175 mm (el pasarruedas se corrió 45 mm hacia adelante)');
 exigir(vn.archLargo === 800 && vn.archAlto === 425 && vn.archIntrusion === 185, 'el pasarruedas debería medir 800 x 425 x 185 mm');
 exigir(vn.archInicio + vn.archLargo + vn.puertaLateral.vigas + vn.puertaLateral.largo + vn.puertaLateral.desdeMamparo === vn.largo, 'el pasarruedas, las vigas y la puerta no suman el largo útil de la van');
 exigir(cfgI.cama.largo === 1800, 'la cama debería medir 180 cm de largo');
@@ -990,7 +988,7 @@ function L_E() {
   const base0 = construir({ ...structuredClone(CONFIG_INICIAL), trasero: { ...CONFIG_INICIAL.trasero, fondoInclinado: false } });
   const plano = planoFondo(cfgV);
   const Lv = disposicionTrasero(cfgV);
-  exigir(sinPendientes(dv.avisos).length === 0 && pv.lista.avisos.length === 0, `el fondo inclinado no debería dar avisos: ${[...dv.avisos, ...pv.lista.avisos]}`);
+  exigir(dv.avisos.length === 0 && pv.lista.avisos.length === 0, `el fondo inclinado no debería dar avisos: ${[...dv.avisos, ...pv.lista.avisos]}`);
   // Mismas piezas, mismos ids y en el mismo orden: solo cambian los nombres de los dos fondos
   exigir(dv.partes.length === base0.partes.length && dv.partes.every((q, i) => q.id === base0.partes[i].id), 'el fondo inclinado no debería mover los ids de las piezas');
   // El plano sale del costado medido por Marco (744 de alto, 533 abajo y 388 arriba, con el frente donde está la cama): unos 11 grados, el
@@ -1082,7 +1080,7 @@ function L_E() {
   const db = construir(cfgB);
   const pb = planificar(db.partes, cfgB);
   const b0 = construir({ ...structuredClone(CONFIG_INICIAL), cama: { ...CONFIG_INICIAL.cama, baseReforzada: false } });
-  exigir(sinPendientes(db.avisos).length === 0 && pb.lista.avisos.length === 0, `la base reforzada no debería dar avisos: ${[...db.avisos, ...pb.lista.avisos]}`);
+  exigir(db.avisos.length === 0 && pb.lista.avisos.length === 0, `la base reforzada no debería dar avisos: ${[...db.avisos, ...pb.lista.avisos]}`);
   const camB = db.partes.filter((p) => p.grupo === 'Cama');
   const cam0 = b0.partes.filter((p) => p.grupo === 'Cama');
   // Nada de lo que ya estaba cambia: mismos ids y mismas medidas, salvo los dos listones de las bisagras (ahora rieles de 45 x 45 al piso, mismo id)
@@ -1111,12 +1109,12 @@ function L_E() {
   const postes = caja(/^Poste/);
   exigir(rielP && rielC && listonP && viga && postes.length === 8, 'faltan piezas de la base reforzada');
   // Con la sección eléctrica en 500 mm la cama quedó pegada a su frente: el pie arranca a 110 mm de la puerta trasera (antes a 40)
-  // y todo lo que se mide desde la cama se corre esos 70 mm; lo que se mide desde el pasarruedas (320 y 1120) queda donde estaba
+  // y todo lo que se mide desde la cama se corre esos 70 mm; lo que se mide desde el pasarruedas (365 y 1165) queda donde estaba
   const dz = cfgI.van.largo - cfgI.trasero.profundidadL - cfgI.cama.largo - 40;
   exigir(dz === 70, `la cama debería haberse corrido 70 mm hacia el mamparo: ${dz}`);
   exigir(rielP.x === 190 && rielP.sx === 45 && rielP.z === 100 + dz && Math.abs(rielP.sz - 487.5) < 0.01, `el riel del pie debería ir a 190 mm de la pared, de ${100 + dz} a ${587.5 + dz} mm: ${rielP.x} ${rielP.z} ${rielP.sz}`);
-  exigir(rielC.x === 190 && rielC.z === 1120 && rielC.z + rielC.sz === 1780 + dz, `el riel de la cabecera debería ir desde el final del pasarruedas (1120) hasta el refuerzo de la tapa (${1780 + dz}): ${rielC.z} ${rielC.sz}`);
-  exigir(listonP.x === 10 && listonP.z === 100 + dz && listonP.z + listonP.sz === 320, `el listón contra la pared del pie debería ir de ${100 + dz} a 320 mm (hasta el pasarruedas): ${listonP.z} ${listonP.sz}`);
+  exigir(rielC.x === 190 && rielC.z === cfgI.van.archInicio + cfgI.van.archLargo && rielC.z + rielC.sz === 1780 + dz, `el riel de la cabecera debería ir desde el final del pasarruedas (${cfgI.van.archInicio + cfgI.van.archLargo}) hasta el refuerzo de la tapa (${1780 + dz}): ${rielC.z} ${rielC.sz}`);
+  exigir(listonP.x === 10 && listonP.z === 100 + dz && listonP.z + listonP.sz === cfgI.van.archInicio, `el listón contra la pared del pie debería ir de ${100 + dz} a ${cfgI.van.archInicio} mm (hasta el pasarruedas): ${listonP.z} ${listonP.sz}`);
   exigir(viga.x === 235 && viga.x + viga.sx === 660 && viga.z === 1211 + dz, `la viga del medio debería ir entre los dos rieles de la cabecera, a la mitad de los largueros: ${viga.z}`);
   // Ninguna madera nueva se cruza con otra del modelo
   const cruza = (a, b) => a.x < b.x + b.sx - 0.01 && b.x < a.x + a.sx - 0.01 && a.y < b.y + b.sy - 0.01 && b.y < a.y + a.sy - 0.01 && a.z < b.z + b.sz - 0.01 && b.z < a.z + a.sz - 0.01;
@@ -1197,11 +1195,8 @@ function L_E() {
   const pu = por('Alacena - puerta');
   exigir(pu && pu.z >= cT.z + t && pu.z + pu.sz <= divU.z, 'la puerta de la alacena va entre el costado de atrás y su división');
   exigir(!der.some((p) => /mesa plegable|módulo|Panel trasero alto/.test(p.nombre)), 'ya no quedan la mesa plegable ni el módulo viejo');
-  // Avisos: mientras la distancia hasta el pasarruedas de la config no coincida con la del mueble, tiene que avisar (y nada más que eso)
-  const zA0 = ly.zArco[0];
-  const desfase = Math.abs(zA0 - van.archInicio) > 5;
-  exigir(data.avisos.some((a) => /espera el pasarruedas/.test(a)) === desfase, `el aviso del pasarruedas debería ${desfase ? 'estar' : 'faltar'}: ${JSON.stringify(data.avisos)}`);
-  exigir(data.avisos.every((a) => /pasarruedas/.test(a)), `solo debería haber avisos del pasarruedas: ${JSON.stringify(data.avisos)}`);
+  // El pasarruedas del 3D cae justo donde el mueble lo espera (el hueco de 33,5 cm entra) y no hay avisos
+  exigir(Math.abs(ly.zArco[0] - van.archInicio) < 0.01 && data.avisos.length === 0, `el mueble y el pasarruedas deberían coincidir sin avisos: ${JSON.stringify(data.avisos)}`);
   exigir(data.partes.filter((p) => p.ext).every((p) => p.x + p.sx + CONFIG_INICIAL.cama.extension <= x0 - 100), 'la cama extendida debería dejar al menos 100 mm de paso hasta el mueble derecho');
   // La puerta gira sobre el borde del costado de atrás (el botón queda del lado de la división) y los cajones salen hacia el pasillo
   const abr = planAbrir(data);

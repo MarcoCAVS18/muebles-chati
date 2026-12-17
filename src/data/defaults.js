@@ -23,8 +23,9 @@ export const CONFIG_INICIAL = {
     altoCentro: 1400, // ESTIMADO, medir: del piso al techo en el centro (el techo es un arco: más alto que la pared). Solo lo usa la tapa de secado abierta
     margenTrasero: 170, // zona del cierre del baúl
     // Pasarruedas (medido): 800 mm de largo, 425 de alto y 185 de profundidad. De atrás hacia adelante:
-    // 330 mm libres, pasarruedas, 220 mm de vigas sin aislar, puerta lateral de 980 mm y los asientos.
-    archInicio: 320,
+    // 365 mm libres (el costado del mueble derecho, su hueco del inodoro de 335 mm y la división), pasarruedas, 175 mm de vigas sin aislar, puerta lateral de 980 mm y los asientos.
+    // El pasarruedas se corrió 45 mm hacia adelante para que entre el hueco del inodoro de 33,5 cm: las vigas quedan 45 mm más cortas (la puerta no se movió).
+    archInicio: 365,
     archLargo: 800,
     archIntrusion: 185,
     archAlto: 425,
@@ -32,7 +33,7 @@ export const CONFIG_INICIAL = {
     // la placa de la cama lleva un corte para que pase el arco (todavía no se dibuja).
     archAltoIzq: 380,
     // Puerta lateral derecha (corrediza): 980 mm de largo, empieza a 90 mm del mamparo
-    puertaLateral: { desdeMamparo: 90, largo: 980, vigas: 220 },
+    puertaLateral: { desdeMamparo: 90, largo: 980, vigas: 175 },
     espacioMampara: 100, // la curva de la mampara (ya retirada) deja 100 mm libres abajo para pasar cables
   },
 

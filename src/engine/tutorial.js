@@ -1251,7 +1251,7 @@ function derecho(data, plan, cfg, e3, cortes) {
     ],
     lista: listaDe(data, G),
     pasos,
-    esperar: ['Altura del listón del piso.', 'Bisagras compradas y probadas contra el contrachapado.', 'Medida real del inodoro que va en el hueco.', 'Distancia real del borde de atrás del piso hasta el pasarruedas.'],
+    esperar: ['Altura del listón del piso.', 'Bisagras compradas y probadas contra el contrachapado.', 'Medida real del inodoro que va en el hueco.'],
   };
 }
 
