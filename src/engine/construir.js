@@ -1,9 +1,8 @@
-// Arma los muebles (trasero, cama, derecho y la caja del inodoro) a partir de la configuración y valida interferencias.
+// Arma los muebles (trasero, cama y derecho) a partir de la configuración y valida interferencias.
 import { crearContexto } from './contexto.js';
 import { trasero } from './trasero.js';
 import { cama } from './cama.js';
 import { derecho } from './derecho.js';
-import { inodoro } from './inodoro.js';
 import { calcularUniones } from './uniones.js';
 import { planoFondo } from './fondoInclinado.js';
 import { marcarAMedida } from './aMedida.js';
@@ -20,17 +19,16 @@ const solapa = (a, b) => {
   );
 };
 
-export const GRUPOS = ['Mueble trasero', 'Cama', 'Mueble derecho', 'Caja del inodoro'];
+export const GRUPOS = ['Mueble trasero', 'Cama', 'Mueble derecho'];
 
 export function construir(cfg) {
   const ctx = crearContexto(cfg);
   const { van } = cfg;
-  const [GT, GC, GD, GI] = GRUPOS;
+  const [GT, GC, GD] = GRUPOS;
 
   trasero(ctx, GT);
   cama(ctx, GC);
   derecho(ctx, GD);
-  inodoro(ctx, GI);
 
   // Pasarruedas como obstáculos
   const arcos = [

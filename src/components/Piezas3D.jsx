@@ -12,7 +12,6 @@ export const COLORES = {
   'Mueble trasero': '#dcbc8c',
   Cama: '#e8d2a6',
   'Mueble derecho': '#cfae7c',
-  'Caja del inodoro': '#d9c3a0',
 };
 
 export function Caja({ x, y, z, sx, sy, sz, color, opacidad = 1, bordes = '#6b4f2a', onClick, onDoubleClick, onOver, onOut, emisivo, resaltar, brillo, matRef }) {

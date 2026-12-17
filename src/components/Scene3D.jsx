@@ -48,7 +48,6 @@ const DIRECCION_ARMADO = {
   'Mueble trasero': [0.75, 0.75, -1.5],
   Cama: [1.1, 0.9, -1.2],
   'Mueble derecho': [1.6, 0.8, -0.9],
-  'Caja del inodoro': [1.6, 0.8, -0.9],
 };
 
 // Cámara: salta a una vista guardada y vuela (con arco y frenado suave) hacia la pieza elegida y de vuelta

@@ -1136,17 +1136,17 @@ function derecho(data, plan, cfg, e3, cortes) {
   const f = (re) => filas(por(re), cortes);
   const cajones = cajonesDe(data, G);
   const de = cfg.derecho;
-  // Sin la sección de la mesa el mueble termina en la división: no hay segunda puerta ni mesa plegable
-  const conMesa = de.moduloMesa !== false;
+  const ly = data.layout.derecho;
+  const hueco = [de.hueco, de.arco.alto, de.profundidad];
   const pasos = [];
 
   pasos.push({
     id: 'der-1',
     titulo: 'Cortar y rotular',
-    intro: `Todo sale del contrachapado de ${t} mm, salvo el fondo de la alacena y los pisos de los cajones, que son de ${cfg.materiales.fondo.t} mm.`,
+    intro: `Todo sale del contrachapado de ${t} mm, salvo los fondos de la alacena y del hueco abierto y los pisos de los cajones, que son de ${cfg.materiales.fondo.t} mm.`,
     hacer: [
       'Cortá y rotulá cada pieza con su id (DER-xx).',
-      conMesa ? 'Las tres piezas del costado de pared van por separado porque esquivan el pasarruedas: no las unas.' : 'Las dos piezas del costado de pared van por separado porque esquivan el pasarruedas: no las unas.',
+      `El mueble mide ${fmt(ly.largo)} mm de largo, ${fmt(de.alto)} mm de alto y ${fmt(de.profundidad)} mm de profundidad. No lleva panel contra la pared: la pared de la van es el fondo.`,
     ],
     piezas: [],
     tablas: [tablaCortes(G, 'DER-', plan, cfg)],
@@ -1154,48 +1154,60 @@ function derecho(data, plan, cfg, e3, cortes) {
 
   pasos.push({
     id: 'der-2',
-    titulo: 'Caja baja: panel trasero, costados y bases',
-    intro: `El mueble mide ${de.profundidad} mm de profundidad y ${de.largo} mm de largo. Se apoya sobre el pasarruedas derecho y contra la pared.`,
+    titulo: 'Costados y división de abajo',
+    intro: `Las cuatro maderas de pie apoyan en el piso de la van: el costado de atrás, la división entre el pasarruedas y el hueco, y el costado de adelante. Entre ellas quedan el pasarruedas (${fmt(de.arco.largo)} mm de largo) y el hueco libre (${fmt(de.hueco)} mm).`,
     hacer: [
-      'Parate el panel trasero alto contra el cierre trasero de la van, a escuadra.',
-      conMesa ? 'Pegá los tres tramos del costado de pared contra la pared derecha (trasero, sobre el pasarruedas y delantero) y fijalos con escuadras L.' : 'Pegá los dos tramos del costado de pared contra la pared derecha (trasero y sobre el pasarruedas) y fijalos con escuadras L.',
-      conMesa ? 'Bases: una grande hasta el pasarruedas y dos tramos chicos detrás de él. El piso de los cajones apoya sobre el pasarruedas, con fieltro de 5 mm.' : 'Bases: una grande hasta la división y un tramo chico detrás del pasarruedas. El piso de los cajones apoya sobre el pasarruedas, con fieltro de 5 mm.',
-      conMesa ? 'División entre módulos (la que separa cajones de la puerta) y el estante del módulo de la puerta. Todo con cola y 4x40 por los cantos.' : 'División de adelante (cierra el mueble del lado del pasillo, sin segundo módulo). Va con cola y 4x40 por los cantos.',
+      `Parate el costado de atrás a ${fmt(ly.zArco[0] - t)} mm del cierre trasero de la van, contra la pared derecha y a escuadra.`,
+      `La división va a ${fmt(de.arco.largo)} mm del costado de atrás y el costado de adelante a ${fmt(de.hueco)} mm de la división. Controlá que el pasarruedas quede libre, sin tocar ningún tablero.`,
+      'Fijalos provisoriamente al piso con escuadras L, sin apretar: se terminan de fijar cuando está todo armado.',
     ],
-    piezas: [...f(/^Panel trasero alto/), ...f(/^Costado/), ...f(/^Base/), ...f(/^Piso de los cajones/), ...f(/^División/), ...f(/^Estante del módulo/)],
-    ojo: ['La base queda a 80 mm del piso: apoyala en dos listones de recorte (de unos 80 mm de alto) y fijala con escuadras a los costados.'],
+    piezas: [...f(/^Costado/), ...f(/^División del pasarruedas/)],
+    ojo: [`El costado de atrás es más profundo abajo (${fmt(de.profundidad)} mm) que arriba (${fmt(de.abierto.fondo)} mm): son dos maderas.`],
   });
 
   pasos.push({
     id: 'der-3',
-    titulo: conMesa ? 'Mesadas' : 'Mesada',
-    intro: conMesa ? 'La mesada de cajones y la tapa del módulo de la mesa cierran arriba. La mesa plegable se agrega más abajo.' : 'La mesada de cajones cierra el mueble arriba.',
+    titulo: 'Piso, viga y división de los cajones',
+    intro: `El piso de los cajones cubre el pasarruedas y el hueco del inodoro por arriba, a ${fmt(de.arco.alto + t)} mm del piso de la van. La viga nivelada cierra la fila de cajones a ${fmt(de.altoViga)} mm.`,
     hacer: [
-      'Mesada de cajones: sobre los costados y la división, atornillada desde arriba.',
-      ...(conMesa ? ['Tapa del módulo de la mesa: al nivel de la mesada de la puerta, cola y 4x40 a los cantos.'] : []),
+      'Piso de los cajones sobre los costados y la división: cola y tornillos 4x40 por los cantos.',
+      'División entre cajones al centro, parada sobre el piso.',
+      'Viga nivelada arriba de la división, a la misma altura de punta a punta.',
     ],
-    piezas: [...f(/^Mesada de cajones/), ...f(/^Tapa del módulo de la mesa/)],
+    piezas: [...f(/^Piso de los cajones/), ...f(/^División entre cajones/), ...f(/^Viga nivelada/)],
+    ojo: [`La viga de la pared de la van baja unos 20 mm hacia un extremo (de 735 a 715 mm). La viga del mueble queda nivelada a ${fmt(de.altoViga)} mm: donde sobre luz hasta la viga de la pared, poné una cuña de madera.`],
   });
 
   pasos.push({
     id: 'der-4',
-    titulo: 'Marcos de los frentes',
-    intro: conMesa ? 'Dos marcos: el de los cajones (con un frente ciego abajo que tapa el pasarruedas) y el del módulo de la puerta.' : 'Un solo marco: el de los cajones, con un frente ciego abajo que tapa el pasarruedas.',
+    titulo: 'Parte de arriba: hueco abierto y alacena',
+    intro: `Sobre la viga van dos zonas: a la izquierda un hueco abierto de ${fmt(de.abierto.fondo)} mm de fondo para guardar cosas, y a la derecha la alacena cerrada con puerta.`,
     hacer: [
-      'Montantes y travesaños con cola y 4x25 (los 4x40 atraviesan 15 mm).',
-      'El frente ciego bajo los cajones tapa el pasarruedas: va fijo, sin botón.',
-      conMesa ? 'Pegá cada marco a los cantos del mueble y atornillá desde adentro.' : 'Pegá el marco a los cantos del mueble y atornillalo desde adentro.',
+      'División de la alacena sobre la viga, a escuadra.',
+      'Fondo del hueco abierto de 9 mm a 70 mm del frente y tapa del hueco abierto sobre el costado de atrás y la división.',
+      'Fondo de la alacena de 9 mm contra la pared derecha, estante a media altura y tapa de la alacena.',
     ],
-    piezas: [...f(/^Frente de cajones - /), ...f(/^Frente ciego/), ...f(/^Frente del módulo de la mesa - /)],
+    piezas: [...f(/^División de la alacena/), ...f(/^Hueco abierto/), ...f(/^Tapa/), ...f(/^Alacena - (fondo|estante)/)],
   });
 
   pasos.push({
     id: 'der-5',
+    titulo: 'Frente ciego del pasarruedas',
+    intro: 'Una plancha fija a ras del frente que tapa el pasarruedas y el espacio de adelante.',
+    hacer: [
+      'Metela entre el costado de atrás y la división con 2 mm de luz y atornillala desde adentro a los cantos del piso.',
+      'No lleva botón ni bisagras: va fija.',
+    ],
+    piezas: f(/^Frente ciego/),
+  });
+
+  pasos.push({
+    id: 'der-6',
     titulo: 'Cajones y correderas',
-    intro: 'Dos cajones, uno sobre otro, que se tiran hacia el pasillo.',
+    intro: 'Dos cajones lado a lado, que se tiran hacia el pasillo.',
     hacer: [
       'Cada caja: laterales, trasera, piso de 9 mm y una delantera de 15 mm.',
-      'Correderas de 350 mm a ras del borde de adelante, a la altura de la tabla.',
+      'Correderas de 300 mm a ras del borde de adelante, a la altura de la tabla.',
       'Frente: ponelo con 2 mm de luz y atornillalo a la delantera desde adentro, cuatro tornillos 4x25.',
     ],
     piezas: cajones.flatMap((c) => filas(c.piezas, cortes)),
@@ -1203,52 +1215,29 @@ function derecho(data, plan, cfg, e3, cortes) {
   });
 
   pasos.push({
-    id: 'der-6',
-    titulo: 'Alacena',
-    intro: 'Una alacena arriba de los cajones, contra la pared, con una puerta hacia el pasillo.',
-    hacer: [
-      'Fondo de 9 mm contra la pared derecha, base, tapa y lateral delantero con cola y 4x40.',
-      'Estante a media altura sobre dos soportes.',
-      'Atornillá la alacena a la pared con escuadras L (remaches o autoperforantes).',
-    ],
-    piezas: f(/^Alacena - /),
-  });
-
-  pasos.push({
     id: 'der-7',
-    titulo: conMesa ? 'Puertas, bisagras y botones' : 'Puerta, bisagras y botones',
-    intro: conMesa ? 'La puerta del módulo de la mesa y la de la alacena llevan dos bisagras cada una, más un botón push.' : 'La puerta de la alacena lleva dos bisagras y un botón push.',
+    titulo: 'Puerta, bisagras y botones',
+    intro: 'La puerta de la alacena lleva dos bisagras y un botón push, igual que los dos cajones.',
     hacer: [
       'Cazoleta 35 mm, 12 mm de profundidad, centro a 22,5 mm del canto.',
-      conMesa ? 'Dos bisagras por puerta, a 100 mm de cada punta (60 mm en la alacena, que es baja).' : 'Dos bisagras, a 60 mm de cada punta (la alacena es baja).',
+      'Dos bisagras, a 100 mm de cada punta, del lado del costado de adelante.',
       'Botones push del diámetro de la ficha. Las medidas van en la tabla.',
     ],
-    piezas: [...f(/^Puerta del módulo/), ...f(/^Alacena - puerta/)],
+    piezas: f(/^Alacena - puerta/),
     tablas: [tablaBotones(data, G)],
-    ojo: ['Los montantes de 15 mm son muy angostos para la placa de la bisagra. Probá una antes de comprar todas.'],
-  });
-
-  if (conMesa) pasos.push({
-    id: 'der-8',
-    titulo: 'Mesa plegable',
-    intro: 'La tapa de la mesa se abre hacia el centro de la van y queda al nivel de la tapa del módulo.',
-    hacer: [
-      'Bisagra de piano de 1000 mm entre la tapa y el frente del módulo.',
-      'Par de soportes plegables: sostienen la tapa abierta.',
-      'Pasador o cierre para la mesa plegada.',
-    ],
-    piezas: f(/^Tapa de la mesa/),
+    ojo: ['Probá una bisagra en un recorte antes de comprar todas: la placa tiene que agarrar bien en el canto de 15 mm.'],
   });
 
   pasos.push({
-    id: 'der-9',
+    id: 'der-8',
     titulo: 'Fijar a la van y revisar',
-    intro: 'Todo el mueble queda fijo al piso, a la pared derecha y al cierre trasero.',
+    intro: 'Todo el mueble queda fijo al piso, a la pared derecha y a la viga de la pared.',
     hacer: [
-      'Escuadras L entre la base y el piso (tornillos a los listones del piso, con butilo).',
-      'Escuadras L al costado de pared y al fondo de la alacena, con remaches o autoperforantes.',
-      conMesa ? 'Probá cajones, puertas y la mesa abierta y cerrada.' : 'Probá los cajones y la puerta de la alacena.',
-      conMesa ? 'Revisá que la cama abierta no choque con la mesa abierta.' : 'Dejá libre el hueco de adelante: ahí van las piernas de quien use la caja del inodoro.',
+      'Escuadras L entre los costados y el piso (tornillos a los listones del piso, con butilo).',
+      'Escuadras L a la pared derecha en los costados y las divisiones; el fondo de la alacena, con remaches o autoperforantes.',
+      'Viga nivelada atornillada a la viga de la pared, con cuñas donde quede luz.',
+      `Probá los cajones y la puerta. Con la cama extendida tiene que quedar paso entre la cama y el frente del mueble (el mueble sale ${fmt(de.profundidad)} mm de la pared).`,
+      `El hueco libre mide ${fmt(hueco[0])} x ${fmt(hueco[1])} x ${fmt(hueco[2])} mm (largo x alto x fondo): confirmá que el inodoro que elijas entre antes de cortar.`,
     ],
     piezas: [],
   });
@@ -1257,92 +1246,12 @@ function derecho(data, plan, cfg, e3, cortes) {
     grupo: G,
     titulo: 'Mueble derecho',
     resumen: [
-      conMesa
-        ? `Mueble contra la pared derecha: ${de.largo} mm de largo y ${de.profundidad} mm de profundidad, con dos cajones, un módulo con puerta, alacena arriba y una mesa plegable.`
-        : `Mueble contra la pared derecha: ${data.layout.derecho.zZ - data.layout.derecho.zA} mm de largo y ${de.profundidad} mm de profundidad, con dos cajones y una alacena arriba. Sin la sección de la mesa: ese hueco queda libre delante de la caja del inodoro.`,
-      'Apoya sobre el pasarruedas derecho y esquiva el arco.',
+      `Mueble alto contra la pared derecha: ${fmt(ly.largo)} mm de largo, ${fmt(de.alto)} mm de alto y ${fmt(de.profundidad)} mm de profundidad. Abajo el pasarruedas (tapado con un frente ciego), el hueco libre para el inodoro y dos cajones; arriba un hueco abierto y una alacena con puerta.`,
+      'Tapa el pasarruedas derecho: no se apoya sobre él, el piso de los cajones pasa por encima con luz.',
     ],
     lista: listaDe(data, G),
     pasos,
-    esperar: ['Altura del listón del piso.', 'Bisagras compradas y probadas contra el contrachapado.'],
-  };
-}
-
-// ---------- Tutorial de la caja del inodoro ----------
-function cajaInodoro(data, plan, cfg, e3, cortes) {
-  const G = 'Caja del inodoro';
-  const t = cfg.materiales.estructura.t;
-  const por = (re) => data.partes.filter((p) => p.grupo === G && re.test(p.nombre));
-  const f = (re) => filas(por(re), cortes);
-  const ly = data.layout.inodoro;
-  const ino = cfg.inodoro;
-  const q = cfg.equipos.inodoro;
-  const pasos = [];
-
-  pasos.push({
-    id: 'ino-1',
-    titulo: 'Cortar y rotular',
-    intro: `La caja es de contrachapado de ${t} mm: una base, cuatro paredes y la tapa del asiento. Por fuera mide ${fmt(ly.sx)} x ${fmt(ly.sz)} mm y ${fmt(ly.alto)} mm de alto.`,
-    hacer: [
-      'Cortá y rotulá cada pieza con su id (INO-xx).',
-      `Antes de cortar medí el inodoro real: la caja da ${ino.luz} mm de aire por lado y ${q.x} x ${q.z} mm de base. Si el tuyo mide distinto, cambiá las medidas en la configuración.`,
-    ],
-    piezas: [],
-    tablas: [tablaCortes(G, 'INO-', plan, cfg)],
-  });
-
-  pasos.push({
-    id: 'ino-2',
-    titulo: 'Base y paredes',
-    intro: `Las cuatro paredes apoyan sobre la base y el inodoro entra por arriba: adentro quedan ${fmt(ly.sx - 2 * t)} x ${fmt(ly.sz - 2 * t)} mm y ${fmt(ly.altoInt)} mm de alto.`,
-    hacer: [
-      'Base apoyada en el piso. Los dos costados van a los lados y la pared de adelante y la de atrás entre ellos.',
-      'Todo con cola y tornillos 4x40 por los cantos: la pieza de cara de 15 mm la atraviesa y entra 25 mm en el canto.',
-      'Escuadrá con las diagonales antes de que seque la cola.',
-      `Probá el inodoro adentro: tiene que entrar sin forzar y sobrar ${ino.luz} mm por lado.`,
-    ],
-    piezas: [...f(/^Base/), ...f(/^Costado/), ...f(/^Frente/)],
-    ojo: ['La pared de adelante (la que mira al hueco del mueble derecho) y la de atrás son más cortas que la base: van entre los dos costados.'],
-  });
-
-  pasos.push({
-    id: 'ino-3',
-    titulo: 'Tapa del asiento, bisagra y almohadón',
-    intro: 'La tapa es el asiento: cerrada se sienta uno encima, abierta queda parada contra el mueble trasero y se usa el inodoro sentado dentro de la caja.',
-    hacer: [
-      `Bisagra de piano cortada a ${fmt(ly.sx)} mm en el borde de atrás, sobre la cara de arriba de la tapa: así la tapa gira hacia atrás y sube más de 90 grados.`,
-      'Brazo limitador (compás) entre la tapa y la pared de atrás: la traba abierta. Sin él se cierra sobre quien está sentado.',
-      `Almohadón de ${ino.almohadon} mm con funda, a medida de la tapa: se pega o se ata. Con él el asiento queda a unos ${fmt(ly.yAsiento)} mm del piso.`,
-      'Tira de goma antideslizante bajo el inodoro, para que no resbale ni haga ruido en la ruta.',
-    ],
-    piezas: f(/^Tapa del asiento/),
-    ojo: ['La bisagra de piano va a la vista en la tapa: pasá los tornillos de ambos lados por pretaladro de 3 mm para que no se abra el contrachapado.'],
-  });
-
-  pasos.push({
-    id: 'ino-4',
-    titulo: 'Fijar a la van y probar',
-    intro: 'La caja es un asiento: tiene que quedar fija al piso y a la pared derecha, justo donde termina el pasarruedas.',
-    hacer: [
-      'Escuadras L entre la base y el piso de la van, con tornillos a los listones del piso y butilo en los agujeros.',
-      'Escuadras L entre el costado derecho y la pared derecha (remaches o autoperforantes).',
-      'Probá sentado con la tapa cerrada, y con la tapa abierta y trabada con el inodoro adentro.',
-      'Probá con la cama extendida: tiene que pasar sin tocar la caja.',
-      'Probá la puerta de servicio del mueble trasero abierta: queda cerca de la caja.',
-    ],
-    piezas: [],
-  });
-
-  return {
-    grupo: G,
-    titulo: 'Caja del inodoro',
-    resumen: [
-      `Caja de madera contra la pared derecha, pegada al final del pasarruedas derecho: ${fmt(ly.sx)} x ${fmt(ly.sz)} mm por fuera, con el inodoro portátil adentro y la tapa como asiento.`,
-      'Va aparte de los muebles: se arma sola y se fija al piso y a la pared. Mira hacia el hueco que deja el mueble derecho.',
-    ],
-    lista: listaDe(data, G),
-    pasos,
-    esperar: ['Medidas reales del inodoro con el producto en la mano.', 'Comprobar en la van el lugar elegido (si molesta, se cambia en la configuración).'],
+    esperar: ['Altura del listón del piso.', 'Bisagras compradas y probadas contra el contrachapado.', 'Medida real del inodoro que va en el hueco.'],
   };
 }
 
@@ -1382,7 +1291,7 @@ function tornillosPorPaso(pasos, data, grupo) {
 export function armarTutorial(data, plan, cfg, e3) {
   cfgDelTutorial = cfg;
   const cortes = indiceCortes(plan, cfg);
-  const muebles = [trasero(data, plan, cfg, e3, cortes), cama(data, plan, cfg, e3, cortes), derecho(data, plan, cfg, e3, cortes), cajaInodoro(data, plan, cfg, e3, cortes)];
+  const muebles = [trasero(data, plan, cfg, e3, cortes), cama(data, plan, cfg, e3, cortes), derecho(data, plan, cfg, e3, cortes)];
   for (const m of muebles) tornillosPorPaso(m.pasos, data, m.grupo);
   // Datos para la portada de cada mueble: cuántas maderas lleva y cuántos herrajes hay que comprar
   for (const m of muebles) {

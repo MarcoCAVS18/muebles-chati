@@ -6,7 +6,7 @@ con la distribución de la foto de referencia: mueble trasero cruzado de pared a
 panel y los enchufes arriba; cocina con el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado y un cajón de cubiertos debajo, al centro; y agua con
 fregadero arriba, una plancha fija con una puerta de servicio para las mangueras, la bomba y los tubos, y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
 esquinas redondeadas y ranuras en peine, varillas sobre correderas, costados fijos con una puerta que baja y portales en U que salen con la extensión), y mueble
-derecho con cajones y alacena, y una caja de madera con el inodoro portátil cuya tapa es el asiento.
+derecho alto que tapa el pasarruedas, con un hueco libre para el inodoro, dos cajones y una alacena.
 
 ## Uso
 
@@ -228,18 +228,16 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
   que el anafe va a más de 150 mm de la tabla o se pega una chapa de acero o azulejos detrás de las hornallas. Es la última pieza del mueble
   trasero, así que no corrió ningún id.
-- Mueble derecho: se apoya sobre el pasarruedas derecho. Bajo 43 cm solo queda libre la franja del frente (cerrada con un
-  frente ciego) y los dos cajones se acomodan arriba, a partir de los 45 cm.
-  Por defecto va sin la sección de la mesa (`derecho.moduloMesa: false`): quedan 32 maderas (DER-01 a DER-32), termina en la cara de
-  adelante de la división (z = 770) y no lleva ni la segunda puerta ni la mesa plegable. Con `moduloMesa: true` vuelven la sección, su puerta y la mesa
-  (42 maderas). Al sacar la sección se renumeraron los ids DER: los diseños guardados se migran solos (`IDS_VERSION` 12 en `stock.js`).
-- Caja del inodoro (INO-01 a INO-06, contrachapado de 15 mm, `src/engine/inodoro.js`): una caja aparte, contra la pared derecha y pegada al final del
-  pasarruedas derecho (`inodoro.sobreArco` = 5 mm después de que termina el arco, z = 1125), de cara al hueco que deja el mueble derecho. Por
-  fuera mide 433 x 477 mm (el inodoro Thetford Porta Potti 145, de 383 x 427 x 330 mm según su caja, con `inodoro.luz` = 10 mm por lado) y
-  la tapa queda con el almohadón (`inodoro.almohadon` = 30 mm) a unos 395 mm del piso. La tapa lleva bisagra en el borde de atrás, como la tapa de
-  secado: se levanta, se traba con un compás y el inodoro se usa sentado dentro de la caja. Con la cama extendida quedan unos 60 mm de luz. La
-  sección de la mesa no entra ahí porque el pasarruedas derecho (185 mm de intrusión hasta z = 1120) ocupa ese tramo: por eso la caja va justo después del arco.
-  Medidas del inodoro a confirmar con el producto en la mano (`equipos.inodoro`); la puerta de servicio del mueble trasero queda a unos 300 mm de la caja.
+- Mueble derecho (DER-01 a DER-27, contrachapado de 15 mm): un mueble alto contra la pared derecha que tapa el pasarruedas derecho, de 1220 mm de
+  largo (3 tableros + 840 del pasarruedas + 335 del hueco), 1250 de alto y 350 de fondo. No lleva panel contra la pared: la pared es el fondo y los costados
+  y las divisiones apoyan en el piso de la van. De atrás hacia adelante, abajo: el pasarruedas (tapado con un frente ciego fijo), una división y el hueco
+  libre del inodoro, de 335 x 437 x 350 mm y pegado al final del pasarruedas, del lado de la cabina. Encima, el piso de los cajones (a 437 mm) y una
+  fila de dos cajones iguales con su botón push, bajo la viga nivelada (a 715 mm). La viga de la pared de la van baja unos 20 mm hacia un extremo
+  (de 735 a 715 mm): el mueble lleva su propia viga nivelada, a la altura de la parte más baja, y las cuñas tapan la luz. Arriba de la viga: a un lado un
+  hueco abierto de 70 mm de fondo (635 mm de afuera a afuera) y al otro la alacena con una puerta de bisagras de cazoleta y botón push. Las medidas
+  salen de `derecho` en `defaults.js`. El inodoro todavía no está elegido: el hueco no es para el Porta Potti 145 (383 x 427 x 330 mm), que no entra.
+  Se sacaron la mesa plegable, el módulo de la puerta y la caja del inodoro: los ids DER-xx se renumeraron y los diseños guardados pasan a la config nueva
+  solos (`IDS_VERSION` 13 y `DISENO_VERSION` 7 en `stock.js`).
 - El frente de todo el mueble está en z = 1910, a ras de donde termina la cama (ya colocada: el frente no se mueve). El fondo no llega al mamparo: sigue el costado medido
   (533 mm abajo y 388 arriba, `trasero.fondoMedido`), así que detrás queda un aire de unos 10 cm contra la separación y los asientos; la tapa sigue de 500 mm y cubre ese aire.
 - Nido del anafe (sección de la cocina): el anafe va fijo (con una cinta con hebilla) y acostado sobre un estante (TRA-11, cara de arriba a
@@ -296,12 +294,11 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
 - Cama extensible: las varillas van a la misma altura que la placa fija. Los costados del pasillo (CAM-04 y CAM-05) son fijos y llegan a 350 mm;
   los portales (CAM-31 y CAM-32) acompañan a los listones de las correderas y salen con la extensión: van atornillados al lomo móvil y a las
   puntas de los listones, llegan a la cara de arriba de la cama (400 mm) y quedan 5 mm sobre el piso. Las correderas de bajo perfil solo tienen
-  que entrar en el listón de 30 x 30. Con la cama abierta los portales quedan en x 1210 a 1225 (el mueble derecho arranca en 1320); los costados y las
+  que entrar en el listón de 30 x 30. Con la cama abierta los portales quedan en x 1210 a 1225 (el mueble derecho arranca en 1370); los costados y las
   puertas se quedan en su lugar, fijas en la caja. Los portales se agregaron al final de la lista para no mover los ids de las demás piezas.
   Las varillas se deslizan sobre los largueros y el borde del pasarruedas con cinta de teflón. Abiertas quedan en voladizo: hay que probar
   la flexión con peso real. Con la cama abierta quedan 110 mm de pasillo.
 - Correderas de las varillas: de carga, 500 mm, extensión total, 100 kg el par, de bajo perfil. Tienen que recorrer 490 mm: confirmar con la ficha de las que compres.
-- Mesa plegable reducida a 400 mm de ancho para que no pase sobre la cama (con la de 71 cm cerrada quedan 600 mm de pasillo).
 - Consumos de cada aparato.
 - Tamaño de hoja que vende Derome (se usó 2440 x 1220).
 - Ejes del modelo: x = 0 en la pared izquierda mirando desde la puerta trasera hacia los asientos, z = 0 en la

@@ -12,7 +12,7 @@
 //       centro:    el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado (una plancha) y un cajón de cubiertos con los dos cartuchos
 //       derecha:   grifo y fregadero, con dos bidones al piso (uno de agua limpia y uno de aguas grises) que salen por una tapa abatible del costado
 //   - Cama extensible (71 a 120 cm) de plywood: dos módulos (120 y 60) con ventanas y dos placas en peine cuyas varillas salen al pasillo
-//   - Mueble derecho con cajones, puerta bajo la mesa plegable y alacena alta
+//   - Mueble derecho alto: tapa el pasarruedas, hueco para el inodoro, dos cajones y alacena
 
 export const CONFIG_INICIAL = {
   // Medidas tomadas por Marco. Lo marcado como ESTIMADO hay que medirlo.
@@ -111,28 +111,17 @@ export const CONFIG_INICIAL = {
     ventana: { radio: 40, zocalo: 40, cabezal: 40, margen: 58, apoyoCajon: 45 },
   },
 
-  // Mueble derecho: módulo de cajones (atrás), módulo con puerta bajo la mesa y alacena
+  // Mueble derecho: alto, contra la pared derecha, tapa el pasarruedas derecho. Abajo: el pasarruedas (con un frente ciego), el hueco libre del
+  // inodoro y una fila de dos cajones. Arriba de la viga: un hueco abierto poco profundo y una alacena con puerta. Medidas de Marco (tableros de 15 mm):
+  // 122 de largo en total (3 tableros + 84 del pasarruedas + 33,5 del hueco), 125 de alto y 35 de fondo.
   derecho: {
-    profundidad: 400,
-    largo: 1100,
-    zocalo: 80,
-    altoPuerta: 750, // altura del módulo de la mesa
-    altoCajones: 870, // altura de la mesada de cajones
-    largoCajones: 585,
-    alacena: { profundidad: 300, base: 870, alto: 380 },
-    // false: se saca la sección de la mesa (la de la puerta, hacia el mueble trasero) y con ella la mesa plegable, para dejar lugar a la caja
-    // del inodoro. Con true vuelve el módulo de la puerta con su mesa
-    moduloMesa: false,
+    profundidad: 350, // fondo (a lo ancho de la van)
+    alto: 1250,
+    arco: { largo: 840, alto: 437 }, // el pasarruedas derecho que tapa el mueble (MEDIDO)
+    hueco: 335, // largo libre del hueco del inodoro, pegado al final del pasarruedas del lado de la cabina (alto = el del pasarruedas) (MEDIDO)
+    altoViga: 715, // cara de arriba de la viga nivelada: la viga de la pared de la van va de 735 a 715 mm, el mueble sigue la parte más baja
+    abierto: { largo: 635, fondo: 70 }, // hueco abierto de arriba: largo de afuera a afuera (hasta la división de la alacena) y fondo
   },
-
-  mesa: { ancho: 400 }, // con la cama de 71 cm cerrada quedan 600 mm de pasillo
-
-  // Caja de madera con el inodoro portátil adentro: la tapa es el asiento (con un almohadón). Va contra la pared derecha, justo donde
-  // termina el pasarruedas derecho, de cara al hueco que dejó la sección de la mesa del mueble derecho.
-  //   luz: aire entre el inodoro y las paredes de la caja, por lado (ESTIMADO)
-  //   almohadon: grosor del almohadón sobre la tapa (ESTIMADO)
-  //   sobreArco: separación entre el final del pasarruedas y el costado de la caja
-  inodoro: { luz: 10, almohadon: 30, sobreArco: 5 },
 
   // Datos del vehículo (ESTIMADOS)
   vehiculo: {
@@ -164,9 +153,6 @@ export const CONFIG_INICIAL = {
     anafe: { x: 80, y: 295, z: 385 },
     // Cartucho de gas CV 300 Plus: 90 mm de diámetro y 105 de alto (dato de Reimo). Van dos parados en el cajón de cubiertos: uno para conectar y uno de repuesto
     cartucho: { x: 90, y: 105, z: 90 },
-    // Inodoro portátil Thetford Porta Potti 145. MEDIDO de su caja: 427 de fondo, 383 de ancho y 330 de alto (3,6 kg vacío; 15 L de agua arriba y 12 L
-    // de residuos abajo). En la caja va de cara al hueco: el ancho (383) a lo ancho de la van y el fondo (427) hacia el eje z
-    inodoro: { x: 383, y: 330, z: 427 },
     bateriaAuto: { x: 278, y: 190, z: 175 },
     anl: { x: 60, y: 40, z: 40 },
     // Protección de la batería contra el frío (ESTIMADOS: confirmar con cada producto). Van debajo y al lado de la batería.

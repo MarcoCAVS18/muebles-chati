@@ -105,7 +105,6 @@ export default function App() {
     'Mueble trasero': true,
     Cama: true,
     'Mueble derecho': true,
-    'Caja del inodoro': true,
   });
 
   const [nube, setNube] = useState(firebaseActivo ? 'cargando' : 'apagada');
@@ -178,6 +177,14 @@ export default function App() {
               if (bd && bd.x === 215 && bd.y === 400 && bd.z === 290) d.cfg.equipos.bidon = { ...CONFIG_INICIAL.equipos.bidon };
               // Con el grosor medido (190 mm) el bidón de 203 mm estimado pasa a 190 una sola vez; si ya lo cambiaron a mano, se respeta
               if (bd && (d.disenoV || 0) < 5 && bd.x === 416 && bd.y === 408 && bd.z === 203) bd.z = CONFIG_INICIAL.equipos.bidon.z;
+              // El mueble derecho se rehizo (mueble alto sobre el pasarruedas, con hueco para el inodoro): un guardado anterior pasa a la config nueva y se van
+              // la mesa plegable y la caja del inodoro, que ya no existen
+              if ((d.disenoV || 0) < 7) {
+                d.cfg.derecho = { ...CONFIG_INICIAL.derecho };
+                delete d.cfg.mesa;
+                delete d.cfg.inodoro;
+                if (d.cfg.equipos) delete d.cfg.equipos.inodoro;
+              }
               // Medidas reales del mueble trasero (costado de 744 mm, heladera, batería, fregadero, anafe y bidón): un guardado anterior las recibe una
               // sola vez, y solo si el valor viejo sigue siendo el de antes (lo que se cambió a mano se respeta)
               if ((d.disenoV || 0) < 6) {

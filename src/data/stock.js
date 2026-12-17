@@ -24,21 +24,26 @@ export const STOCK_VERSION = 3;
 // 11: la plancha fija de abajo del cajón de la cocina (TRA-18) pasa a ser angosta y entra la puerta de la bahía de cables (TRA-21): las maderas de después suben un lugar.
 // 12: se saca la sección de la mesa del mueble derecho (el módulo de la puerta, con su costado, base, estante, tapa, frente y puerta, y la mesa plegable):
 //     las maderas de después se corren hacia atrás (DER-04 a 42 pasan a ser menos). Entra la caja del inodoro, con ids propios (INO-xx).
-export const IDS_VERSION = 12;
+// 13: se rehace el mueble derecho (mueble alto que tapa el pasarruedas: costados, hueco del inodoro, dos cajones y alacena) y se saca la caja del inodoro:
+//     ninguna madera vieja del derecho (DER-xx) ni de la caja (INO-xx) corresponde a una nueva, así que se descartan.
+export const IDS_VERSION = 13;
 // Sube cuando cambia un valor por defecto del diseño que un guardado viejo no debería conservar.
 // 2: el mueble trasero pasa a llevar siempre el fondo inclinado (se puede volver a apagar y el guardado lo respeta).
 // 3: la tabla de respaldo del mueble trasero baja de 30 a 20 cm de alto.
 // 4: con la cama colocada, la sección eléctrica del mueble trasero pasa de 570 a 500 mm de profundidad.
 // 5: el bidón mide 190 mm de grosor (medido) y los bidones salen de costado por una tapa abatible, sin cajón.
 // 6: medidas reales del mueble trasero (costado TRA-01 de 744 mm, fondo medido, heladera, batería, fregadero, anafe y bidón).
-export const DISENO_VERSION = 6;
+// 7: el mueble derecho se rehace (350 mm de fondo, 1220 de largo, 1250 de alto): un guardado viejo pasa a la config nueva y se van la mesa plegable y la caja del inodoro.
+export const DISENO_VERSION = 7;
 // Pasa un id guardado con la numeración anterior a la actual (desde = IDS_VERSION con la que se guardó); devuelve null si esa pieza ya no existe.
 export function idMigrado(id, desde = 1) {
-  const m = /^(TRA|CAM|DER)-(\d+)$/.exec(id);
+  const m = /^(TRA|CAM|DER|INO)-(\d+)$/.exec(id);
   if (!m) return id;
+  if (m[1] === 'INO') return null;
   let n = Number(m[2]);
   const con = (pref, k) => `${pref}-${String(k).padStart(2, '0')}`;
   if (m[1] === 'DER') {
+    if (desde < 13) return null;
     // 11 a 12: se va la sección de la mesa. DER-04 (costado de pared delantero), 05 (costado delantero), 08 (base delantera), 12 (estante de la puerta),
     // 14 (tapa del módulo), 22 a 25 (frente y puerta del módulo) y 42 (mesa plegable) desaparecen; el resto se corre
     if (desde < 12) {

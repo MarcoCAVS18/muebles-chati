@@ -3,11 +3,6 @@
 export default {
   equipos: {
     fregadero: { nombre: 'Diskho', nota: 'Infälld i toppskivan (Tapa), vattenavsnittet (höger), ovanför de två lådorna' },
-    inodoro: {
-      nombre: 'Bärbar toalett Thetford Porta Potti 145',
-      nota: 'Inuti trälådan, vänd mot luckan vid högra möbeln. Man lyfter sätets lock och sitter inne i lådan; toaletten lyfts rakt upp för att tömma avfallstanken',
-      estado: 'Måtten är tagna från produktkartongen (427 x 383 x 330 mm): kontrollera med toaletten i handen',
-    },
     bidon1: {
       nombre: 'Dunk för rent vatten (20 L, platt)',
       nota: 'Längst bak, på det glidande golvet, vriden åt sidan: öppningen och kranen pekar mot den nedfällbara luckan (höger). Den tas ut åt sidan genom luckan',
@@ -540,17 +535,6 @@ export default {
         'Håll utrymmet runt hällen fritt: inga gardiner eller tyger i närheten.',
       ],
       busqueda: 'bärbar gasolhäll 2 brännare patron husbil',
-    },
-    inodoro: {
-      descripcion: 'Bärbar toalett Thetford Porta Potti 145: spoltank på 15 L upptill och avfallstank på 12 L nedtill (3,6 kg tom). Den står i en trälåda vars lock är sätet.',
-      ubicacion: 'Mot högra väggen, precis där det högra hjulhuset slutar, vänd mot öppningen som blir kvar efter bordsavsnittet i högra möbeln.',
-      consejos: [
-        'Lådan är ungefär 43 x 48 cm utvändigt och toaletten får 10 mm luft på varje sida. Med lock och dyna hamnar sitsen cirka 40 cm över golvet.',
-        'Den används med sätets lock uppfällt och låst med stödarmen, sittande inne i lådan och vänd mot öppningen vid högra möbeln. För att tömma den lyfts hela toaletten rakt upp och avfallstanken tas loss.',
-        'Fäst lådan i högra väggen och golvet med vinkelbeslag: den är en sits och får inte röra sig vid inbromsning eller när man sätter sig.',
-        'Lägg en halkskyddande gummiremsa under toaletten och kör alltid med avfallstanken tömd och ordentligt stängd.',
-      ],
-      busqueda: 'Thetford Porta Potti 145 bärbar toalett husbil',
     },
     cartucho: {
       descripcion: 'Gasolpatron för den bärbara hällen. Det finns två i köksets bestickslåda: en att ansluta till hällen när man lagar mat och en reserv.',

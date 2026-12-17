@@ -3,11 +3,6 @@
 export default {
   equipos: {
     fregadero: { nombre: 'Sink', nota: 'Built into the top panel (Tapa), water section (right), above the two drawers' },
-    inodoro: {
-      nombre: 'Portable toilet Thetford Porta Potti 145',
-      nota: 'Inside the wooden box, facing the gap of the right-hand unit. You lift the seat lid and sit inside the box; it lifts out upwards to empty the waste tank',
-      estado: 'Measurements taken from the product box (427 x 383 x 330 mm): check with the toilet in hand',
-    },
     bidon1: {
       nombre: 'Clean water jerrycan (20 L, flat)',
       nota: 'At the back, on the sliding floor, turned sideways: the cap and tap face the hinged side flap (right). It comes out sideways through that flap',
@@ -540,17 +535,6 @@ export default {
         'Keep the area around the hob clear: no curtains or fabric nearby.',
       ],
       busqueda: 'portable 2 burner cartridge stove campervan',
-    },
-    inodoro: {
-      descripcion: 'Thetford Porta Potti 145 portable toilet: 15 L flush-water tank on top and 12 L waste tank below (3.6 kg empty). It goes inside a wooden box whose lid is the seat.',
-      ubicacion: 'Against the right wall, right where the right wheel arch ends, facing the gap left by the table section of the right-hand unit.',
-      consejos: [
-        'The box measures about 43 x 48 cm outside and the toilet fits with 10 mm of air on each side. With the lid and the cushion the seat is about 40 cm from the floor.',
-        'It is used with the seat lid lifted and locked with the stay arm, sitting inside the box and facing the gap of the right-hand unit. To empty it, lift the whole toilet out and separate the waste tank.',
-        'Fix the box to the right wall and the floor with L brackets: it is a seat and must not move when braking or sitting down.',
-        'Put a non-slip rubber strip under the toilet and always travel with the waste tank emptied and tightly closed.',
-      ],
-      busqueda: 'Thetford Porta Potti 145 portable toilet campervan',
     },
     cartucho: {
       descripcion: 'Gas cartridge for the portable hob. There are two in the kitchen cutlery drawer: one to connect to the hob when cooking and one spare.',

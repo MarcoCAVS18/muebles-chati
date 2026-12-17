@@ -272,17 +272,6 @@ export const ELEMENTOS = {
     ],
     busqueda: 'anafe portátil 2 hornallas cartucho camper',
   },
-  inodoro: {
-    descripcion: 'Inodoro portátil Thetford Porta Potti 145: depósito de agua de enjuague de 15 L arriba y tanque de residuos de 12 L abajo (3,6 kg vacío). Va dentro de una caja de madera cuya tapa es el asiento.',
-    ubicacion: 'Contra la pared derecha, justo donde termina el pasarruedas derecho, de cara al hueco que deja la sección de la mesa del mueble derecho.',
-    consejos: [
-      'La caja mide unos 43 x 48 cm por fuera y el inodoro entra con 10 mm de aire por lado. Con la tapa y el almohadón el asiento queda a unos 40 cm del piso.',
-      'Se usa con la tapa del asiento levantada y trabada con el compás, sentado dentro de la caja y de cara al hueco del mueble derecho. Para vaciarlo se saca el inodoro entero hacia arriba y se separa el tanque de residuos.',
-      'Fijar la caja a la pared derecha y al piso con escuadras: es un asiento y no tiene que moverse al frenar ni al sentarse.',
-      'Poner una tira de goma antideslizante bajo el inodoro y viajar siempre con el tanque de residuos vaciado y bien cerrado.',
-    ],
-    busqueda: 'inodoro portátil Thetford Porta Potti 145 camper',
-  },
   cartucho: {
     descripcion: 'Cartucho de gas para el anafe portátil. Van dos en el cajón de cubiertos de la cocina: uno para conectar al anafe cuando se cocina y uno de repuesto.',
     ubicacion: 'Cajón de cubiertos de la cocina, parados contra la trasera del cajón, debajo del nido del anafe.',
