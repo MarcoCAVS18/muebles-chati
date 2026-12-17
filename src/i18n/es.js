@@ -466,12 +466,13 @@ export default {
       },
     },
     derecho: {
+      zInicio: 'Cara de atrás del mueble (desde las puertas)',
       profundidad: 'Profundidad',
       alto: 'Alto total',
       arco: { largo: 'Pasarruedas: largo', alto: 'Pasarruedas: alto' },
       hueco: 'Hueco del inodoro: largo',
       altoViga: 'Altura de la viga',
-      abierto: { largo: 'Hueco abierto de arriba: largo', fondo: 'Hueco abierto de arriba: fondo' },
+      alacena: { largo: 'Alacena de arriba: largo' },
     },
     equipos: {
       bateria: { x: 'Batería 150 Ah: largo', y: 'Batería 150 Ah: alto', z: 'Batería 150 Ah: ancho' },

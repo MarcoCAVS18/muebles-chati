@@ -466,12 +466,13 @@ export default {
       },
     },
     derecho: {
+      zInicio: 'Back face of the unit (from the rear doors)',
       profundidad: 'Depth',
       alto: 'Total height',
       arco: { largo: 'Wheel arch: length', alto: 'Wheel arch: height' },
       hueco: 'Toilet gap: length',
       altoViga: 'Beam height',
-      abierto: { largo: 'Open gap above: length', fondo: 'Open gap above: depth' },
+      alacena: { largo: 'Cabinet above: length' },
     },
     equipos: {
       bateria: { x: '150 Ah battery: length', y: '150 Ah battery: height', z: '150 Ah battery: width' },

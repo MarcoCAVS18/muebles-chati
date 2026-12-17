@@ -127,14 +127,14 @@ export const SECCIONES_CFG = [
     clave: 'derecho',
     titulo: 'Mueble derecho',
     campos: [
+      { ruta: 'derecho.zInicio', etiqueta: 'Cara de atrás del mueble (desde las puertas)' },
       { ruta: 'derecho.profundidad', etiqueta: 'Profundidad' },
       { ruta: 'derecho.alto', etiqueta: 'Alto total' },
       { ruta: 'derecho.arco.largo', etiqueta: 'Pasarruedas: largo' },
       { ruta: 'derecho.arco.alto', etiqueta: 'Pasarruedas: alto' },
       { ruta: 'derecho.hueco', etiqueta: 'Hueco del inodoro: largo' },
       { ruta: 'derecho.altoViga', etiqueta: 'Altura de la viga' },
-      { ruta: 'derecho.abierto.largo', etiqueta: 'Hueco abierto de arriba: largo' },
-      { ruta: 'derecho.abierto.fondo', etiqueta: 'Hueco abierto de arriba: fondo' },
+      { ruta: 'derecho.alacena.largo', etiqueta: 'Alacena de arriba: largo' },
     ],
   },
   {

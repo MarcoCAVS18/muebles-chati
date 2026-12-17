@@ -466,12 +466,13 @@ export default {
       },
     },
     derecho: {
+      zInicio: 'Skåpets bakkant (från bakdörrarna)',
       profundidad: 'Djup',
       alto: 'Total höjd',
       arco: { largo: 'Hjulhus: längd', alto: 'Hjulhus: höjd' },
       hueco: 'Toalettutrymme: längd',
       altoViga: 'Balkens höjd',
-      abierto: { largo: 'Öppet utrymme ovanför: längd', fondo: 'Öppet utrymme ovanför: djup' },
+      alacena: { largo: 'Skåp ovanför: längd' },
     },
     equipos: {
       bateria: { x: 'Batteri 150 Ah: längd', y: 'Batteri 150 Ah: höjd', z: 'Batteri 150 Ah: bredd' },

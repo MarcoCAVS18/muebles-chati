@@ -111,16 +111,17 @@ export const CONFIG_INICIAL = {
     ventana: { radio: 40, zocalo: 40, cabezal: 40, margen: 58, apoyoCajon: 45 },
   },
 
-  // Mueble derecho: alto, contra la pared derecha, tapa el pasarruedas derecho. Abajo: el pasarruedas (con un frente ciego), el hueco libre del
-  // inodoro y una fila de dos cajones. Arriba de la viga: un hueco abierto poco profundo y una alacena con puerta. Medidas de Marco (tableros de 15 mm):
-  // 122 de largo en total (3 tableros + 84 del pasarruedas + 33,5 del hueco), 125 de alto y 35 de fondo.
+  // Mueble derecho: contra la pared derecha, tapa el pasarruedas derecho. Mirándolo de frente, de derecha a izquierda (de atrás hacia la cabina): el hueco libre del
+  // inodoro y el pasarruedas (frente ciego, sección sin uso por ahora). Arriba una fila de dos cajones y la mesada; solo del lado de atrás, arriba de la mesada, una alacena
+  // con puerta. Medidas de Marco (tableros de 15 mm): 122 de largo en total (3 tableros + 84 del pasarruedas + 33,5 del hueco), 125 de alto y 35 de fondo.
   derecho: {
+    zInicio: 0, // cara de atrás del mueble, medida desde las puertas de atrás (de ahí salen el hueco, la división y el pasarruedas)
     profundidad: 350, // fondo (a lo ancho de la van)
-    alto: 1250,
+    alto: 1250, // alto total (llega hasta arriba solo del lado de la alacena)
     arco: { largo: 840, alto: 437 }, // el pasarruedas derecho que tapa el mueble (MEDIDO)
-    hueco: 335, // largo libre del hueco del inodoro, pegado al final del pasarruedas del lado de la cabina (alto = el del pasarruedas) (MEDIDO)
-    altoViga: 715, // cara de arriba de la viga nivelada: la viga de la pared de la van va de 735 a 715 mm, el mueble sigue la parte más baja
-    abierto: { largo: 635, fondo: 70 }, // hueco abierto de arriba: largo de afuera a afuera (hasta la división de la alacena) y fondo
+    hueco: 335, // largo libre del hueco del inodoro, del lado de las puertas de atrás, pegado al pasarruedas (alto = el del pasarruedas) (MEDIDO)
+    altoViga: 715, // cara de arriba de la mesada: la viga de la pared de la van va de 735 a 715 mm, el mueble sigue la parte más baja
+    alacena: { largo: 585 }, // alacena de arriba, del lado de atrás: largo de afuera a afuera
   },
 
   // Datos del vehículo (ESTIMADOS)

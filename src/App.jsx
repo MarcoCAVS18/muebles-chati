@@ -179,7 +179,7 @@ export default function App() {
               if (bd && (d.disenoV || 0) < 5 && bd.x === 416 && bd.y === 408 && bd.z === 203) bd.z = CONFIG_INICIAL.equipos.bidon.z;
               // El mueble derecho se rehizo (mueble alto sobre el pasarruedas, con hueco para el inodoro): un guardado anterior pasa a la config nueva y se van
               // la mesa plegable y la caja del inodoro, que ya no existen
-              if ((d.disenoV || 0) < 7) {
+              if ((d.disenoV || 0) < 8) {
                 d.cfg.derecho = { ...CONFIG_INICIAL.derecho };
                 delete d.cfg.mesa;
                 delete d.cfg.inodoro;

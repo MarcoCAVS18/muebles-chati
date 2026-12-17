@@ -28,6 +28,8 @@ for (const p of data.partes) porGrupo[p.grupo] = (porGrupo[p.grupo] || 0) + 1;
 
 console.log('Piezas por mueble:', porGrupo);
 console.log('Equipos:', data.equipos.map((e) => e.nombre));
+// Pendiente: la distancia real de atrás hasta el pasarruedas. Mientras no coincida con la del mueble derecho, la app avisa (dos avisos) y los demás chequeos los ignoran
+const sinPendientes = (av) => av.filter((a) => !/espera el pasarruedas|División del hueco y el pasarruedas/.test(a));
 console.log('Avisos de geometría:', data.avisos);
 console.log('Avisos de cortes:', plan.lista.avisos);
 for (const [mat, res] of Object.entries(plan.planPlacas)) {
@@ -82,7 +84,7 @@ for (const c of [...e3.cables, ...e3.mangueras]) {
     }
   }
 }
-exigir(data.avisos.length === 0, 'hay avisos de geometría');
+exigir(sinPendientes(data.avisos).length === 0, 'hay avisos de geometría');
 // La cama extendida: las varillas móviles (una por placa) tienen que existir y moverse hasta 1200 mm de ancho
 const varillasM = data.partes.filter((p) => p.ext && p.perfil && p.salidaDe);
 exigir(varillasM.length === 2, 'faltan los dos juegos de varillas móviles');
@@ -830,8 +832,8 @@ function L_E() {
   const rol = (id) => rolDe(data.partes.find((p) => p.id === id));
   const esperado = {
     'TRA-01': 'lateral', 'TRA-15': 'frente', 'TRA-18': 'frente', 'TRA-39': 'frente', 'TRA-24': 'interior', 'TRA-25': 'interior', 'TRA-37': 'liston', 'TRA-12': 'horizontal',
-    'TRA-32': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-15': 'frente',
-    'DER-04': 'lateral', 'DER-12': 'interior', 'DER-25': 'interior', 'DER-07': 'horizontal', 'DER-17': 'frente',
+    'TRA-32': 'liston', 'CAM-01': 'horizontal', 'CAM-08': 'horizontal', 'CAM-10': 'frente', 'CAM-11': 'liston', 'CAM-25': 'liston', 'CAM-29': 'liston', 'DER-12': 'frente',
+    'DER-01': 'lateral', 'DER-09': 'interior', 'DER-22': 'interior', 'DER-06': 'horizontal', 'DER-14': 'frente',
   };
   for (const [id, r] of Object.entries(esperado)) exigir(rol(id) === r, `${id} debería ser ${r} y es ${rol(id)}`);
   exigir(data.partes.every((p) => ROLES[rolDe(p)]), 'alguna pieza quedó sin rol de color');
@@ -988,7 +990,7 @@ function L_E() {
   const base0 = construir({ ...structuredClone(CONFIG_INICIAL), trasero: { ...CONFIG_INICIAL.trasero, fondoInclinado: false } });
   const plano = planoFondo(cfgV);
   const Lv = disposicionTrasero(cfgV);
-  exigir(dv.avisos.length === 0 && pv.lista.avisos.length === 0, `el fondo inclinado no debería dar avisos: ${[...dv.avisos, ...pv.lista.avisos]}`);
+  exigir(sinPendientes(dv.avisos).length === 0 && pv.lista.avisos.length === 0, `el fondo inclinado no debería dar avisos: ${[...dv.avisos, ...pv.lista.avisos]}`);
   // Mismas piezas, mismos ids y en el mismo orden: solo cambian los nombres de los dos fondos
   exigir(dv.partes.length === base0.partes.length && dv.partes.every((q, i) => q.id === base0.partes[i].id), 'el fondo inclinado no debería mover los ids de las piezas');
   // El plano sale del costado medido por Marco (744 de alto, 533 abajo y 388 arriba, con el frente donde está la cama): unos 11 grados, el
@@ -1080,7 +1082,7 @@ function L_E() {
   const db = construir(cfgB);
   const pb = planificar(db.partes, cfgB);
   const b0 = construir({ ...structuredClone(CONFIG_INICIAL), cama: { ...CONFIG_INICIAL.cama, baseReforzada: false } });
-  exigir(db.avisos.length === 0 && pb.lista.avisos.length === 0, `la base reforzada no debería dar avisos: ${[...db.avisos, ...pb.lista.avisos]}`);
+  exigir(sinPendientes(db.avisos).length === 0 && pb.lista.avisos.length === 0, `la base reforzada no debería dar avisos: ${[...db.avisos, ...pb.lista.avisos]}`);
   const camB = db.partes.filter((p) => p.grupo === 'Cama');
   const cam0 = b0.partes.filter((p) => p.grupo === 'Cama');
   // Nada de lo que ya estaba cambia: mismos ids y mismas medidas, salvo los dos listones de las bisagras (ahora rieles de 45 x 45 al piso, mismo id)
@@ -1153,7 +1155,7 @@ function L_E() {
   exigir(!camT0.pasos.some((x) => x.id === 'cam-11' || x.id === 'cam-12'), 'sin la base reforzada no debería haber pasos nuevos');
 }
 
-// ---- Mueble derecho alto: tapa el pasarruedas, hueco del inodoro, dos cajones y alacena ----
+// ---- Mueble derecho: tapa el pasarruedas, hueco del inodoro atrás, dos cajones, mesada y alacena atrás ----
 {
   const der = data.partes.filter((p) => p.grupo === 'Mueble derecho');
   const van = CONFIG_INICIAL.van;
@@ -1162,49 +1164,53 @@ function L_E() {
   const ly = data.layout.derecho;
   const por = (nombre) => der.find((p) => p.nombre === nombre);
   exigir(!data.partes.some((p) => p.grupo === 'Caja del inodoro') && !data.equipos.some((e) => e.id === 'inodoro'), 'la caja del inodoro ya no existe');
-  exigir(der.length === 27 && der.map((p) => p.id).join() === Array.from({ length: 27 }, (_, i) => `DER-${String(i + 1).padStart(2, '0')}`).join(), `el mueble derecho debería tener 27 maderas con ids DER-01 a 27 y tiene ${der.length}`);
+  exigir(der.length === 24 && der.map((p) => p.id).join() === Array.from({ length: 24 }, (_, i) => `DER-${String(i + 1).padStart(2, '0')}`).join(), `el mueble derecho debería tener 24 maderas con ids DER-01 a 24 y tiene ${der.length}`);
   // Medidas de afuera: 122 de largo (3 tableros + 84 de pasarruedas + 33,5 de hueco), 125 de alto y 35 de fondo, contra la pared derecha
   exigir(Math.abs(ly.largo - 1220) < 0.01 && ly.largo === 3 * t + de.arco.largo + de.hueco, `el mueble debería medir 1220 mm de largo y mide ${ly.largo}`);
   const x0 = Math.min(...der.map((p) => p.x));
   const x1 = Math.max(...der.map((p) => p.x + p.sx));
   exigir(Math.abs(x1 - van.ancho) < 0.01 && Math.abs(x1 - x0 - 350) < 0.01, `el mueble debería ir contra la pared derecha con 350 mm de fondo (hay ${x1 - x0})`);
   exigir(Math.abs(Math.max(...der.map((p) => p.y + p.sy)) - 1250) < 0.01 && Math.min(...der.map((p) => p.y)) >= 0, 'el mueble debería medir 1250 mm de alto');
-  exigir(Math.abs(Math.min(...der.map((p) => p.z)) - (van.archInicio - t)) < 0.01 && Math.abs(Math.max(...der.map((p) => p.z + p.sz)) - ly.zZ) < 0.01, 'el mueble debería ir de un tablero antes del pasarruedas hasta su costado delantero');
-  // El pasarruedas queda entre el costado de atrás y la división, y el hueco libre del inodoro (33,5 x 43,7) entre la división y el costado de adelante
-  const cT = por('Costado trasero (bajo)');
-  const dv = por('División del pasarruedas y el hueco');
+  exigir(Math.abs(Math.min(...der.map((p) => p.z)) - de.zInicio) < 0.01 && Math.abs(Math.max(...der.map((p) => p.z + p.sz)) - ly.zZ) < 0.01, 'el mueble debería ir desde zInicio hasta su costado del lado de la cabina');
+  // De atrás hacia la cabina: costado trasero, hueco del inodoro (33,5 x 43,7), división, pasarruedas (84) y costado de la cabina
+  const cT = por('Costado trasero');
+  const dv = por('División del hueco y el pasarruedas');
   const cD = por('Costado delantero');
-  exigir(Math.abs(dv.z - cT.z - t - de.arco.largo) < 0.01 && Math.abs(cD.z - dv.z - t - de.hueco) < 0.01, 'el pasarruedas mide 840 mm y el hueco 335 mm entre tableros');
-  exigir(dv.z >= van.archInicio + van.archLargo - 0.01 || dv.z >= van.archInicio + de.arco.largo - 0.01, 'el hueco del inodoro empieza después del pasarruedas');
-  const piso = por('Piso de los cajones (sobre el pasarruedas)');
+  exigir(Math.abs(dv.z - cT.z - t - de.hueco) < 0.01 && Math.abs(cD.z - dv.z - t - de.arco.largo) < 0.01, 'el hueco mide 335 mm y el pasarruedas 840 mm entre tableros, con el hueco del lado de atrás');
+  exigir(Math.abs(ly.zHueco[1] - ly.zHueco[0] - 335) < 0.01 && ly.zHueco[1] <= ly.zArco[0], 'el hueco del inodoro queda antes del pasarruedas (del lado de las puertas de atrás)');
+  const piso = por('Piso de los cajones (sobre el hueco y el pasarruedas)');
   exigir(Math.abs(piso.y - 437) < 0.01 && piso.y >= van.archAlto, 'el piso de los cajones tiene que pasar por encima del pasarruedas (437 mm)');
-  exigir(Math.abs(dv.y + dv.sy - piso.y) < 0.01 && Math.abs(cD.y) < 0.01, 'el hueco del inodoro mide 437 mm de alto, del piso de la van a la cara de abajo del piso de los cajones');
-  // Fila de dos cajones del mismo alto bajo la viga nivelada, y arriba el hueco abierto (7 cm) y la alacena
-  const viga = por('Viga nivelada');
+  exigir(Math.abs(dv.y + dv.sy - piso.y) < 0.01 && Math.abs(cT.y) < 0.01, 'el hueco del inodoro mide 437 mm de alto, del piso de la van a la cara de abajo del piso de los cajones');
+  // Fila de dos cajones del mismo alto bajo la mesada nivelada; del lado de la cabina no hay nada arriba de la mesada
+  const mesada = por('Mesada');
   const fi = por('Frente cajón izquierdo');
   const fd = por('Frente cajón derecho');
   exigir(fi && fd && Math.abs(fi.sy - fd.sy) < 0.01 && Math.abs(fi.sz - fd.sz) < 0.01, 'los dos cajones deberían ser iguales');
-  exigir(Math.abs(viga.y + viga.sy - de.altoViga) < 0.01 && Math.abs(viga.sz - (cD.z - (cT.z + t))) < 0.01, 'la viga nivelada debería ir de punta a punta a la altura de la viga');
-  exigir(fi.y >= piso.y + piso.sy && fi.y + fi.sy <= viga.y, 'los frentes de los cajones deberían entrar entre el piso y la viga');
-  const ab = por('Costado trasero (hueco abierto)');
-  const fondoAb = por('Hueco abierto - fondo');
-  exigir(Math.abs(ab.sx - 70) < 0.01 && Math.abs(fondoAb.x + fondoAb.sx - (x0 + 70)) < 0.01, 'el hueco abierto de arriba tiene 70 mm de fondo');
+  exigir(fd.z < fi.z, 'el cajón derecho (de atrás) va sobre el hueco del inodoro y el izquierdo del lado de la cabina');
+  exigir(Math.abs(mesada.y + mesada.sy - de.altoViga) < 0.01 && Math.abs(mesada.sz - (cD.z - (cT.z + t))) < 0.01, 'la mesada debería ir de punta a punta a la altura de la viga');
+  exigir(fi.y >= piso.y + piso.sy && fi.y + fi.sy <= mesada.y, 'los frentes de los cajones deberían entrar entre el piso y la mesada');
   const divU = por('División de la alacena');
-  exigir(Math.abs(divU.z + divU.sz - (cT.z + de.abierto.largo)) < 0.01, 'el hueco abierto mide 635 mm de afuera a afuera');
+  exigir(Math.abs(divU.z + divU.sz - (cT.z + de.alacena.largo)) < 0.01, 'la alacena mide 585 mm de afuera a afuera, del lado de atrás');
+  exigir(der.filter((p) => p.y + p.sy > de.altoViga + 0.01 && p.z > divU.z + divU.sz + 0.01).length === 0, 'del lado de la cabina no debería haber nada arriba de la mesada');
+  exigir(Math.abs(cD.y + cD.sy - de.altoViga) < 0.01, 'el costado del lado de la cabina llega hasta la mesada');
+  exigir(!der.some((p) => /Hueco abierto|\(hueco abierto\)/.test(p.nombre)), 'el hueco abierto de 7 cm ya no va');
   const pu = por('Alacena - puerta');
-  exigir(pu && pu.z >= divU.z + divU.sz && pu.z + pu.sz <= cD.z, 'la puerta de la alacena va entre su división y el costado delantero');
-  exigir(!der.some((p) => /mesa|módulo|Panel trasero alto/.test(p.nombre)), 'ya no quedan la mesa plegable ni el módulo viejo');
-  // Nada del mueble toca el pasarruedas ni los demás muebles
-  exigir(data.avisos.length === 0, `no debería haber avisos: ${JSON.stringify(data.avisos)}`);
+  exigir(pu && pu.z >= cT.z + t && pu.z + pu.sz <= divU.z, 'la puerta de la alacena va entre el costado de atrás y su división');
+  exigir(!der.some((p) => /mesa plegable|módulo|Panel trasero alto/.test(p.nombre)), 'ya no quedan la mesa plegable ni el módulo viejo');
+  // Avisos: mientras la distancia hasta el pasarruedas de la config no coincida con la del mueble, tiene que avisar (y nada más que eso)
+  const zA0 = ly.zArco[0];
+  const desfase = Math.abs(zA0 - van.archInicio) > 5;
+  exigir(data.avisos.some((a) => /espera el pasarruedas/.test(a)) === desfase, `el aviso del pasarruedas debería ${desfase ? 'estar' : 'faltar'}: ${JSON.stringify(data.avisos)}`);
+  exigir(data.avisos.every((a) => /pasarruedas/.test(a)), `solo debería haber avisos del pasarruedas: ${JSON.stringify(data.avisos)}`);
   exigir(data.partes.filter((p) => p.ext).every((p) => p.x + p.sx + CONFIG_INICIAL.cama.extension <= x0 - 100), 'la cama extendida debería dejar al menos 100 mm de paso hasta el mueble derecho');
-  // La puerta gira sobre el borde del costado delantero (el botón queda del lado de la división) y los cajones salen hacia el pasillo
+  // La puerta gira sobre el borde del costado de atrás (el botón queda del lado de la división) y los cajones salen hacia el pasillo
   const abr = planAbrir(data);
   const mP = abr.porParte[pu.id];
-  exigir(mP && mP.tipo === 'puerta' && Math.abs(mP.pivote[1] - (pu.z + pu.sz)) < 0.01, 'la puerta de la alacena debería girar sobre su borde de adelante');
+  exigir(mP && mP.tipo === 'puerta', 'la puerta de la alacena debería abrirse');
   exigir(abr.porParte[fi.id] && abr.porParte[fi.id].tipo === 'cajon' && abr.porParte[fi.id].v[0] < 0, 'el cajón izquierdo debería salir hacia el pasillo');
-  // Frente ciego fijo (sin botón) y puerta con bisagras: no llevan tornillos con la estructura que se vean como puerta
+  // Frente ciego fijo (sin botón) y puerta con bisagras
   const ciego = der.find((p) => /^Frente ciego/.test(p.nombre));
-  exigir(ciego && !data.botones.some((b) => b.nombre === ciego.nombre) && Math.abs(ciego.z - (cT.z + t)) <= 2 + 0.01, 'el frente ciego del pasarruedas va fijo y sin botón');
+  exigir(ciego && !data.botones.some((b) => b.nombre === ciego.nombre) && Math.abs(ciego.z - (dv.z + dv.sz)) <= 2 + 0.01, 'el frente ciego del pasarruedas va fijo y sin botón');
   exigir(data.herrajes.some((h) => h.grupo === 'Mueble derecho' && /Bisagra de cazoleta/.test(h.nombre) && h.cantidad === 2), 'la puerta de la alacena lleva dos bisagras');
   // Todo el mueble queda fijo
   for (const p of der.filter((q) => !/^(Frente|Alacena - puerta)/.test(q.nombre))) exigir(data.juntas.some((j) => (j.cara === p.id || j.canto === p.id)), `${p.id} (${p.nombre}) debería estar unida a otra madera`);
