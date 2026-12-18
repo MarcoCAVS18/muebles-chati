@@ -506,7 +506,7 @@ exigir(ele.caminos.some((c) => /lámpara/.test(c.nombre)) && ele.caminos.some((c
 // Botones push: uno por frente, sobre la cara del frente, sin pisar otras piezas
 const cuentaB = {};
 for (const b of data.botones) cuentaB[b.grupo] = (cuentaB[b.grupo] || 0) + 1;
-exigir(cuentaB['Mueble trasero'] === 5 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 3, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
+exigir(cuentaB['Mueble trasero'] === 5 && cuentaB.Cama === 3 && cuentaB['Mueble derecho'] === 4, `cantidad de botones push inesperada: ${JSON.stringify(cuentaB)}`);
 const botonesDeco = data.decos.filter((d) => d.forma === 'boton');
 exigir(botonesDeco.length === data.botones.length, 'cada botón debería dibujarse en el 3D');
 for (const b of data.botones) {
@@ -563,7 +563,8 @@ exigir(e3.cables.some((c) => c.hasta === 'bomba') && CARGAS_INICIALES.some((c) =
 // ---- Modo pieza: contorno, descripción de cortes, cámara y cotas ----
 const conContorno = data.partes.filter((p) => contorno(p));
 // Con el fondo inclinado se suman 3: el costado derecho y los dos divisores, que llevan el borde de atrás inclinado
-const contornosEsperados = cfgI.trasero.fondoInclinado ? 19 : 16;
+// El mueble derecho suma 3: la mesada y la tapa de la alacena (una esquina redondeada cada una) y su tabla abatible (las dos de abajo)
+const contornosEsperados = (cfgI.trasero.fondoInclinado ? 19 : 16) + 3;
 exigir(conContorno.length === contornosEsperados, `deberían tener contorno propio ${contornosEsperados} piezas (2 placas, 2 juegos de varillas, el frente del pie con su puerta, 2 costados fijos, 2 portales, 2 puertas de los módulos, el costado izquierdo con su puerta, la plancha del frente del agua con su calado, la tapa con su muesca y la tapa de secado${cfgI.trasero.fondoInclinado ? ', más el costado derecho y los 2 divisores inclinados' : ''}), hay ${conContorno.length}`);
 const cab = data.partes.find((p) => /^Placa de la cabecera/.test(p.nombre));
 const pie = data.partes.find((p) => /^Placa del pie/.test(p.nombre));
@@ -644,7 +645,7 @@ exigir(!data.partes.some((p) => p.grupo === 'Cama' && /cajón|Cajón/.test(p.nom
 // Las puertas quedan fijas en la caja (no salen con la extensión), bajan sobre su borde de abajo y las bisagras van a un listón fijo pegado al costado cerrado
 exigir(frentesCajon.every((p) => !p.ext && p.bisagraAbajo), 'las puertas de la cama deberían quedar fijas en la caja y bajar sobre su borde de abajo');
 {
-  const lb = data.partes.filter((p) => /^(Listón de las bisagras|Riel del pasillo)/.test(p.nombre));
+  const lb = data.partes.filter((p) => p.grupo === 'Cama' && /^(Listón de las bisagras|Riel del pasillo)/.test(p.nombre));
   exigir(lb.length === 2 && lb.every((p) => !p.ext && Math.abs(p.x + p.sx - costados[0].x) < 0.01), 'los listones de las bisagras deberían quedar fijos contra la cara de adentro del costado cerrado');
   for (const f of frentesCajon) {
     const l = lb.find((q) => q.z <= f.z + 3 && q.z + q.sz >= f.z + f.sz - 3);
@@ -843,7 +844,7 @@ function L_E() {
   exigir(ESTADOS.tenemos.color !== ESTADOS.falta.color, 'los dos colores de la madera deberían ser distintos');
   exigir(!Object.values(ROLES).some((r) => r.color === ESTADOS.tenemos.color || r.color === ESTADOS.falta.color), 'los colores de tenemos y falta no deberían repetir los de los roles');
   const set = new Set(TENEMOS_INICIAL);
-  exigir(data.partes.filter((p) => p.tipo === 'liston' && !/^(Riel del pie|Riel de la cabecera|Listón de piso|Viga del medio|Poste|Apoyo bajo la base)/.test(p.nombre)).every((p) => set.has(p.id)), 'todos los listones están cortados: deberían figurar como que ya los tenemos');
+  exigir(data.partes.filter((p) => p.tipo === 'liston' && !/^(Riel del pie|Riel de la cabecera|Listón de piso|Viga del medio|Poste|Apoyo bajo la base|Listón de las bisagras \(pasarruedas\))/.test(p.nombre)).every((p) => set.has(p.id)), 'todos los listones están cortados: deberían figurar como que ya los tenemos');
   exigir(data.partes.filter((p) => p.grupo === 'Cama' && /^CAM-(0\d|[12]\d|3[0-2])$/.test(p.id)).every((p) => estadoDe(p, set) === 'tenemos'), 'las maderas de la lista deberían figurar como que ya las tenemos');
   exigir(data.partes.filter((p) => p.grupo !== 'Cama').every((p) => estadoDe(p, set) === 'falta'), 'las maderas de los otros muebles deberían figurar como que faltan');
   exigir(estadoDe(data.partes.find((p) => p.id === 'CAM-33'), set) === 'falta', 'CAM-33 (la madera de 5 mm sobre el pasarruedas) debería figurar como que falta');
@@ -893,7 +894,7 @@ function L_E() {
       }
     }
   }
-  const idsAlas = new Set(data.partes.filter((q) => q.bisagraTecho).map((q) => q.id)); // la tapa de secado sube, no baja: va aparte
+  const idsAlas = new Set(data.partes.filter((q) => q.bisagraTecho || q.grupo === 'Mueble derecho').map((q) => q.id)); // la tapa de secado sube, no baja, y las del mueble derecho tienen su propio chequeo: van aparte
   const tapas = Object.entries(ab.porParte).filter(([id, m]) => (m.tipo === 'tapa' || m.tipo === 'tapaX') && !idsAlas.has(id));
   exigir(tapas.length === 4 && tapas.every(([, m]) => Math.abs(Math.abs(m.giro) - Math.PI / 2) < 1e-6), 'las tres puertas de la cama y la tapa de los bidones deberían bajar 90 grados sobre su borde de abajo');
   exigir(tapas.filter(([, m]) => m.tipo === 'tapa').length === 3 && tapas.filter(([, m]) => m.tipo === 'tapaX').length === 1, 'dos puertas de la cama y la tapa de los bidones bajan hacia un costado (eje en z) y la del frente del pie hacia la puerta trasera (eje en x)');
@@ -1162,14 +1163,17 @@ function L_E() {
   const ly = data.layout.derecho;
   const por = (nombre) => der.find((p) => p.nombre === nombre);
   exigir(!data.partes.some((p) => p.grupo === 'Caja del inodoro') && !data.equipos.some((e) => e.id === 'inodoro'), 'la caja del inodoro ya no existe');
-  exigir(der.length === 24 && der.map((p) => p.id).join() === Array.from({ length: 24 }, (_, i) => `DER-${String(i + 1).padStart(2, '0')}`).join(), `el mueble derecho debería tener 24 maderas con ids DER-01 a 24 y tiene ${der.length}`);
+  exigir(der.length === 26 && der.map((p) => p.id).join() === Array.from({ length: 26 }, (_, i) => `DER-${String(i + 1).padStart(2, '0')}`).join(), `el mueble derecho debería tener 26 maderas con ids DER-01 a 26 y tiene ${der.length}`);
   // Medidas de afuera: 122 de largo (3 tableros + 84 de pasarruedas + 33,5 de hueco), 125 de alto y 35 de fondo, contra la pared derecha
   exigir(Math.abs(ly.largo - 1220) < 0.01 && ly.largo === 3 * t + de.arco.largo + de.hueco, `el mueble debería medir 1220 mm de largo y mide ${ly.largo}`);
-  const x0 = Math.min(...der.map((p) => p.x));
-  const x1 = Math.max(...der.map((p) => p.x + p.sx));
+  // La tabla abatible cuelga plegada contra el costado de la cabina, fuera del largo del mueble: no cuenta para sus extremos
+  const abat = por('Mesada abatible (cuelga contra el costado de la cabina)');
+  const cuerpo = der.filter((p) => p !== abat);
+  const x0 = Math.min(...cuerpo.map((p) => p.x));
+  const x1 = Math.max(...cuerpo.map((p) => p.x + p.sx));
   exigir(Math.abs(x1 - van.ancho) < 0.01 && Math.abs(x1 - x0 - 350) < 0.01, `el mueble debería ir contra la pared derecha con 350 mm de fondo (hay ${x1 - x0})`);
-  exigir(Math.abs(Math.max(...der.map((p) => p.y + p.sy)) - 1250) < 0.01 && Math.min(...der.map((p) => p.y)) >= 0, 'el mueble debería medir 1250 mm de alto');
-  exigir(Math.abs(Math.min(...der.map((p) => p.z)) - de.zInicio) < 0.01 && Math.abs(Math.max(...der.map((p) => p.z + p.sz)) - ly.zZ) < 0.01, 'el mueble debería ir desde zInicio hasta su costado del lado de la cabina');
+  exigir(Math.abs(Math.max(...cuerpo.map((p) => p.y + p.sy)) - 1250) < 0.01 && Math.min(...der.map((p) => p.y)) >= 0, 'el mueble debería medir 1250 mm de alto');
+  exigir(Math.abs(Math.min(...cuerpo.map((p) => p.z)) - de.zInicio) < 0.01 && Math.abs(Math.max(...cuerpo.map((p) => p.z + p.sz)) - ly.zZ) < 0.01, 'el mueble debería ir desde zInicio hasta su costado del lado de la cabina');
   // De atrás hacia la cabina: costado trasero, hueco del inodoro (33,5 x 43,7), división, pasarruedas (84) y costado de la cabina
   const cT = por('Costado trasero');
   const dv = por('División del hueco y el pasarruedas');
@@ -1185,12 +1189,14 @@ function L_E() {
   const fd = por('Frente cajón derecho');
   exigir(fi && fd && Math.abs(fi.sy - fd.sy) < 0.01 && Math.abs(fi.sz - fd.sz) < 0.01, 'los dos cajones deberían ser iguales');
   exigir(fd.z < fi.z, 'el cajón derecho (de atrás) va sobre el hueco del inodoro y el izquierdo del lado de la cabina');
-  exigir(Math.abs(mesada.y + mesada.sy - de.altoViga) < 0.01 && Math.abs(mesada.sz - (cD.z - (cT.z + t))) < 0.01, 'la mesada debería ir de punta a punta a la altura de la viga');
+  exigir(Math.abs(mesada.y + mesada.sy - de.altoViga) < 0.01 && Math.abs(mesada.z - (cT.z + t)) < 0.01 && Math.abs(mesada.z + mesada.sz - (cD.z + cD.sz)) < 0.01, 'la mesada debería ir de punta a punta a la altura de la viga, por encima del costado de la cabina y a ras de su cara de afuera');
   exigir(fi.y >= piso.y + piso.sy && fi.y + fi.sy <= mesada.y, 'los frentes de los cajones deberían entrar entre el piso y la mesada');
   const divU = por('División de la alacena');
   exigir(Math.abs(divU.z + divU.sz - (cT.z + de.alacena.largo)) < 0.01, 'la alacena mide 585 mm de afuera a afuera, del lado de atrás');
   exigir(der.filter((p) => p.y + p.sy > de.altoViga + 0.01 && p.z > divU.z + divU.sz + 0.01).length === 0, 'del lado de la cabina no debería haber nada arriba de la mesada');
-  exigir(Math.abs(cD.y + cD.sy - de.altoViga) < 0.01, 'el costado del lado de la cabina llega hasta la mesada');
+  exigir(Math.abs(cD.y + cD.sy - mesada.y) < 0.01, 'el costado del lado de la cabina llega hasta abajo de la mesada, que lo cubre');
+  const tapaAl = por('Tapa de la alacena');
+  exigir(Math.abs(tapaAl.z + tapaAl.sz - (divU.z + divU.sz)) < 0.01 && Math.abs(tapaAl.z - (cT.z + t)) < 0.01, 'la tapa de la alacena debería cubrir también el canto de arriba de la división');
   exigir(!der.some((p) => /Hueco abierto|\(hueco abierto\)/.test(p.nombre)), 'el hueco abierto de 7 cm ya no va');
   const pu = por('Alacena - puerta');
   exigir(pu && pu.z >= cT.z + t && pu.z + pu.sz <= divU.z, 'la puerta de la alacena va entre el costado de atrás y su división');
@@ -1203,11 +1209,37 @@ function L_E() {
   const mP = abr.porParte[pu.id];
   exigir(mP && mP.tipo === 'puerta', 'la puerta de la alacena debería abrirse');
   exigir(abr.porParte[fi.id] && abr.porParte[fi.id].tipo === 'cajon' && abr.porParte[fi.id].v[0] < 0, 'el cajón izquierdo debería salir hacia el pasillo');
-  // Frente ciego fijo (sin botón) y puerta con bisagras
-  const ciego = der.find((p) => /^Frente ciego/.test(p.nombre));
-  exigir(ciego && !data.botones.some((b) => b.nombre === ciego.nombre) && Math.abs(ciego.z - (dv.z + dv.sz)) <= 2 + 0.01, 'el frente ciego del pasarruedas va fijo y sin botón');
+  // Puerta del pasarruedas: baja sobre su borde de abajo, con botón push y tope en el ángulo de la config; el listón de las bisagras va detrás
+  const puerta = por('Puerta del pasarruedas (bisagras abajo)');
+  exigir(puerta && puerta.bisagraAbajo && Math.abs(puerta.z - (dv.z + dv.sz)) <= 2 + 0.01 && Math.abs(puerta.y + puerta.sy - piso.y) < 0.01, 'la puerta del pasarruedas va entre la división y el costado, hasta el piso de los cajones');
+  exigir(data.botones.some((b) => b.nombre === puerta.nombre && b.eje === 'x-'), 'la puerta del pasarruedas lleva un botón push hacia el pasillo');
+  const mPu = abr.porParte[puerta.id];
+  exigir(mPu && mPu.tipo === 'tapa' && Math.abs(Math.abs(mPu.giro) - (de.puerta.angulo * Math.PI) / 180) < 1e-6 && mPu.giro > 0, 'la puerta del pasarruedas debería bajar solo hasta el ángulo de las cintas, hacia el pasillo');
+  exigir(Math.abs(mPu.pivote[0] - puerta.x) < 0.01 && Math.abs(mPu.pivote[1] - puerta.y) < 0.01, 'la puerta del pasarruedas gira sobre su borde de abajo, por la cara de afuera');
+  const lis = por('Listón de las bisagras (pasarruedas)');
+  exigir(lis && lis.mat === 'l30x30' && Math.abs(lis.z - ly.zArco[0]) < 0.01 && Math.abs(lis.z + lis.sz - ly.zArco[1]) < 0.01 && lis.x >= puerta.x + puerta.sx - 0.01 && lis.y === 0, 'el listón de las bisagras va entre la división y el costado, detrás de la puerta, sobre el piso');
+  const cinta = data.herrajes.find((h) => h.grupo === 'Mueble derecho' && /^Cinta de tope/.test(h.nombre));
+  exigir(cinta && cinta.cantidad === 2 && ly.cinta && ly.cinta.largo > 250 && ly.cinta.largo < 450, `la puerta del pasarruedas lleva dos cintas de tope de un largo razonable (${ly.cinta && ly.cinta.largo})`);
+  // La cinta queda tirante justo en el ángulo máximo: a ese ángulo mide lo que dice, y cerrada tiene que quedar floja (más corta)
+  {
+    const A = (de.puerta.angulo * Math.PI) / 180;
+    const dist = (ang) => Math.hypot(ly.cinta.aCostado[0] - (t * Math.cos(ang) - ly.cinta.aPuerta * Math.sin(ang)), ly.cinta.aCostado[1] - (ly.cinta.aPuerta * Math.cos(ang) + t * Math.sin(ang)));
+    exigir(Math.abs(dist(A) - ly.cinta.largo) < 1 && dist(0) < ly.cinta.largo - 50, 'la cinta tiene que estar tirante en el ángulo máximo y floja con la puerta cerrada');
+  }
+  exigir(data.herrajes.some((h) => h.grupo === 'Mueble derecho' && /^Bisagra de cazoleta 35 mm \(puerta del pasarruedas\)/.test(h.nombre) && h.cantidad === 3), 'la puerta del pasarruedas lleva tres bisagras');
   exigir(data.herrajes.some((h) => h.grupo === 'Mueble derecho' && /Bisagra de cazoleta/.test(h.nombre) && h.cantidad === 2), 'la puerta de la alacena lleva dos bisagras');
+  // Tabla abatible: cuelga plegada de la cara de afuera del costado de la cabina, con el borde de arriba pegado a la mesada, y abierta queda a ras de ella
+  exigir(abat && abat.bisagraArriba === 'z+' && Math.abs(abat.z - (cD.z + cD.sz)) < 0.01 && Math.abs(abat.y + abat.sy - mesada.y) < 0.01 && Math.abs(abat.sx - de.profundidad) < 0.01 && Math.abs(abat.sy - de.mesaAbatible.largo) < 0.01, 'la tabla abatible cuelga plegada contra el costado de la cabina, bajo la mesada');
+  const mAb = abr.porParte[abat.id];
+  exigir(mAb && mAb.tipo === 'tapaX' && Math.abs(mAb.giro + Math.PI / 2) < 1e-6 && Math.abs(mAb.pivote[0] - mesada.y) < 0.01 && Math.abs(mAb.pivote[1] - abat.z) < 0.01, 'la tabla abatible se levanta 90 grados sobre su borde de arriba, hacia la cabina');
+  exigir(Math.abs(mesada.y + abat.sz - de.altoViga) < 0.01, 'abierta, la tabla abatible queda a ras de la mesada');
+  exigir(!data.botones.some((b) => b.nombre === abat.nombre), 'la tabla abatible se levanta con la mano, sin botón');
+  exigir(data.herrajes.some((h) => h.grupo === 'Mueble derecho' && /^Escuadra plegable/.test(h.nombre) && h.cantidad === 2) && data.herrajes.some((h) => h.grupo === 'Mueble derecho' && /^Imán o pestillo/.test(h.nombre)), 'la tabla abatible lleva dos escuadras plegables y algo que la trabe plegada');
+  // Esquinas redondeadas como las placas de la cama, solo en las que quedan libres
+  exigir(contorno(mesada).radio === de.radio && contorno(mesada).esquinas === 1 && contorno(tapaAl).esquinas === 1 && contorno(abat).esquinas === 2, 'la mesada y la tapa de la alacena llevan una esquina redondeada y la tabla abatible las dos de abajo');
+  exigir(contorno(mesada).cmds.filter((c) => c.t === 'A').length === 1 && Math.abs(contorno(mesada).cmds.find((c) => c.t === 'A').cv + (mesada.sz - de.radio)) < 0.01, 'la esquina redondeada de la mesada es la del pasillo y la cabina');
+  // Los frentes tienen botón, los dos cajones salen hacia el pasillo
   // Todo el mueble queda fijo
-  for (const p of der.filter((q) => !/^(Frente|Alacena - puerta)/.test(q.nombre))) exigir(data.juntas.some((j) => (j.cara === p.id || j.canto === p.id)), `${p.id} (${p.nombre}) debería estar unida a otra madera`);
+  for (const p of der.filter((q) => !/^(Frente|Alacena - puerta|Puerta del pasarruedas|Mesada abatible)/.test(q.nombre))) exigir(data.juntas.some((j) => (j.cara === p.id || j.canto === p.id)), `${p.id} (${p.nombre}) debería estar unida a otra madera`);
 }
 process.exit(fallos ? 1 : 0);

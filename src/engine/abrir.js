@@ -20,6 +20,7 @@ export function llaveCajon(nombre) {
 // Devuelve { porParte, porDeco, porEquipo }: para cada id, un cajón { tipo, v } (desplazamiento total en mm)
 // o una puerta { tipo, pivote: [x, z], giro } (giro en radianes alrededor del eje vertical) o una tapa que baja
 // { tipo: 'tapa', pivote: [x, y], giro } (eje horizontal paralelo a z) o { tipo: 'tapaX', pivote: [y, z], giro } (eje paralelo a x).
+// La puerta con cintas de tope (anguloAbrir) abre solo hasta ese ángulo. La tabla abatible (bisagraArriba 'z+') se levanta sola, sin botón.
 // La tapa de secado (bisagraTecho 'z+') gira sobre su borde de atrás, por la cara de arriba, y sube: no lleva botón, se levanta con el dedo.
 // Lo que va guardado dentro de un cajón (los equipos con la clave de ese cajón) sale con él.
 export function planAbrir(data) {
@@ -27,6 +28,12 @@ export function planAbrir(data) {
   const porDeco = {};
   const porEquipo = {};
   for (const p of data.partes) {
+    // Tabla abatible que cuelga plegada contra un costado (bisagraArriba 'z+'): gira sobre su borde de arriba, por la cara del costado,
+    // y se levanta hacia z+ hasta quedar horizontal. Tampoco lleva botón: se levanta con la mano
+    if (p.bisagraArriba === 'z+') {
+      porParte[p.id] = { tipo: 'tapaX', pivote: [p.y + p.sy, p.z], giro: -GIRO_TAPA_SECADO };
+      continue;
+    }
     if (p.bisagraTecho !== 'z+') continue;
     porParte[p.id] = { tipo: 'tapaX', pivote: [p.y + p.sy, p.z + p.sz], giro: GIRO_TAPA_SECADO };
     // Lo que va pegado sobre la tapa (el almohadón del asiento) sube con ella
@@ -58,7 +65,9 @@ export function planAbrir(data) {
     // esquina de abajo no baja al abrir y no roza el zócalo del costado. pivote = [x, y] de un eje horizontal paralelo a z
     if (frente.bisagraAbajo && eje === 0) {
       const xp = signo > 0 ? frente.x + frente.sx : frente.x;
-      const mov = { tipo: 'tapa', pivote: [xp, frente.y], giro: -signo * GIRO_TAPA };
+      // Si la puerta lleva cintas de tope (anguloAbrir, en radianes desde cerrada), no baja más que eso
+      const tope = frente.anguloAbrir ? Math.min(GIRO_TAPA, frente.anguloAbrir) : GIRO_TAPA;
+      const mov = { tipo: 'tapa', pivote: [xp, frente.y], giro: -signo * tope };
       porParte[frente.id] = mov;
       porDeco[d.id] = mov;
       continue;

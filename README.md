@@ -6,7 +6,7 @@ con la distribución de la foto de referencia: mueble trasero cruzado de pared a
 panel y los enchufes arriba; cocina con el anafe portátil a cartucho fijo en un nido abierto bajo la tapa de secado y un cajón de cubiertos debajo, al centro; y agua con
 fregadero arriba, una plancha fija con una puerta de servicio para las mangueras, la bomba y los tubos, y bidones al piso, a la derecha), cama extensible de 71 a 120 cm de 180 cm de largo (placas de plywood con
 esquinas redondeadas y ranuras en peine, varillas sobre correderas, costados fijos con una puerta que baja y portales en U que salen con la extensión), y mueble
-derecho alto que tapa el pasarruedas, con un hueco libre para el inodoro, dos cajones y una alacena.
+derecho alto que tapa el pasarruedas (con una puerta de bisagras abajo), con un hueco libre para el inodoro, dos cajones, una alacena y una mesada abatible.
 
 ## Uso
 
@@ -228,17 +228,24 @@ En «Medidas», sección «Cama», el casillero **Base reforzada** (apagado por 
   atornillada a la tapa por el canto de abajo, con la tapa acostada en el taller; el vinilo cerca de la llama es un riesgo (se derrite), así
   que el anafe va a más de 150 mm de la tabla o se pega una chapa de acero o azulejos detrás de las hornallas. Es la última pieza del mueble
   trasero, así que no corrió ningún id.
-- Mueble derecho (DER-01 a DER-24, contrachapado de 15 mm): contra la pared derecha, tapa el pasarruedas derecho. 1220 mm de largo (3 tableros + 840 del
+- Mueble derecho (DER-01 a DER-26, contrachapado de 15 mm): contra la pared derecha, tapa el pasarruedas derecho. 1220 mm de largo (3 tableros + 840 del
   pasarruedas + 335 del hueco), 350 de fondo y 1250 de alto del lado de la alacena. Mirándolo de frente, de derecha a izquierda (de las puertas de atrás hacia la
-  cabina): el hueco libre del inodoro (335 x 437 x 350 mm), una división y el pasarruedas, tapado con un frente ciego fijo (esa sección de abajo todavía no
-  tiene uso). Encima, el piso de los cajones (a 437 mm), una fila de dos cajones iguales con su botón push y la mesada (a 715 mm). Solo del lado de atrás, sobre
+  cabina): el hueco libre del inodoro (335 x 437 x 350 mm), una división y el pasarruedas, tapado con una puerta (DER-11, 836 x 432 mm) que baja sobre su borde de abajo
+  con tres bisagras de cazoleta sobre un listón de 30 x 30 (DER-25), se abre con un botón push al centro y dos cintas de tope la frenan en `derecho.puerta.angulo` (45°,
+  pensado para la cama cerrada; con la cama extendida el pasillo es de unos 145 mm y solo abre unos 19°). `abrir.js` lee `anguloAbrir` de la pieza para frenarla en el modo
+  Abierto, y la longitud de la cinta (unos 338 mm entre tornillos) sale de la geometría (`layout.derecho.cinta`). Encima, el piso de los cajones (a 437 mm), una fila de
+  dos cajones iguales con su botón push y la mesada (a 715 mm), que corre por encima del costado de la cabina (DER-03 llega hasta 700 mm) y termina a ras de su cara de
+  afuera. De ese costado cuelga plegada una tabla abatible de 350 x 400 mm (DER-26, `bisagraArriba: 'z+'`, `derecho.mesaAbatible.largo`): se levanta 90° sobre su borde de
+  arriba y queda a ras de la mesada, apoyada en las escuadras plegables; no lleva botón y necesita un imán o pestillo plegada. La mesada y la tapa de la alacena
+  llevan una esquina redondeada R50 (`derecho.radio`, la del pasillo y la cabina; las otras caen contra la pared o el costado de atrás) y la tabla abatible las dos de abajo:
+  las piezas aceptan `esquinasEn` ('x-', 'x-z+', una lista) para redondear solo algunas esquinas. Solo del lado de atrás, sobre
   la mesada, va una alacena de 585 mm con puerta de bisagras de cazoleta y botón; del lado de la cabina no hay nada arriba de la mesada. No lleva panel contra la
   pared: la pared es el fondo. La viga de la pared de la van baja unos 20 mm (de 735 a 715 mm): la mesada va nivelada a la parte más baja y las cuñas tapan la luz.
   El mueble arranca en `derecho.zInicio` (0, la cara de atrás pegada a las puertas) y de ahí salen el hueco y el pasarruedas: para que entre el hueco de 33,5 cm,
   el pasarruedas de la van se corrió de 320 a 365 mm de las puertas (`van.archInicio`) y las vigas sin aislar quedaron en 175 mm (`puertaLateral.vigas`), así la puerta lateral
   no se mueve. Si el mueble y el pasarruedas no coinciden, la app avisa. El Porta Potti 145 (383 x 427 x 330 mm) no entra en el hueco.
   Se sacaron la mesa plegable, el módulo de la puerta, el hueco abierto de 7 cm y la caja del inodoro: los ids DER-xx se renumeraron y los diseños guardados pasan
-  a la config nueva solos (`IDS_VERSION` 14 y `DISENO_VERSION` 8 en `stock.js`).
+  a la config nueva solos (`IDS_VERSION` 14 y `DISENO_VERSION` 8 en `stock.js`). Las piezas nuevas (DER-25 y 26) van al final: no corrieron ningún id.
 - El frente de todo el mueble está en z = 1910, a ras de donde termina la cama (ya colocada: el frente no se mueve). El fondo no llega al mamparo: sigue el costado medido
   (533 mm abajo y 388 arriba, `trasero.fondoMedido`), así que detrás queda un aire de unos 10 cm contra la separación y los asientos; la tapa sigue de 500 mm y cubre ese aire.
 - Nido del anafe (sección de la cocina): el anafe va fijo (con una cinta con hebilla) y acostado sobre un estante (TRA-11, cara de arriba a

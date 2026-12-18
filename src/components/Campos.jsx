@@ -135,6 +135,9 @@ export const SECCIONES_CFG = [
       { ruta: 'derecho.hueco', etiqueta: 'Hueco del inodoro: largo' },
       { ruta: 'derecho.altoViga', etiqueta: 'Altura de la viga' },
       { ruta: 'derecho.alacena.largo', etiqueta: 'Alacena de arriba: largo' },
+      { ruta: 'derecho.radio', etiqueta: 'Radio de esquinas de las tapas' },
+      { ruta: 'derecho.puerta.angulo', etiqueta: 'Puerta del pasarruedas: ángulo máximo (grados)' },
+      { ruta: 'derecho.mesaAbatible.largo', etiqueta: 'Mesada abatible: largo' },
     ],
   },
   {

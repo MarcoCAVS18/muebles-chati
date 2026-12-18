@@ -473,6 +473,9 @@ export default {
       hueco: 'Toilet gap: length',
       altoViga: 'Beam height',
       alacena: { largo: 'Cabinet above: length' },
+      radio: 'Corner radius of the tops',
+      puerta: { angulo: 'Wheel arch door: maximum angle (degrees)' },
+      mesaAbatible: { largo: 'Fold-down counter: length' },
     },
     equipos: {
       bateria: { x: '150 Ah battery: length', y: '150 Ah battery: height', z: '150 Ah battery: width' },

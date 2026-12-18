@@ -473,6 +473,9 @@ export default {
       hueco: 'Hueco del inodoro: largo',
       altoViga: 'Altura de la viga',
       alacena: { largo: 'Alacena de arriba: largo' },
+      radio: 'Radio de esquinas de las tapas',
+      puerta: { angulo: 'Puerta del pasarruedas: ángulo máximo (grados)' },
+      mesaAbatible: { largo: 'Mesada abatible: largo' },
     },
     equipos: {
       bateria: { x: 'Batería 150 Ah: largo', y: 'Batería 150 Ah: alto', z: 'Batería 150 Ah: ancho' },

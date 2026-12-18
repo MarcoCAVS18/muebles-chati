@@ -473,6 +473,9 @@ export default {
       hueco: 'Toalettutrymme: längd',
       altoViga: 'Balkens höjd',
       alacena: { largo: 'Skåp ovanför: längd' },
+      radio: 'Hörnradie på skivorna',
+      puerta: { angulo: 'Hjulhusluckan: största vinkel (grader)' },
+      mesaAbatible: { largo: 'Nedfällbar bänk: längd' },
     },
     equipos: {
       bateria: { x: 'Batteri 150 Ah: längd', y: 'Batteri 150 Ah: höjd', z: 'Batteri 150 Ah: bredd' },

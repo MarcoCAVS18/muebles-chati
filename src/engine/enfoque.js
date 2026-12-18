@@ -40,8 +40,9 @@ export const COLOR_CORTE = {
 const aMarco = (plano, u, v) => (plano === 'xz' ? [u, -v] : plano === 'zy' ? [v, u] : [u, v]);
 const aForma = (plano, a, b) => (plano === 'xz' ? [a, -b] : plano === 'zy' ? [b, a] : [a, b]);
 
-// Rectángulo con esquinas redondeadas en la forma (u, v), recorrido en sentido horario como el contorno de afuera
-function rectRedondo(u0, v0, u1, v1, r) {
+// Rectángulo con esquinas redondeadas en la forma (u, v), recorrido en sentido horario como el contorno de afuera.
+// solo: lista de esquinas que se redondean ('tl', 'tr', 'br', 'bl'; arriba es v1); sin lista, se redondean las cuatro
+function rectRedondo(u0, v0, u1, v1, r, solo = null) {
   if (r < 0.01)
     return [
       { t: 'M', u: u0, v: v1 },
@@ -49,17 +50,40 @@ function rectRedondo(u0, v0, u1, v1, r) {
       { t: 'L', u: u1, v: v0 },
       { t: 'L', u: u0, v: v0 },
     ];
-  return [
-    { t: 'M', u: u0 + r, v: v1 },
-    { t: 'L', u: u1 - r, v: v1 },
-    { t: 'A', cu: u1 - r, cv: v1 - r, r, a0: PI / 2, a1: 0, tag: 'esquina' },
-    { t: 'L', u: u1, v: v0 + r },
-    { t: 'A', cu: u1 - r, cv: v0 + r, r, a0: 0, a1: -PI / 2, tag: 'esquina' },
-    { t: 'L', u: u0 + r, v: v0 },
-    { t: 'A', cu: u0 + r, cv: v0 + r, r, a0: -PI / 2, a1: -PI, tag: 'esquina' },
-    { t: 'L', u: u0, v: v1 - r },
-    { t: 'A', cu: u0 + r, cv: v1 - r, r, a0: PI, a1: PI / 2, tag: 'esquina' },
+  const rc = (c) => (!solo || solo.includes(c) ? r : 0);
+  const [a, b, c, d] = [rc('tl'), rc('tr'), rc('br'), rc('bl')];
+  const cmds = [
+    { t: 'M', u: u0 + a, v: v1 },
+    { t: 'L', u: u1 - b, v: v1 },
   ];
+  if (b) cmds.push({ t: 'A', cu: u1 - b, cv: v1 - b, r: b, a0: PI / 2, a1: 0, tag: 'esquina' });
+  cmds.push({ t: 'L', u: u1, v: v0 + c });
+  if (c) cmds.push({ t: 'A', cu: u1 - c, cv: v0 + c, r: c, a0: 0, a1: -PI / 2, tag: 'esquina' });
+  cmds.push({ t: 'L', u: u0 + d, v: v0 });
+  if (d) cmds.push({ t: 'A', cu: u0 + d, cv: v0 + d, r: d, a0: -PI / 2, a1: -PI, tag: 'esquina' });
+  cmds.push({ t: 'L', u: u0, v: v1 - a });
+  if (a) cmds.push({ t: 'A', cu: u0 + a, cv: v1 - a, r: a, a0: PI, a1: PI / 2, tag: 'esquina' });
+  return cmds;
+}
+
+// Qué esquinas redondea una pieza que lleva esquinasEn: un lado ('x-', 'x+', 'y-', 'y+', 'z-', 'z+': las dos esquinas de ese lado), una esquina
+// ('x-z+': la del cruce de los dos lados) o una lista de las dos cosas. Sin esquinasEn se redondean las cuatro.
+// En las formas 'xz' arriba (v1) es el borde de z menor; en las 'xy' y 'zy' arriba es la y mayor
+function esquinasDe(p, plano) {
+  const l = p.esquinasEn;
+  if (!l) return null;
+  const arriba = plano === 'xz' ? 'z-' : 'y+';
+  const abajo = plano === 'xz' ? 'z+' : 'y-';
+  const izq = plano === 'zy' ? 'z-' : 'x-';
+  const der = plano === 'zy' ? 'z+' : 'x+';
+  const sel = new Set();
+  for (const spec of Array.isArray(l) ? l : [l]) {
+    const lados = spec.match(/[xyz][+-]/g) || [];
+    const hs = lados.filter((q) => q === izq || q === der);
+    const vs = lados.filter((q) => q === arriba || q === abajo);
+    for (const h of hs.length ? hs : [izq, der]) for (const v of vs.length ? vs : [arriba, abajo]) sel.add((v === arriba ? 't' : 'b') + (h === izq ? 'l' : 'r'));
+  }
+  return [...sel];
 }
 
 function huecosDe(p, plano) {
@@ -138,6 +162,12 @@ export function contorno(p) {
     const h = p.sz;
     const r = Math.min(p.radio, w / 2, h / 2);
     const rec = p.recorte ? { a0: p.recorte.x0 - p.x, a1: p.recorte.x1 - p.x, b0: p.recorte.z0 - p.z, b1: p.recorte.z1 - p.z } : null;
+    if (p.esquinasEn && !rec) {
+      // Solo se redondean las dos esquinas de un lado (por ejemplo, las del pasillo en una mesada contra la pared)
+      const solo = esquinasDe(p, 'xz');
+      const cm = rectRedondo(0, -h, w, 0, r, solo);
+      return { plano: 'xz', w, h, cmds: cm, escuadras: [], esquinas: cm.filter((c) => c.t === 'A').length, radio: r, recorte: null, arco: null, huecos: huecosDe(p, 'xz') };
+    }
     const cmds = [
       { t: 'M', u: r, v: 0 },
       { t: 'L', u: w - r, v: 0 },
@@ -167,7 +197,7 @@ export function contorno(p) {
     const plano = ['zy', 'xz', 'xy'][[p.sx, p.sy, p.sz].indexOf(Math.min(p.sx, p.sy, p.sz))];
     const [w, h] = plano === 'zy' ? [p.sz, p.sy] : plano === 'xz' ? [p.sx, p.sz] : [p.sx, p.sy];
     const r = Math.min(p.redondeo || 0, w / 2, h / 2);
-    const cmds = rectRedondo(0, plano === 'xz' ? -h : 0, w, plano === 'xz' ? 0 : h, r);
+    const cmds = rectRedondo(0, plano === 'xz' ? -h : 0, w, plano === 'xz' ? 0 : h, r, esquinasDe(p, plano));
     const [la, lb] = plano === 'zy' ? [p.sy, p.sz] : plano === 'xz' ? [p.sx, p.sz] : [p.sx, p.sy];
     const escuadras = r
       ? []
@@ -177,7 +207,7 @@ export function contorno(p) {
           [la, lb, -1, -1],
           [0, lb, 1, -1],
         ];
-    return { plano, w, h, cmds, escuadras, esquinas: r ? 4 : 0, radio: r, recorte: null, arco: null, huecos: huecosDe(p, plano) };
+    return { plano, w, h, cmds, escuadras, esquinas: cmds.filter((c) => c.t === 'A' && c.tag === 'esquina').length, radio: r, recorte: null, arco: null, huecos: huecosDe(p, plano) };
   }
   return null;
 }
@@ -223,7 +253,7 @@ export function describirPieza(p, cfg) {
         tipo: 'redondo',
         texto: c.peine
           ? `${c.esquinas} esquinas exteriores redondeadas de radio R${fmt(c.radio)} mm (fresadora con fresa de radio o plantilla)${c.peine.tipo === 'movil' ? '; las del lomo siguen el mismo círculo que las de la placa, para que cerrada parezca una sola pieza' : ''}`
-          : `${c.esquinas} esquinas redondeadas de radio R${fmt(c.radio)} mm (fresadora con fresa de radio o plantilla)`,
+          : `${c.esquinas === 1 ? '1 esquina redondeada' : `${c.esquinas} esquinas redondeadas`} de radio R${fmt(c.radio)} mm (fresadora con fresa de radio o plantilla)`,
       });
     }
     if (c.silueta && c.silueta.tipo === 'escalonL') {
